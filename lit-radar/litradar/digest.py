@@ -8,6 +8,10 @@ from .models import Paper
 from .themes import match_themes
 
 ABSTRACT_CHARS = 600
+RATE_HELP = ("<sub>👍/👎 a paper with the key on its card: in GitHub, Actions → "
+             "<b>Lit Radar rate paper</b> → Run workflow; or locally, "
+             "<code>python -m litradar rate KEY up|down</code>. "
+             "Ranking starts learning from ratings after 10 (with both kinds).</sub>")
 SHORT_TYPES = {
     "Randomized Controlled Trial": "RCT", "Meta-Analysis": "Meta-analysis",
     "Systematic Review": "Systematic review", "Practice Guideline": "Guideline",
@@ -41,8 +45,7 @@ def card_md(i: int, p: Paper, stream: str, cfg: Config) -> str:
         lines.append(tags)
     if p.abstract:
         lines.append(f"> {_short(p.abstract)}")
-    lines.append(f"<sub>score {p.scores.get(stream, 0):.2f} · rate: "
-                 f"`litradar rate {p.key} up` / `down`</sub>")
+    lines.append(f"<sub>score {p.scores.get(stream, 0):.2f} · key `{p.key}`</sub>")
     return "\n\n".join(lines)
 
 
@@ -52,7 +55,8 @@ def render_markdown(cfg: Config, today: date, window: tuple[date, date],
     out = [f"# Lit Radar — {today:%d %b %Y}",
            f"Window {window[0]:%d %b} – {window[1]:%d %b %Y} · "
            + " · ".join(f"{cfg.label(s)}: {len(ps)} shown of {counts.get(s, len(ps))} new"
-                        for s, ps in sections.items())]
+                        for s, ps in sections.items()),
+           RATE_HELP]
     if newly_flagged:
         out.append("## ⚠️ Previously shown papers newly flagged")
         for f in newly_flagged:

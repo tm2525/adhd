@@ -56,7 +56,7 @@ def cmd_run(args) -> int:
 def cmd_rate(args) -> int:
     store = Store(args.state)
     try:
-        row = store.lookup(args.id)
+        row = store.lookup(args.id.strip().strip("`").strip())
         if row is None:
             print(f"No shown paper matches {args.id!r}", file=sys.stderr)
             return 1

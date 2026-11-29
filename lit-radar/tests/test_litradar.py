@@ -267,7 +267,7 @@ def test_run_end_to_end(cfg, tmp_path, monkeypatch):
     # the paper with no profile overlap and no boost is the one the cap drops
     assert sorted(p.pmid for p in r1.sections["cardiothoracic"]) == ["3", "4"]
     md = render_markdown(cfg, TODAY, r1.window, r1.sections, [], r1.counts)
-    assert "PhD · Postcardiotomy VA-ECMO" in md and "litradar rate pmid:1 up" in md
+    assert "PhD · Postcardiotomy VA-ECMO" in md and "key `pmid:1`" in md and "Lit Radar rate paper" in md
     to_json(cfg, TODAY, r1.sections, [])
 
     state["i"] = 1

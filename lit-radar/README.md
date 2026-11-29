@@ -41,7 +41,7 @@ stored in the repo:
    off topic. A paper only they found must pass `phd.text_filter`.
 4. **Drop already-seen papers.** Anything shown in an earlier digest is removed, using
    `state/lit_radar.db`. That is why the date windows can overlap safely. Keep this file
-   between runs.
+   between runs (on GitHub Actions it is committed to the repo).
 5. **Score.** `model = (1−w)·profile similarity + w·P(👍)`, plus the study-type boosts and
    the PhD-stream boost.
    - Profile similarity is TF-IDF cosine (sentence-transformers is optional), min-max
@@ -55,6 +55,40 @@ stored in the repo:
    - New papers are flagged when they're fetched.
    - Papers shown in the last `recheck_days` are re-checked every run, and newly flagged
      ones are listed at the top of the digest.
+
+## Running it on GitHub Actions
+
+Two workflows live in `.github/workflows/`:
+
+- **Lit Radar weekly digest** (`lit-radar.yml`) runs Mondays at 05:17 UTC. You can also
+  start it by hand from the Actions tab, with an optional end date. Each run:
+  1. runs the tests;
+  2. builds the digest;
+  3. commits `digests/` and `state/lit_radar.db` back to the repo;
+  4. opens an issue linking to the digest, so you get a GitHub notification.
+
+  If the network or a test fails, the run fails and GitHub emails you. Nothing is marked
+  as shown.
+- **Lit Radar rate paper** (`lit-radar-rate.yml`) runs from Actions → *Run workflow*, in
+  the GitHub app or website. Enter the key from a card (e.g. `pmid:40000001`) and pick
+  up/down. The rating is committed to the state file.
+
+Both workflows share a concurrency group, so they never write the state file at the same
+time.
+
+Setup:
+
+1. Merge the workflows into the **default branch**. GitHub only runs scheduled workflows
+   from there.
+2. Settings → Actions → General → Workflow permissions: allow **read and write**. The
+   workflows commit and open issues.
+3. Optional: add `NCBI_API_KEY` (free from your NCBI account) and `OPENALEX_API_KEY` as
+   repository secrets.
+
+The state file is committed to the repo because GitHub Actions caches are evicted. It
+holds paper titles, abstracts and your ratings, so in a public repo those are public too.
+If you also run locally, `git pull` first and push afterwards. Two copies of the SQLite
+file can't be merged.
 
 ## Theme matching rules
 
