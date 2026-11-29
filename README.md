@@ -44,4 +44,4 @@ Planning aid only — not medical advice. Medication doses and timing belong to 
 
 ## Also in this repo: Lit Radar
 
-[`lit-radar/`](lit-radar/) is a weekly literature digest (PubMed / Europe PMC / OpenAlex) with a postcardiotomy VA-ECMO PhD stream and a cardiothoracic stream. See [`lit-radar/README.md`](lit-radar/README.md).
+[`lit-radar/`](lit-radar/) is a weekly literature digest (PubMed / Europe PMC / OpenAlex) with a postcardiotomy VA-ECMO PhD stream and a cardiothoracic stream. The phone app is in [`lit-radar/app/`](lit-radar/app/). See [`lit-radar/README.md`](lit-radar/README.md).

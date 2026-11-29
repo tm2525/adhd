@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#112c38" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1a21" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Weekly postcardiotomy VA-ECMO and cardiothoracic literature digest.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lit Radar">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Lit Radar</title>
+<style>
+:root{
+  --bg:#f3f5f7; --surface:#fff; --surface-2:#eef2f4; --text:#14232b; --muted:#5b6b73;
+  --line:#dbe2e6; --brand:#112c38; --accent:#0f7c86; --accent-soft:#e0f2f3;
+  --up:#1d7f4e; --up-soft:#e3f4ea; --down:#b4372f; --down-soft:#fae6e4;
+  --warn:#8a5a00; --warn-soft:#fff1d1; --phd:#6b3fa0; --phd-soft:#efe7f8;
+  --shadow:0 1px 2px rgba(17,44,56,.06),0 2px 8px rgba(17,44,56,.05);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0b1a21; --surface:#12252e; --surface-2:#183039; --text:#e4ecef; --muted:#93a6ae;
+  --line:#23404b; --brand:#0b1a21; --accent:#4cc3cc; --accent-soft:#163b41;
+  --up:#5fd39a; --up-soft:#143a29; --down:#f08a82; --down-soft:#3e1d1b;
+  --warn:#f3c35b; --warn-soft:#3a2d10; --phd:#c3a2ee; --phd-soft:#2d2140;
+  --shadow:none; color-scheme:dark;
+}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);
+  font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--accent)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+header{position:sticky;top:0;z-index:10;background:var(--brand);color:#fff;
+  padding:calc(env(safe-area-inset-top) + 10px) 16px 0}
+.bar{display:flex;align-items:center;gap:10px;max-width:760px;margin:0 auto}
+.logo{width:28px;height:28px;flex:none}
+h1{font-size:19px;margin:0;font-weight:700;letter-spacing:.2px;flex:1}
+.iconbtn{background:transparent;border:0;color:#fff;width:40px;height:40px;border-radius:10px;
+  display:grid;place-items:center;font-size:20px}
+.iconbtn:active{background:rgba(255,255,255,.12)}
+#digestSel{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;
+  border-radius:10px;padding:6px 8px;max-width:150px}
+#digestSel option{color:#000}
+.tabs{display:flex;gap:4px;max-width:760px;margin:10px auto 0;overflow-x:auto;scrollbar-width:none}
+.tab{flex:1;white-space:nowrap;background:transparent;border:0;color:rgba(255,255,255,.72);
+  padding:10px 8px 12px;border-bottom:3px solid transparent;font-weight:600;font-size:15px}
+.tab[aria-selected=true]{color:#fff;border-bottom-color:var(--accent)}
+.tab .n{font-weight:500;opacity:.8;margin-left:4px;font-size:13px}
+
+main{max-width:760px;margin:0 auto;padding:12px 16px calc(env(safe-area-inset-bottom) + 96px)}
+.banner{border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:14px}
+.banner.info{background:var(--accent-soft)}
+.banner.warn{background:var(--warn-soft);color:var(--warn)}
+.banner b{font-weight:700}
+.tools{display:flex;gap:8px;margin-bottom:10px}
+#q{flex:1;min-width:0;border:1px solid var(--line);background:var(--surface);border-radius:10px;
+  padding:9px 12px}
+.toggle{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 12px;
+  white-space:nowrap;font-size:14px}
+.toggle[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px;scrollbar-width:none}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 11px;
+  font-size:13px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.summary{font-size:13px;color:var(--muted);margin:4px 2px 10px;display:flex;justify-content:space-between;gap:8px}
+.linkbtn{background:none;border:0;color:var(--accent);padding:0;font-size:13px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;
+  margin-bottom:10px;box-shadow:var(--shadow);position:relative}
+.card.read:not(.open){opacity:.72}
+.card.read .title{font-weight:600}
+.rank{position:absolute;top:14px;left:14px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.title{display:block;font-size:16.5px;font-weight:700;line-height:1.3;color:var(--text);
+  text-decoration:none;padding-left:26px}
+.title:active{color:var(--accent)}
+.meta{font-size:13px;color:var(--muted);margin:6px 0 0 26px}
+.meta i{font-style:italic}
+.pills{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 0 26px}
+.pill{font-size:12px;padding:2px 8px;border-radius:6px;background:var(--surface-2);color:var(--muted);font-weight:600}
+.pill.ev{background:var(--accent-soft);color:var(--accent)}
+.pill.flag{background:var(--down-soft);color:var(--down)}
+.pill.theme{background:transparent;border:1px solid var(--line);font-weight:500}
+.pill.phd{background:var(--phd-soft);color:var(--phd)}
+.abs{font-size:14.5px;margin:10px 0 0 26px;color:var(--text)}
+.abs.clamp{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.abs p{margin:0 0 6px}
+.abs b{font-size:12px;letter-spacing:.4px;color:var(--muted)}
+.actions{display:flex;align-items:center;gap:6px;margin:10px 0 0 26px}
+.act{border:1px solid var(--line);background:var(--surface);border-radius:10px;min-width:44px;height:38px;
+  padding:0 10px;font-size:17px;display:inline-flex;align-items:center;gap:5px}
+.act small{font-size:12px;color:var(--muted)}
+.act.up[aria-pressed=true]{background:var(--up-soft);border-color:var(--up);color:var(--up)}
+.act.down[aria-pressed=true]{background:var(--down-soft);border-color:var(--down);color:var(--down)}
+.act.save[aria-pressed=true]{background:var(--warn-soft);border-color:var(--warn)}
+.act.more{margin-left:auto;font-size:14px;color:var(--accent);border-color:transparent;background:transparent}
+.status{font-size:11px;color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:40px 10px}
+.flaglist{background:var(--down-soft);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:14px}
+.flaglist h2{font-size:14px;margin:0 0 6px;color:var(--down)}
+.flaglist ul{margin:0;padding-left:18px}
+
+#sendbar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 16px calc(env(safe-area-inset-bottom) + 10px);
+  background:var(--surface);border-top:1px solid var(--line);display:none;box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+#sendbar .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px}
+#sendbar span{flex:1;font-size:14px}
+.primary{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:700}
+.secondary{background:var(--surface-2);border:0;border-radius:10px;padding:10px 14px;font-weight:600}
+
+dialog{border:0;border-radius:16px;padding:0;width:min(520px,calc(100vw - 32px));background:var(--surface);color:var(--text)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.dlg{padding:18px}
+.dlg h2{margin:0 0 6px;font-size:18px}
+.dlg p{font-size:14px;color:var(--muted);margin:6px 0 12px}
+.dlg label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+.dlg input[type=text],.dlg input[type=password]{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 11px}
+.dlg .row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.dlg code,.dlg pre{background:var(--surface-2);border-radius:6px;padding:1px 5px;font-size:13px}
+.dlg pre{padding:10px;white-space:pre-wrap;word-break:break-all}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 84px);transform:translateX(-50%);
+  background:var(--text);color:var(--bg);padding:9px 14px;border-radius:10px;font-size:14px;z-index:30;
+  opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100vw - 32px)}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="#4cc3cc" stroke-width="4"/><circle cx="32" cy="32" r="16" fill="none" stroke="#4cc3cc" stroke-width="3" opacity=".6"/><path d="M32 32 L52 16" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="44" cy="40" r="4.5" fill="#fff"/></svg>
+    <h1>Lit Radar</h1>
+    <label class="sr" for="digestSel">Digest week</label>
+    <select id="digestSel"></select>
+    <button class="iconbtn" id="settingsBtn" aria-label="Settings">⚙︎</button>
+  </div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+</header>
+
+<main id="main" aria-live="polite"></main>
+
+<div id="sendbar" role="region" aria-label="Queued ratings">
+  <div class="in"><span id="sendtext"></span><button class="secondary" id="clearQueue">Clear</button><button class="primary" id="sendBtn">Send</button></div>
+</div>
+
+<dialog id="settings"><form method="dialog" class="dlg">
+  <h2>Settings</h2>
+  <p>Ratings are sent to the <b>Lit Radar rate paper</b> workflow in your repo. Everything here stays on this device.</p>
+  <label for="sOwner">GitHub owner</label><input type="text" id="sOwner" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <label for="sRepo">Repository</label><input type="text" id="sRepo" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <label for="sBranch">Branch</label><input type="text" id="sBranch" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <label for="sToken">Token (optional, for one-tap sending)</label>
+  <input type="password" id="sToken" autocomplete="off" placeholder="github_pat_…">
+  <p>Without a token, <b>Send</b> copies your ratings and opens the workflow page for you to paste and run.
+  With one, it sends them directly. Create a <b>fine-grained token</b> on GitHub (Settings → Developer settings), limited to this repository, with <b>Actions: Read and write</b> and nothing else. It is stored only in this browser.</p>
+  <div class="row">
+    <button class="secondary" value="reset" id="resetBtn" type="button">Clear local data</button>
+    <button class="secondary" value="cancel">Cancel</button>
+    <button class="primary" value="save" id="saveSettings">Save</button>
+  </div>
+</form></dialog>
+
+<dialog id="manual"><form method="dialog" class="dlg">
+  <h2>Send ratings</h2>
+  <p>Copied to the clipboard. On the page that opens, tap <b>Run workflow</b>, paste into <b>ratings</b>, and run it.</p>
+  <pre id="manualText"></pre>
+  <div class="row">
+    <button class="secondary" value="cancel">Not yet</button>
+    <button class="primary" value="done">I’ve sent them</button>
+  </div>
+</form></dialog>
+
+<div id="toast" role="status"></div>
+
+<script>
+"use strict";
+const DATA = "../digests/";
+const SHORT = {"Randomized Controlled Trial":"RCT","Meta-Analysis":"Meta-analysis","Systematic Review":"Systematic review",
+  "Practice Guideline":"Guideline","Guideline":"Guideline","Multicenter Study":"Multicentre","Letter":"Letter",
+  "Case Reports":"Case report","Review":"Review","Observational Study":"Observational","Clinical Trial":"Clinical trial"};
+const EVIDENCE = new Set(["RCT","Meta-analysis","Systematic review","Guideline"]);
+const LABELS = {phd:"PhD", cardiothoracic:"Cardiothoracic", saved:"★ Saved"};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = {
+  get(k, d){ try { const v = localStorage.getItem("lr:"+k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v){ try { localStorage.setItem("lr:"+k, JSON.stringify(v)); } catch {} },
+};
+
+const state = {
+  index: [], digest: null, sample: false, offline: false,
+  tab: store.get("tab", "phd"), theme: null, q: "", unread: false,
+  ratings: store.get("ratings", {}),     // key -> {v:"up"|"down", s:"queued"|"sent", t}
+  read: store.get("read", {}),           // key -> 1
+  saved: store.get("saved", {}),         // key -> card
+  expanded: new Set(),
+  cfg: Object.assign(detectRepo(), store.get("cfg", {})),
+};
+
+function detectRepo(){
+  const h = location.hostname, seg = location.pathname.split("/").filter(Boolean);
+  if (h.endsWith(".github.io")) return {owner:h.split(".")[0], repo:seg[0] || h, branch:"main", token:""};
+  return {owner:"", repo:"", branch:"main", token:""};
+}
+
+function toast(msg, ms=2600){
+  const t = $("#toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("on"), ms);
+}
+
+async function getJSON(path){
+  const r = await fetch(path, {cache:"no-cache"});
+  if (!r.ok) throw Object.assign(new Error(r.status), {status:r.status});
+  return r.json();
+}
+
+async function load(){
+  try {
+    const idx = await getJSON(DATA + "index.json");
+    state.index = idx.digests || [];
+  } catch (e) {
+    state.index = [];
+  }
+  const sel = $("#digestSel");
+  if (!state.index.length){
+    state.sample = true;
+    state.digest = await getJSON("sample.json");
+    sel.innerHTML = `<option>Sample</option>`;
+  } else {
+    sel.innerHTML = state.index.map(d => `<option value="${esc(d.file)}">${fmtDate(d.date)}</option>`).join("");
+    const want = store.get("digest", null);
+    if (want && state.index.some(d => d.file === want)) sel.value = want;
+    await openDigest(sel.value);
+    return;
+  }
+  render();
+}
+
+async function openDigest(file){
+  try {
+    state.digest = await getJSON(DATA + file);
+    state.offline = false;
+  } catch (e) {
+    state.offline = true; state.digest = {sections:{}, newly_flagged:[]};
+  }
+  store.set("digest", file);
+  state.theme = null; state.expanded.clear();
+  render();
+  window.scrollTo(0, 0);
+}
+
+function fmtDate(iso){
+  const d = new Date(iso + "T12:00:00");
+  return isNaN(d) ? iso : d.toLocaleDateString(undefined, {day:"numeric", month:"short", year:"numeric"});
+}
+
+function sections(){
+  const s = state.digest?.sections || {};
+  return {phd: s.phd || [], cardiothoracic: s.cardiothoracic || [], saved: Object.values(state.saved)};
+}
+
+function renderTabs(){
+  const secs = sections();
+  $("#tabs").innerHTML = Object.keys(LABELS).map(k => {
+    const unread = k === "saved" ? secs[k].length : secs[k].filter(c => !state.read[c.key]).length;
+    return `<button class="tab" role="tab" data-tab="${k}" aria-selected="${state.tab===k}">${LABELS[k]}<span class="n">${unread}</span></button>`;
+  }).join("");
+}
+
+function types(c){ return [...new Set((c.pub_types||[]).map(t => SHORT[t]).filter(Boolean))]; }
+
+function absHTML(text){
+  return String(text||"").split(/\n+/).map(line => {
+    const m = line.match(/^([A-Z][A-Z /&-]{2,40}):\s*(.*)$/);
+    return m ? `<p><b>${esc(m[1])}</b> ${esc(m[2])}</p>` : `<p>${esc(line)}</p>`;
+  }).join("");
+}
+
+function cardHTML(c, i){
+  const r = state.ratings[c.key] || {};
+  const open = state.expanded.has(c.key);
+  const ty = types(c);
+  const pills = [
+    ...(c.flags||[]).map(f => `<span class="pill flag">⚠︎ ${esc(f)}</span>`),
+    ...ty.map(t => `<span class="pill ${EVIDENCE.has(t)?"ev":""}">${esc(t)}</span>`),
+    ...(state.tab==="saved" && (c.streams||[]).includes("phd") ? [`<span class="pill phd">PhD</span>`] : []),
+    ...(c.themes||[]).map(t => `<span class="pill theme">${esc(t.replace(/_/g," "))}</span>`),
+  ].join("");
+  const status = r.v ? `<span class="status">${r.s==="sent"?"sent":"queued"}</span>` : "";
+  return `<article class="card ${state.read[c.key]?"read":""} ${open?"open":""}" data-key="${esc(c.key)}">
+    <span class="rank">${i+1}</span>
+    <a class="title" href="${esc(c.url||"#")}" target="_blank" rel="noopener" data-act="open">${esc(c.title||"(no title)")}</a>
+    <div class="meta">${[c.journal?`<i>${esc(c.journal)}</i>`:"", esc(c.pub_date||"")].filter(Boolean).join(" · ")}</div>
+    ${pills ? `<div class="pills">${pills}</div>` : ""}
+    ${c.abstract ? `<div class="abs ${open?"":"clamp"}">${absHTML(c.abstract)}</div>` : ""}
+    <div class="actions">
+      <button class="act up" data-act="up" aria-pressed="${r.v==="up"}" aria-label="Thumbs up">👍</button>
+      <button class="act down" data-act="down" aria-pressed="${r.v==="down"}" aria-label="Thumbs down">👎</button>
+      <button class="act save" data-act="save" aria-pressed="${!!state.saved[c.key]}" aria-label="Save">${state.saved[c.key]?"★":"☆"}</button>
+      ${status}
+      ${c.abstract ? `<button class="act more" data-act="more">${open?"Less":"More"}</button>` : ""}
+    </div>
+  </article>`;
+}
+
+function render(){
+  renderTabs();
+  const secs = sections();
+  let cards = secs[state.tab] || [];
+  const themeCounts = {};
+  cards.forEach(c => (c.themes||[]).forEach(t => themeCounts[t] = (themeCounts[t]||0) + 1));
+  if (state.theme && !themeCounts[state.theme]) state.theme = null;
+  const q = state.q.trim().toLowerCase();
+  const shown = cards.filter(c =>
+    (!state.theme || (c.themes||[]).includes(state.theme)) &&
+    (!state.unread || !state.read[c.key]) &&
+    (!q || `${c.title} ${c.abstract} ${c.journal}`.toLowerCase().includes(q)));
+
+  let h = "";
+  if (state.sample) h += `<div class="banner info"><b>Sample data.</b> No digest has been published yet. The weekly GitHub Action fills this in after its first run.</div>`;
+  if (state.offline) h += `<div class="banner warn"><b>Offline.</b> This week hasn’t been downloaded on this device yet.</div>`;
+  const fl = state.digest?.newly_flagged || [];
+  if (fl.length && state.tab !== "saved") h += `<div class="flaglist"><h2>⚠︎ Previously shown papers newly flagged</h2><ul>${
+    fl.map(f => `<li><b>${esc((f.flags||[]).join(" · "))}</b> — <a href="https://pubmed.ncbi.nlm.nih.gov/${esc(f.pmid)}/" target="_blank" rel="noopener">${esc(f.title)}</a></li>`).join("")}</ul></div>`;
+  h += `<div class="tools"><label class="sr" for="q">Search</label><input id="q" type="search" placeholder="Search this week" value="${esc(state.q)}">
+        <button class="toggle" id="unreadBtn" aria-pressed="${state.unread}">Unread</button></div>`;
+  const themes = Object.entries(themeCounts).sort((a,b) => b[1]-a[1]);
+  if (themes.length) h += `<div class="chips">${themes.map(([t,n]) =>
+    `<button class="chip" data-theme="${esc(t)}" aria-pressed="${state.theme===t}">${esc(t.replace(/_/g," "))} ${n}</button>`).join("")}</div>`;
+  const unreadN = cards.filter(c => !state.read[c.key]).length;
+  h += `<div class="summary"><span>${shown.length} of ${cards.length} papers${state.tab!=="saved" ? ` · ${unreadN} unread` : ""}</span>
+        ${state.tab!=="saved" && unreadN ? `<button class="linkbtn" id="allRead">Mark all read</button>` : ""}</div>`;
+  h += shown.length ? shown.map(cardHTML).join("") :
+       `<div class="empty">${state.tab==="saved" ? "Tap ☆ on a paper to keep it here." : cards.length ? "Nothing matches." : "Nothing new this week."}</div>`;
+  $("#main").innerHTML = h;
+  renderSendbar();
+}
+
+function renderSendbar(){
+  const q = Object.values(state.ratings).filter(r => r.s === "queued");
+  const up = q.filter(r => r.v==="up").length, down = q.length - up;
+  $("#sendbar").style.display = q.length ? "block" : "none";
+  $("#sendtext").textContent = `${q.length} queued · 👍${up} 👎${down}`;
+}
+
+function findCard(key){
+  const s = sections();
+  return [...s.phd, ...s.cardiothoracic, ...s.saved].find(c => c.key === key);
+}
+
+function markRead(key){ if (!state.read[key]){ state.read[key] = 1; store.set("read", state.read); } }
+
+document.addEventListener("click", e => {
+  const tab = e.target.closest("[data-tab]");
+  if (tab){ state.tab = tab.dataset.tab; store.set("tab", state.tab); state.theme = null; render(); window.scrollTo(0,0); return; }
+  const chip = e.target.closest("[data-theme]");
+  if (chip){ state.theme = state.theme === chip.dataset.theme ? null : chip.dataset.theme; render(); return; }
+  if (e.target.id === "unreadBtn"){ state.unread = !state.unread; render(); return; }
+  if (e.target.id === "allRead"){
+    (sections()[state.tab]||[]).forEach(c => state.read[c.key] = 1); store.set("read", state.read); render(); return;
+  }
+  const btn = e.target.closest("[data-act]"); if (!btn) return;
+  const card = btn.closest(".card"); const key = card?.dataset.key; if (!key) return;
+  const act = btn.dataset.act;
+  if (act === "open"){ markRead(key); setTimeout(render, 300); return; }
+  if (act === "more"){ state.expanded.has(key) ? state.expanded.delete(key) : (state.expanded.add(key), markRead(key)); render(); return; }
+  if (act === "save"){
+    if (state.saved[key]) delete state.saved[key]; else { const c = findCard(key); if (c) state.saved[key] = c; }
+    store.set("saved", state.saved); render(); return;
+  }
+  if (act === "up" || act === "down"){
+    if (state.sample){ toast("Sample paper: ratings start with your first real digest."); return; }
+    const cur = state.ratings[key];
+    if (cur && cur.v === act && cur.s === "queued") delete state.ratings[key];
+    else state.ratings[key] = {v:act, s:"queued", t:Date.now()};
+    markRead(key); store.set("ratings", state.ratings); render();
+  }
+});
+document.addEventListener("input", e => {
+  if (e.target.id === "q"){ state.q = e.target.value; const pos = e.target.selectionStart; render();
+    const q = $("#q"); q.focus(); q.setSelectionRange(pos, pos); }
+});
+$("#digestSel").addEventListener("change", e => { if (!state.sample) openDigest(e.target.value); });
+
+$("#clearQueue").onclick = () => {
+  for (const [k, r] of Object.entries(state.ratings)) if (r.s === "queued") delete state.ratings[k];
+  store.set("ratings", state.ratings); render();
+};
+
+function queuedText(){
+  return Object.entries(state.ratings).filter(([,r]) => r.s === "queued").map(([k,r]) => `${k} ${r.v}`).join(", ");
+}
+function markSent(){
+  for (const r of Object.values(state.ratings)) if (r.s === "queued") r.s = "sent";
+  store.set("ratings", state.ratings); render();
+}
+
+$("#sendBtn").onclick = async () => {
+  const {owner, repo, branch, token} = state.cfg;
+  const text = queuedText(); if (!text) return;
+  if (!owner || !repo){ toast("Set your GitHub owner and repository first."); openSettings(); return; }
+  if (token){
+    $("#sendBtn").disabled = true;
+    try {
+      const r = await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/actions/workflows/lit-radar-rate.yml/dispatches`, {
+        method:"POST",
+        headers:{"Accept":"application/vnd.github+json","Authorization":`Bearer ${token}`,"X-GitHub-Api-Version":"2022-11-28"},
+        body: JSON.stringify({ref: branch || "main", inputs: {ratings: text}}),
+      });
+      if (r.status === 204 || r.ok){ markSent(); toast("Sent. The ranking learns from them next week."); }
+      else if (r.status === 401) toast("Token rejected (401). Check it in Settings.", 4000);
+      else if (r.status === 403 || r.status === 404) toast(`GitHub said ${r.status}: the token needs Actions read/write on ${owner}/${repo}, and the workflow must be on ${branch||"main"}.`, 6000);
+      else toast(`GitHub said ${r.status}. Try again later.`, 4000);
+    } catch { toast("Couldn’t reach GitHub. Your ratings are still queued.", 4000); }
+    finally { $("#sendBtn").disabled = false; }
+    return;
+  }
+  try { await navigator.clipboard.writeText(text); } catch {}
+  $("#manualText").textContent = text;
+  window.open(`https://github.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/actions/workflows/lit-radar-rate.yml`, "_blank", "noopener");
+  $("#manual").showModal();
+};
+$("#manual").addEventListener("close", () => { if ($("#manual").returnValue === "done") markSent(); });
+
+function openSettings(){
+  $("#sOwner").value = state.cfg.owner||""; $("#sRepo").value = state.cfg.repo||"";
+  $("#sBranch").value = state.cfg.branch||"main"; $("#sToken").value = state.cfg.token||"";
+  $("#settings").showModal();
+}
+$("#settingsBtn").onclick = openSettings;
+$("#settings").addEventListener("close", () => {
+  if ($("#settings").returnValue !== "save") return;
+  state.cfg = {owner:$("#sOwner").value.trim(), repo:$("#sRepo").value.trim(),
+               branch:$("#sBranch").value.trim() || "main", token:$("#sToken").value.trim()};
+  store.set("cfg", state.cfg); toast("Saved on this device.");
+});
+$("#resetBtn").onclick = () => {
+  if (!confirm("Clear read marks, saved papers, queued ratings and settings on this device?")) return;
+  try { Object.keys(localStorage).filter(k => k.startsWith("lr:")).forEach(k => localStorage.removeItem(k)); } catch {}
+  location.reload();
+};
+
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1"))
+  navigator.serviceWorker.register("./sw.js").catch(() => {});
+
+load().catch(err => { $("#main").innerHTML = `<div class="empty">Couldn’t load: ${esc(err.message)}</div>`; });
+</script>
+</body>
+</html>

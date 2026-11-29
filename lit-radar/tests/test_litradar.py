@@ -284,3 +284,45 @@ def test_run_end_to_end(cfg, tmp_path, monkeypatch):
     store.rate(row["key"], 1, row["stream"], row["text"])
     assert store.ratings()[0][1] == 1
     store.close()
+
+
+# ---- CLI -------------------------------------------------------------------
+def test_parse_ratings():
+    from litradar.cli import parse_ratings
+    assert parse_ratings(["pmid:1 up, `pmid:2` DOWN;"]) == [("pmid:1", "up"), ("pmid:2", "down")]
+    assert parse_ratings(["pmid:1", "up", "doi:10.1/x", "down"])[1] == ("doi:10.1/x", "down")
+    with pytest.raises(ValueError):
+        parse_ratings(["pmid:1"])
+    with pytest.raises(ValueError):
+        parse_ratings(["pmid:1 maybe"])
+
+
+def test_cli_rate_batch_and_index(tmp_path):
+    from litradar.cli import main, write_index
+    db = tmp_path / "s.db"
+    s = Store(db)
+    for pmid in ("1", "2"):
+        p = Paper(title=f"T{pmid}", pmid=pmid)
+        s.record_shown([(p, "phd")], TODAY)
+    s.close()
+    assert main(["rate", "pmid:1 up, 2 down, pmid:999 up", "--state", str(db)]) == 0
+    assert main(["rate", "pmid:999 up", "--state", str(db)]) == 1
+    s = Store(db)
+    assert sorted(r for _, r, _ in s.ratings()) == [-1, 1]
+    s.close()
+    (tmp_path / "2026-11-30.json").write_text('{"date":"2026-11-30","sections":{"phd":[{}]},'
+                                              '"newly_flagged":[]}')
+    (tmp_path / "2026-11-23.json").write_text('{"date":"2026-11-23","sections":{},'
+                                              '"newly_flagged":[{}]}')
+    write_index(tmp_path)
+    import json
+    idx = json.loads((tmp_path / "index.json").read_text())["digests"]
+    assert [d["date"] for d in idx] == ["2026-11-30", "2026-11-23"]
+    assert idx[0]["counts"] == {"phd": 1} and idx[1]["flagged"] == 1
+
+
+def test_keys_have_no_spaces():
+    from litradar.cli import parse_ratings
+    k = Paper(title="A paper with  no identifiers").key
+    assert " " not in k and k == Paper(title="a paper WITH no identifiers").key
+    assert parse_ratings([f"{k} up"]) == [(k, "up")]

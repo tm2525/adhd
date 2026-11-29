@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 from dataclasses import dataclass, field
 
 
@@ -43,7 +44,9 @@ class Paper:
             return f"pmid:{self.pmid}"
         if self.doi:
             return f"doi:{self.doi}"
-        return "title:" + " ".join(self.title.lower().split())[:200]
+        # no spaces, so keys can be batched as "KEY up, KEY down"
+        norm = " ".join(self.title.lower().split())
+        return "title:" + hashlib.sha1(norm.encode("utf-8")).hexdigest()[:16]
 
     @property
     def text(self) -> str:

@@ -56,6 +56,27 @@ stored in the repo:
    - Papers shown in the last `recheck_days` are re-checked every run, and newly flagged
      ones are listed at the top of the digest.
 
+## Phone app
+
+`app/` is an installable web app for reading digests and rating papers. Once GitHub
+Pages is on, it lives at `https://<owner>.github.io/<repo>/lit-radar/app/`. Open it in
+Safari and use Share → **Add to Home Screen**.
+
+- Each week's digest has PhD, Cardiothoracic and ★ Saved tabs. You can filter by theme,
+  search, show unread papers only, and expand the full abstract.
+- Read marks and saved papers are stored on the phone. The latest digest you've opened
+  stays readable offline.
+- 👍/👎 add ratings to a queue, and **Send** submits them in one run of the rating
+  workflow. Ratings go in one batch because GitHub would cancel rapid separate runs.
+  - **Without a token:** Send copies the ratings and opens the workflow page for you to
+    paste them and run it.
+  - **With a fine-grained token** (only this repo, *Actions: read and write* only, saved in
+    Settings ⚙︎ on the phone): Send submits them in one tap.
+- Until the first digest is published, the app shows clearly labelled sample data.
+
+To turn on GitHub Pages: Settings → Pages → Deploy from a branch → `main` / root. The
+Peak Window README already describes this, so it may already be on.
+
 ## Running it on GitHub Actions
 
 Two workflows live in `.github/workflows/`:
@@ -69,9 +90,10 @@ Two workflows live in `.github/workflows/`:
 
   If the network or a test fails, the run fails and GitHub emails you. Nothing is marked
   as shown.
-- **Lit Radar rate paper** (`lit-radar-rate.yml`) runs from Actions → *Run workflow*, in
-  the GitHub app or website. Enter the key from a card (e.g. `pmid:40000001`) and pick
-  up/down. The rating is committed to the state file.
+- **Lit Radar rate paper** (`lit-radar-rate.yml`) records ratings. The phone app triggers
+  it, or you can start it from Actions → *Run workflow*. Its `ratings` input takes one or
+  more pairs, e.g. `pmid:40000001 up, pmid:40000002 down`. The ratings are committed to the
+  state file.
 
 Both workflows share a concurrency group, so they never write the state file at the same
 time.

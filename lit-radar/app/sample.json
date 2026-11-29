@@ -1,0 +1,419 @@
+{
+ "date": "2026-11-30",
+ "sections": {
+  "phd": [
+   {
+    "key": "title:ec81cc6e0f6bce3d",
+    "pmid": null,
+    "doi": null,
+    "title": "[Sample] Central versus peripheral cannulation for ECMO after cardiac surgery: a systematic review and meta-analysis",
+    "journal": "Ann Thorac Surg",
+    "pub_date": "2026-11-24",
+    "pub_types": [
+     "Journal Article",
+     "Systematic Review",
+     "Meta-Analysis"
+    ],
+    "abstract": "Central cannulation was associated with more bleeding and re-exploration; peripheral cannulation with limb ischaemia. Survival to discharge did not differ.",
+    "url": "",
+    "flags": [],
+    "themes": [
+     "cannulation",
+     "anticoagulation",
+     "outcomes"
+    ],
+    "score": 1.9,
+    "score_parts": {
+     "profile": 1.0,
+     "cosine": 0.2279,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.4,
+     "phd_boost": 0.5,
+     "boosted_for": [
+      "Meta-Analysis",
+      "Systematic Review"
+     ]
+    },
+    "sources": [],
+    "queries": [],
+    "streams": [
+     "phd"
+    ]
+   },
+   {
+    "key": "title:0d7d274c53fe6631",
+    "pmid": null,
+    "doi": null,
+    "title": "[Sample] Timing of VA-ECMO initiation for postcardiotomy shock: intraoperative versus postoperative",
+    "journal": "Eur J Cardiothorac Surg",
+    "pub_date": "2026-11-24",
+    "pub_types": [
+     "Journal Article",
+     "Multicenter Study"
+    ],
+    "abstract": "BACKGROUND: Optimal timing of VA-ECMO after cardiac surgery is unclear.\nMETHODS: Multicentre registry analysis of patients with postcardiotomy cardiogenic shock.\nRESULTS: Intraoperative initiation was associated with lower in-hospital mortality and less acute kidney injury.\nCONCLUSIONS: Early support may improve survival.",
+    "url": "",
+    "flags": [],
+    "themes": [
+     "timing",
+     "renal",
+     "outcomes",
+     "registries"
+    ],
+    "score": 1.2422,
+    "score_parts": {
+     "profile": 0.642,
+     "cosine": 0.1635,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.1,
+     "phd_boost": 0.5,
+     "boosted_for": [
+      "Multicenter Study"
+     ]
+    },
+    "sources": [],
+    "queries": [],
+    "streams": [
+     "phd"
+    ]
+   },
+   {
+    "key": "title:ecdbe60f24239abf",
+    "pmid": null,
+    "doi": null,
+    "title": "[Sample] Left ventricular unloading with Impella during postcardiotomy VA-ECMO",
+    "journal": "J Thorac Cardiovasc Surg",
+    "pub_date": "2026-11-24",
+    "pub_types": [
+     "Journal Article"
+    ],
+    "abstract": "BACKGROUND: LV distension on VA-ECMO may impair myocardial recovery.\nMETHODS: Propensity-matched cohort of ECPELLA versus VA-ECMO alone.\nRESULTS: Unloading was associated with higher weaning rates but more haemolysis and bleeding.",
+    "url": "",
+    "flags": [],
+    "themes": [
+     "weaning",
+     "unloading",
+     "anticoagulation"
+    ],
+    "score": 1.0028,
+    "score_parts": {
+     "profile": 0.503,
+     "cosine": 0.1384,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.0,
+     "phd_boost": 0.5
+    },
+    "sources": [],
+    "queries": [],
+    "streams": [
+     "phd"
+    ]
+   },
+   {
+    "key": "title:4c14c6180dd4b9e1",
+    "pmid": null,
+    "doi": null,
+    "title": "[Sample] Long-term quality of life in survivors of postcardiotomy ECLS",
+    "journal": "Perfusion",
+    "pub_date": "2026-11-24",
+    "pub_types": [
+     "Journal Article"
+    ],
+    "abstract": "Five-year follow-up of survivors showed acceptable quality of life despite neurological complications in a minority.",
+    "url": "",
+    "flags": [
+     "Expression of concern"
+    ],
+    "themes": [
+     "neuro",
+     "outcomes"
+    ],
+    "score": 0.8591,
+    "score_parts": {
+     "profile": 0.359,
+     "cosine": 0.1126,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.0,
+     "phd_boost": 0.5
+    },
+    "sources": [],
+    "queries": [],
+    "streams": [
+     "phd"
+    ]
+   },
+   {
+    "key": "title:5f96161e766a5c09",
+    "pmid": null,
+    "doi": null,
+    "title": "[Sample] Prediction model for weaning from VA-ECMO after cardiac surgery",
+    "journal": "ASAIO J",
+    "pub_date": "2026-11-24",
+    "pub_types": [
+     "Journal Article"
+    ],
+    "abstract": "A machine learning risk model using lactate, pulsatility and echocardiographic indices predicted successful decannulation.",
+    "url": "",
+    "flags": [],
+    "themes": [
+     "weaning",
+     "prediction"
+    ],
+    "score": 0.6961,
+    "score_parts": {
+     "profile": 0.196,
+     "cosine": 0.0832,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.0,
+     "phd_boost": 0.5
+    },
+    "sources": [],
+    "queries": [],
+    "streams": [
+     "phd"
+    ]
+   },
+   {
+    "key": "title:7d300ba2b5ff6797",
+    "pmid": null,
+    "doi": null,
+    "title": "[Sample] Bivalirudin versus heparin anticoagulation on venoarterial ECMO",
+    "journal": "Artif Organs",
+    "pub_date": "2026-11-24",
+    "pub_types": [
+     "Journal Article",
+     "Letter"
+    ],
+    "abstract": "Bivalirudin was associated with fewer thrombosis events and similar bleeding.",
+    "url": "",
+    "flags": [],
+    "themes": [
+     "anticoagulation"
+    ],
+    "score": 0.35,
+    "score_parts": {
+     "profile": 0.0,
+     "cosine": 0.0479,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": -0.15,
+     "phd_boost": 0.5,
+     "boosted_for": [
+      "Letter"
+     ]
+    },
+    "sources": [],
+    "queries": [],
+    "streams": [
+     "phd"
+    ]
+   }
+  ],
+  "cardiothoracic": [
+   {
+    "key": "title:589428f8f77b7d19",
+    "pmid": null,
+    "doi": null,
+    "title": "[Sample] Total arterial versus single arterial grafting in CABG: a randomised trial",
+    "journal": "N Engl J Med",
+    "pub_date": "2026-11-24",
+    "pub_types": [
+     "Journal Article",
+     "Randomized Controlled Trial",
+     "Multicenter Study"
+    ],
+    "abstract": "Multicentre randomised trial of radial artery and bilateral internal thoracic artery grafting in coronary artery bypass surgery. Primary outcome: ten-year mortality.",
+    "url": "",
+    "flags": [],
+    "themes": [
+     "coronary"
+    ],
+    "score": 1.337,
+    "score_parts": {
+     "profile": 0.937,
+     "cosine": 0.0667,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.4,
+     "phd_boost": 0.0,
+     "boosted_for": [
+      "Randomized Controlled Trial",
+      "Multicenter Study"
+     ]
+    },
+    "sources": [],
+    "queries": [],
+    "streams": [
+     "cardiothoracic"
+    ]
+   },
+   {
+    "key": "title:b8d29a0ae6767527",
+    "pmid": null,
+    "doi": null,
+    "title": "[Sample] Transcatheter versus surgical tricuspid repair",
+    "journal": "JTCVS Open",
+    "pub_date": "2026-11-24",
+    "pub_types": [
+     "Journal Article"
+    ],
+    "abstract": "Registry comparison of transcatheter and surgical tricuspid valve repair.",
+    "url": "",
+    "flags": [],
+    "themes": [
+     "valve"
+    ],
+    "score": 1.0,
+    "score_parts": {
+     "profile": 1.0,
+     "cosine": 0.0702,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.0,
+     "phd_boost": 0.0
+    },
+    "sources": [],
+    "queries": [],
+    "streams": [
+     "cardiothoracic"
+    ]
+   },
+   {
+    "key": "title:829b9598c616e088",
+    "pmid": null,
+    "doi": null,
+    "title": "[Sample] Simulation training and the learning curve in robotic lobectomy",
+    "journal": "Ann Thorac Surg",
+    "pub_date": "2026-11-24",
+    "pub_types": [
+     "Journal Article"
+    ],
+    "abstract": "Structured simulation shortened the learning curve for robotic lobectomy.",
+    "url": "",
+    "flags": [],
+    "themes": [
+     "lung_cancer",
+     "training_quality"
+    ],
+    "score": 0.8719,
+    "score_parts": {
+     "profile": 0.872,
+     "cosine": 0.0631,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.0,
+     "phd_boost": 0.0
+    },
+    "sources": [],
+    "queries": [],
+    "streams": [
+     "cardiothoracic"
+    ]
+   },
+   {
+    "key": "title:d4e3b40dc5ec0f40",
+    "pmid": null,
+    "doi": null,
+    "title": "[Sample] Segmentectomy versus lobectomy for small peripheral NSCLC: updated meta-analysis",
+    "journal": "J Thorac Oncol",
+    "pub_date": "2026-11-24",
+    "pub_types": [
+     "Journal Article",
+     "Meta-Analysis"
+    ],
+    "abstract": "Segmentectomy was non-inferior to lobectomy for overall survival in tumours under 2 cm; VATS and robotic approaches were included.",
+    "url": "",
+    "flags": [],
+    "themes": [
+     "lung_cancer"
+    ],
+    "score": 0.7915,
+    "score_parts": {
+     "profile": 0.591,
+     "cosine": 0.0474,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.2,
+     "phd_boost": 0.0,
+     "boosted_for": [
+      "Meta-Analysis"
+     ]
+    },
+    "sources": [],
+    "queries": [],
+    "streams": [
+     "cardiothoracic"
+    ]
+   },
+   {
+    "key": "title:d4a9b8c7d2c55fb2",
+    "pmid": null,
+    "doi": null,
+    "title": "[Sample] Frozen elephant trunk for acute type A aortic dissection",
+    "journal": "Interdiscip Cardiovasc Thorac Surg",
+    "pub_date": "2026-11-24",
+    "pub_types": [
+     "Journal Article"
+    ],
+    "abstract": "Single-centre outcomes of total aortic arch replacement with frozen elephant trunk in acute aortic dissection.",
+    "url": "",
+    "flags": [],
+    "themes": [
+     "aorta"
+    ],
+    "score": 0.4682,
+    "score_parts": {
+     "profile": 0.468,
+     "cosine": 0.0405,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.0,
+     "phd_boost": 0.0
+    },
+    "sources": [],
+    "queries": [],
+    "streams": [
+     "cardiothoracic"
+    ]
+   },
+   {
+    "key": "title:44c3a88f04ebd5a7",
+    "pmid": null,
+    "doi": null,
+    "title": "[Sample] Vasoplegia after cardiopulmonary bypass: incidence and outcomes",
+    "journal": "J Cardiothorac Vasc Anesth",
+    "pub_date": "2026-11-24",
+    "pub_types": [
+     "Journal Article"
+    ],
+    "abstract": "Vasoplegia occurred in 20% and was associated with acute kidney injury and longer ICU stay.",
+    "url": "",
+    "flags": [],
+    "themes": [
+     "critical_care"
+    ],
+    "score": 0.0,
+    "score_parts": {
+     "profile": 0.0,
+     "cosine": 0.0144,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.0,
+     "phd_boost": 0.0
+    },
+    "sources": [],
+    "queries": [],
+    "streams": [
+     "cardiothoracic"
+    ]
+   }
+  ]
+ },
+ "newly_flagged": [],
+ "sample": true
+}
