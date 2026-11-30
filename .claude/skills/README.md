@@ -11,8 +11,10 @@ A Claude skill for working like a senior architect and interior designer: it run
 - `assets/example-layout.json` is a worked one-bed apartment that passes the check.
 
 ```bash
-python skills/architect-interior-designer/scripts/floorplan.py layout.json -o plan.svg --check
-python skills/architect-interior-designer/scripts/scene3d.py layout.json -o model.html
+python .claude/skills/architect-interior-designer/scripts/floorplan.py layout.json -o plan.svg --check
+python .claude/skills/architect-interior-designer/scripts/scene3d.py layout.json -o model.html
 ```
 
-To install, upload `architect-interior-designer` as a skill in claude.ai (Settings → Capabilities → Skills), or copy the folder to `~/.claude/skills/` for Claude Code.
+Claude Code loads it automatically in any session on this repo (it lives in `.claude/skills/`). Elsewhere, upload `architect-interior-designer` as a skill in claude.ai (Settings → Capabilities → Skills), or copy the folder to `~/.claude/skills/` for Claude Code.
+
+Projects using it: `designs/grange-hall-n16/` (rebuild its plans with the commands above, run from inside that folder with `../../.claude/skills/architect-interior-designer/scripts/...`).
