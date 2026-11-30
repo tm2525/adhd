@@ -1,0 +1,45 @@
+{
+  "title": "One-bed apartment — warm minimal",
+  "units": "cm",
+  "wall_thickness": 12,
+  "ceiling_height": 260,
+  "rooms": [
+    {"name": "Living / Kitchen", "x": 0,   "y": 0,   "w": 600, "h": 420, "floor": "#e3d5c0"},
+    {"name": "Bedroom",          "x": 600, "y": 0,   "w": 360, "h": 330, "floor": "#e8dccb"},
+    {"name": "Hall",             "x": 600, "y": 330, "w": 180, "h": 240, "floor": "#d9d4cc"},
+    {"name": "Bath",             "x": 780, "y": 330, "w": 180, "h": 240, "floor": "#dfe3e2"}
+  ],
+  "openings": [
+    {"type": "door",    "room": "Hall",    "side": "S", "offset": 45,  "width": 90, "swing": "in",  "hinge": "start"},
+    {"type": "opening", "room": "Hall",    "side": "W", "offset": 5,   "width": 80},
+    {"type": "door",    "room": "Hall",    "side": "N", "offset": 100, "width": 80, "swing": "out", "hinge": "end"},
+    {"type": "door",    "room": "Hall",    "side": "E", "offset": 100, "width": 75, "swing": "out", "hinge": "start"},
+    {"type": "window",  "room": "Living / Kitchen", "side": "N", "offset": 60,  "width": 180},
+    {"type": "window",  "room": "Living / Kitchen", "side": "N", "offset": 360, "width": 150},
+    {"type": "window",  "room": "Bedroom", "side": "E", "offset": 90, "width": 150},
+    {"type": "window",  "room": "Bath",    "side": "S", "offset": 20, "width": 60, "sill": 150}
+  ],
+  "furniture": [
+    {"name": "Rug 240×170",     "room": "Living / Kitchen", "kind": "rug", "x": 90,  "y": 70,  "w": 240, "d": 170, "facing": "E", "color": "#cbb89d"},
+    {"name": "Media unit",      "room": "Living / Kitchen", "x": 0,   "y": 100, "w": 180, "d": 45, "h": 50,  "facing": "E", "color": "#8a6a4f"},
+    {"name": "Coffee table",    "room": "Living / Kitchen", "x": 120, "y": 135, "w": 110, "d": 60, "h": 42,  "facing": "E", "color": "#b08968"},
+    {"name": "Sofa 3-seat",     "room": "Living / Kitchen", "x": 225, "y": 80,  "w": 220, "d": 95, "h": 82,  "facing": "W", "color": "#d6ccc2"},
+    {"name": "Armchair",        "room": "Living / Kitchen", "x": 120, "y": 320, "w": 80,  "d": 80, "h": 80,  "facing": "N", "color": "#a3b18a"},
+    {"name": "Floor lamp",      "room": "Living / Kitchen", "x": 280, "y": 300, "w": 40,  "d": 40, "h": 160, "facing": "N", "color": "#3d3d3d"},
+    {"name": "Worktop + sink",  "room": "Living / Kitchen", "x": 330, "y": 358, "w": 200, "d": 62, "h": 90,  "facing": "N", "color": "#e9e5df"},
+    {"name": "Fridge/oven tower","room": "Living / Kitchen", "x": 538, "y": 20,  "w": 125, "d": 62, "h": 220, "facing": "W", "color": "#e9e5df"},
+    {"name": "Dining table",    "room": "Living / Kitchen", "x": 380, "y": 180, "w": 140, "d": 80, "h": 75,  "facing": "S", "color": "#9c6644"},
+
+    {"name": "Rug",             "room": "Bedroom", "kind": "rug", "x": 100, "y": 10, "w": 240, "d": 170, "facing": "E", "color": "#d8cbb8"},
+    {"name": "Queen bed",       "room": "Bedroom", "x": 0,   "y": 50,  "w": 160, "d": 200, "h": 55,  "facing": "E", "color": "#f1ebe2"},
+    {"name": "Nightstand",      "room": "Bedroom", "x": 0,   "y": 5,   "w": 45,  "d": 40,  "h": 55,  "facing": "E", "color": "#8a6a4f"},
+    {"name": "Nightstand",      "room": "Bedroom", "x": 0,   "y": 210, "w": 45,  "d": 40,  "h": 55,  "facing": "E", "color": "#8a6a4f"},
+    {"name": "Wardrobe",        "room": "Bedroom", "x": 200, "y": 270, "w": 160, "d": 60,  "h": 220, "facing": "N", "color": "#cdbfae"},
+
+    {"name": "Bench + hooks",   "room": "Hall", "x": 0, "y": 95, "w": 100, "d": 40, "h": 45, "facing": "E", "color": "#b08968"},
+
+    {"name": "Shower 90×90",    "room": "Bath", "x": 90,  "y": 0,   "w": 90, "d": 90, "h": 200, "facing": "S", "color": "#cfe0e8"},
+    {"name": "Basin",           "room": "Bath", "x": 30,  "y": 0,   "w": 60, "d": 45, "h": 85,  "facing": "S", "color": "#ffffff"},
+    {"name": "WC",              "room": "Bath", "x": 120, "y": 175, "w": 40, "d": 65, "h": 80,  "facing": "N", "color": "#ffffff"}
+  ]
+}
