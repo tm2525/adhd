@@ -1,5 +1,5 @@
 {
- "title": "Grange Hall N16 — Ground floor (proposal)",
+ "title": "Grange Hall N16 — Ground floor (proposal, option B)",
  "units": "cm",
  "wall_thickness": 14,
  "ceiling_height": 255,
@@ -183,127 +183,6 @@
    "color": "#e9e5df"
   },
   {
-   "name": "Rug 200×290",
-   "room": "Living",
-   "kind": "rug",
-   "x": 40,
-   "y": 115,
-   "w": 290,
-   "d": 200,
-   "facing": "E",
-   "color": "#c8b08a"
-  },
-  {
-   "name": "Low console",
-   "room": "Living",
-   "x": 0,
-   "y": 120,
-   "w": 180,
-   "d": 35,
-   "h": 45,
-   "facing": "E",
-   "color": "#6f4e37"
-  },
-  {
-   "name": "Coffee table",
-   "room": "Living",
-   "x": 79,
-   "y": 160,
-   "w": 100,
-   "d": 55,
-   "h": 40,
-   "facing": "E",
-   "color": "#a47148"
-  },
-  {
-   "name": "Sofa 220",
-   "room": "Living",
-   "x": 174,
-   "y": 100,
-   "w": 220,
-   "d": 95,
-   "h": 80,
-   "facing": "W",
-   "color": "#c7b9a5"
-  },
-  {
-   "name": "Armchair",
-   "room": "Living",
-   "x": 30,
-   "y": 400,
-   "w": 80,
-   "d": 80,
-   "h": 80,
-   "facing": "N",
-   "color": "#7d8f69"
-  },
-  {
-   "name": "Side table",
-   "room": "Living",
-   "x": 110,
-   "y": 425,
-   "w": 40,
-   "d": 40,
-   "h": 50,
-   "facing": "N",
-   "color": "#a47148"
-  },
-  {
-   "name": "Bookcase",
-   "room": "Living",
-   "x": 234,
-   "y": 320,
-   "w": 120,
-   "d": 35,
-   "h": 200,
-   "facing": "W",
-   "color": "#8c6a4f"
-  },
-  {
-   "name": "Tall fridge",
-   "room": "Kitchen / Dining",
-   "x": 0,
-   "y": 0,
-   "w": 65,
-   "d": 62,
-   "h": 200,
-   "facing": "E",
-   "color": "#e3ded6"
-  },
-  {
-   "name": "Sink run",
-   "room": "Kitchen / Dining",
-   "x": 0,
-   "y": 65,
-   "w": 237,
-   "d": 62,
-   "h": 90,
-   "facing": "E",
-   "color": "#ece8e1"
-  },
-  {
-   "name": "Dining table 160×90",
-   "room": "Kitchen / Dining",
-   "x": 145,
-   "y": 55,
-   "w": 160,
-   "d": 90,
-   "h": 75,
-   "facing": "S",
-   "color": "#8a5a3b"
-  },
-  {
-   "name": "Bench seat",
-   "room": "Kitchen / Dining",
-   "x": 165,
-   "y": 15,
-   "w": 120,
-   "d": 40,
-   "h": 45,
-   "facing": "S",
-   "color": "#b08968"
-  },
-  {
    "name": "Worktop · hob",
    "room": "Kitchen",
    "x": 0,
@@ -368,6 +247,116 @@
    "h": 120,
    "facing": "N",
    "color": "#8d8d8d"
+  },
+  {
+   "name": "Rug 170×240",
+   "room": "Living",
+   "kind": "rug",
+   "x": 30,
+   "y": 60,
+   "w": 240,
+   "d": 170,
+   "facing": "E",
+   "color": "#c8b08a"
+  },
+  {
+   "name": "Media console",
+   "room": "Living",
+   "x": 0,
+   "y": 95,
+   "w": 180,
+   "d": 35,
+   "h": 45,
+   "facing": "E",
+   "color": "#6f4e37"
+  },
+  {
+   "name": "Coffee table",
+   "room": "Living",
+   "x": 79,
+   "y": 135,
+   "w": 100,
+   "d": 55,
+   "h": 40,
+   "facing": "E",
+   "color": "#a47148"
+  },
+  {
+   "name": "Deep sofa 220",
+   "room": "Living",
+   "x": 174,
+   "y": 75,
+   "w": 220,
+   "d": 95,
+   "h": 80,
+   "facing": "W",
+   "color": "#c7b9a5"
+  },
+  {
+   "name": "Round table Ø110",
+   "room": "Living",
+   "x": 50,
+   "y": 365,
+   "w": 110,
+   "d": 110,
+   "h": 75,
+   "facing": "S",
+   "color": "#8a5a3b"
+  },
+  {
+   "name": "Sideboard",
+   "room": "Living",
+   "x": 224,
+   "y": 360,
+   "w": 130,
+   "d": 45,
+   "h": 80,
+   "facing": "W",
+   "color": "#8c6a4f"
+  },
+  {
+   "name": "Tall fridge",
+   "room": "Kitchen / Dining",
+   "x": 0,
+   "y": 0,
+   "w": 65,
+   "d": 62,
+   "h": 200,
+   "facing": "E",
+   "color": "#e3ded6"
+  },
+  {
+   "name": "Sink run",
+   "room": "Kitchen / Dining",
+   "x": 0,
+   "y": 65,
+   "w": 237,
+   "d": 62,
+   "h": 90,
+   "facing": "E",
+   "color": "#ece8e1"
+  },
+  {
+   "name": "Island 160×90",
+   "room": "Kitchen / Dining",
+   "x": 167,
+   "y": 40,
+   "w": 160,
+   "d": 90,
+   "h": 92,
+   "facing": "W",
+   "color": "#5f6b47"
+  },
+  {
+   "name": "3 stools",
+   "room": "Kitchen / Dining",
+   "x": 257,
+   "y": 45,
+   "w": 150,
+   "d": 40,
+   "h": 65,
+   "facing": "W",
+   "color": "#b08968"
   },
   {
    "name": "Shoe bench + hooks",
