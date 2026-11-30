@@ -15,7 +15,8 @@ SIDES = {
     "E": ((0, 1), (-1, 0)),
 }
 
-DEFAULT_HEIGHTS_CM = {"rug": 1, "item": 75}
+DEFAULT_HEIGHTS_CM = {"rug": 1, "item": 75, "fixture": 80}
+KINDS = ("item", "rug", "stair", "fixture")
 DEFAULT_COLORS = ["#c9b79c", "#a3b18a", "#b5838d", "#8d99ae", "#d4a373", "#9c6644", "#6d6875", "#e9c46a"]
 
 
@@ -101,6 +102,10 @@ class Layout:
             fail(f"furniture {f['name']!r} references unknown room {f['room']!r}")
         f.setdefault("kind", "item")
         f.setdefault("facing", "S")
+        if f["kind"] not in KINDS:
+            fail(f"furniture kind must be one of {KINDS}: {f}")
+        if f["kind"] == "stair":
+            f.setdefault("h", self.ceiling)
         if f["facing"] not in SIDES:
             fail(f"furniture facing must be N/S/E/W: {f}")
         f.setdefault("h", DEFAULT_HEIGHTS_CM.get(f["kind"], 75) * self.cm)

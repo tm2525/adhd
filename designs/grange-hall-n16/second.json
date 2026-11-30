@@ -1,0 +1,27 @@
+{
+  "title": "Grange Hall N16 — Second floor (proposal)",
+  "units": "cm", "wall_thickness": 12, "ceiling_height": 240,
+  "rooms": [
+    {"name": "Stairs",       "x": 0,   "y": 0,   "w": 277, "h": 116, "floor": "#d9cdb8"},
+    {"name": "Shower room",  "x": 0,   "y": 116, "w": 174, "h": 166, "floor": "#dfe3e2"},
+    {"name": "Top landing",  "x": 174, "y": 116, "w": 103, "h": 166, "floor": "#d9cdb8"},
+    {"name": "Bedroom 3",    "x": 0,   "y": 282, "w": 277, "h": 424, "floor": "#e2d3bc"}
+  ],
+  "openings": [
+    {"type": "opening", "room": "Stairs", "side": "S", "offset": 174, "width": 103},
+    {"type": "door",    "room": "Top landing", "side": "W", "offset": 91, "width": 70, "swing": "out", "hinge": "end"},
+    {"type": "opening", "room": "Bedroom 3", "side": "N", "offset": 183, "width": 80},
+    {"type": "window",  "room": "Bedroom 3", "side": "S", "offset": 20, "width": 237, "sill": 10}
+  ],
+  "furniture": [
+    {"name": "Stairs (arrive)", "room": "Stairs", "kind": "stair", "x": 30, "y": 10, "w": 90, "d": 200, "facing": "W", "color": "#b9a27f"},
+    {"name": "Shower 80×80", "room": "Shower room", "kind": "fixture", "x": 10, "y": 8, "w": 80, "d": 80, "h": 200, "facing": "S", "color": "#cfe0e8"},
+    {"name": "Basin", "room": "Shower room", "kind": "fixture", "x": 120, "y": 8, "w": 45, "d": 40, "h": 85, "facing": "S", "color": "#ffffff"},
+    {"name": "WC", "room": "Shower room", "kind": "fixture", "x": 15, "y": 105, "w": 40, "d": 65, "facing": "E", "color": "#ffffff"},
+
+    {"name": "Nightstand", "room": "Bedroom 3", "x": 0, "y": 0, "w": 40, "d": 40, "h": 55, "facing": "S", "color": "#8c6a4f"},
+    {"name": "Double bed", "room": "Bedroom 3", "x": 40, "y": 0, "w": 140, "d": 200, "h": 95, "facing": "S", "color": "#efe7dc"},
+    {"name": "Wardrobe", "room": "Bedroom 3", "x": 0, "y": 262, "w": 140, "d": 60, "h": 200, "facing": "E", "color": "#cdbfae"},
+    {"name": "Reading chair", "room": "Bedroom 3", "x": 180, "y": 310, "w": 75, "d": 75, "h": 80, "facing": "W", "color": "#7d8f69"}
+  ]
+}

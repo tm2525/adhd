@@ -90,6 +90,21 @@ def scene_data(L):
     for f in L.furniture:
         x0, y0, x1, y1 = f["box"]
         z0 = f.get("elevation", 0)
+        if f["kind"] == "stair":
+            n = max(int(round(f["h"] / (18 * L.cm))), 2)
+            for i in range(n):
+                a, b = i / n, (i + 1) / n
+                zt = f["h"] * (i + 1) / n
+                if f["facing"] == "N":
+                    bx = (x0, y1 - (y1 - y0) * b, x1, y1 - (y1 - y0) * a)
+                elif f["facing"] == "S":
+                    bx = (x0, y0 + (y1 - y0) * a, x1, y0 + (y1 - y0) * b)
+                elif f["facing"] == "E":
+                    bx = (x0 + (x1 - x0) * a, y0, x0 + (x1 - x0) * b, y1)
+                else:
+                    bx = (x1 - (x1 - x0) * b, y0, x1 - (x1 - x0) * a, y1)
+                furn.append(box(bx[0], bx[1], bx[2], bx[3], 0, zt, color=f["color"], name="", rug=True))
+            continue
         furn.append(box(x0, y0, x1, y1, z0, z0 + f["h"], color=f["color"], name=f["name"], rug=f["kind"] == "rug"))
     span = max(bx1 - bx0, by1 - by0) * m
     return dict(title=L.title, floors=floors, walls=walls, glass=glass, furniture=furn,

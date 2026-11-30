@@ -1,0 +1,230 @@
+<title>Grange Hall Design Proposal</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a drawing-set feel. Narrow reading column, plans run wider as "sheets", title-block labels in mono. */
+:root {
+  --bg: #f5f5f1; --surface: #ffffff; --fg: #23251f; --muted: #66695f; --line: #d9dad2;
+  --accent: #5f6b47; --accent-soft: #e6e9dc;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #181a16; --surface: #22251f; --fg: #ecede6; --muted: #a3a698; --line: #383b33;
+  --accent: #a9b88a; --accent-soft: #2c3225; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #181a16; --surface: #22251f; --fg: #ecede6; --muted: #a3a698; --line: #383b33;
+  --accent: #a9b88a; --accent-soft: #2c3225; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 16px/1.6 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 64px; }
+.wrap { max-width: 1040px; margin: 0 auto; }
+.read { max-width: 68ch; }
+h1, h2, h3 { font-family: var(--display); font-stretch: 112%; line-height: 1.1; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); font-weight: 800; letter-spacing: -0.01em; }
+h2 { font-size: clamp(1.5rem, 3.4vw, 2rem); font-weight: 700; }
+h3 { font-size: 1.1rem; font-weight: 700; }
+p { margin: 0; }
+.label { font: 500 0.72rem/1.3 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+header { padding-block: 48px 32px; border-bottom: 2px solid var(--fg); display: grid; gap: 18px; }
+.lede { font-size: 1.15rem; color: var(--fg); }
+.titleblock { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border: 1px solid var(--fg); }
+.titleblock div { padding: 10px 12px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); display: grid; gap: 2px; }
+.titleblock b { font: 600 1.05rem/1.2 var(--mono); font-variant-numeric: tabular-nums; }
+section { padding-block: 48px 8px; display: grid; gap: 20px; }
+.concept { font-family: var(--display); font-stretch: 105%; font-size: clamp(1.3rem, 3vw, 1.7rem); font-weight: 600; line-height: 1.3; color: var(--accent); max-width: 30ch; }
+.issues { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.issue { border-top: 3px solid var(--accent); padding-top: 12px; display: grid; gap: 6px; min-width: 0; }
+.issue h3 { font-size: 1rem; }
+.issue p { color: var(--muted); font-size: 0.95rem; }
+nav.floors { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); display: flex; gap: 4px; flex-wrap: wrap; padding-block: 10px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+nav.floors a { font: 500 0.8rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--fg); text-decoration: none; padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px; }
+nav.floors a:hover, nav.floors a:focus-visible { border-color: var(--fg); outline: none; }
+.floor { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+@media (max-width: 820px) { .floor { grid-template-columns: 1fr; } }
+.sheet { background: #fbfaf7; border: 1px solid var(--line); border-radius: 2px; overflow: hidden; }
+.sheet .plan { width: 100%; height: auto; display: block; }
+.sheet .cap { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 8px 12px; border-top: 1px solid #e3e1da; background: #fbfaf7; color: #55584e; font: 0.72rem var(--mono); letter-spacing: 0.04em; }
+.sheet .cap a { color: #3f4a2c; font-weight: 500; }
+.notes { display: grid; gap: 18px; min-width: 0; }
+.notes ul { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; }
+.notes li::marker { color: var(--accent); }
+.dims { font-family: var(--mono); font-size: 0.88em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+.sw { display: grid; gap: 6px; min-width: 0; }
+.chip { height: 84px; border-radius: 3px; border: 1px solid var(--line); }
+.sw b { font-weight: 600; font-size: 0.95rem; }
+.sw span { color: var(--muted); font-size: 0.85rem; }
+.sw code { font: 0.78rem var(--mono); color: var(--muted); }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 0.93rem; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 500 0.72rem var(--mono); text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); background: var(--accent-soft); }
+td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+tr.total td { font-weight: 600; border-top: 2px solid var(--fg); }
+.lightgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.lightgrid div { background: var(--surface); border: 1px solid var(--line); padding: 14px; display: grid; gap: 6px; min-width: 0; }
+.lightgrid p { color: var(--muted); font-size: 0.93rem; }
+ol.steps { margin: 0; padding-left: 1.3em; display: grid; gap: 10px; max-width: 70ch; }
+.caveat { border-left: 3px solid var(--accent); padding: 4px 0 4px 14px; color: var(--muted); max-width: 70ch; font-size: 0.95rem; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+
+<div class="wrap">
+<header>
+  <p class="label">Design proposal · rev A · traced from the agent's floor plan</p>
+  <h1>Grange Hall, N16</h1>
+  <p class="lede read">A three-storey, three-bedroom home with a walled courtyard. This proposal sets out a layout for every room, a palette, a lighting plan and a budgeted furniture list, using the agent's floor plans as the survey.</p>
+  <div class="titleblock">
+    <div><span class="label">Internal area</span><b>≈ 95 m²</b></div>
+    <div><span class="label">Courtyard</span><b>≈ 21 m²</b></div>
+    <div><span class="label">Floors</span><b>3</b></div>
+    <div><span class="label">Bedrooms / baths</span><b>3 / 2</b></div>
+    <div><span class="label">Style</span><b>Warm minimal</b></div>
+  </div>
+</header>
+
+<section>
+  <p class="label">Concept</p>
+  <p class="concept">One calm, warm thread from the courtyard gate to the top-floor bedroom: oak, limewash and olive, with the courtyard treated as a fourth room.</p>
+  <div class="issues">
+    <div class="issue"><h3>No hallway</h3><p>The front door opens straight into the kitchen-diner. A shoe bench, hooks and a mat zone beside the door give the house a place to land, so coats and bags don't drift onto the dining table.</p></div>
+    <div class="issue"><h3>One L-shaped room, three jobs</h3><p>The 6.88 × 5.56 m ground floor has to cook, eat and relax. A rug, a pendant over the table and a bookcase at the end of the sofa mark three zones without adding walls.</p></div>
+    <div class="issue"><h3>A narrow stair tower</h3><p>Everything upstairs hangs off a tight stair core. Carrying one wall colour and a runner up all three flights makes it feel like a single designed space rather than leftover corridor.</p></div>
+  </div>
+</section>
+
+<nav class="floors" aria-label="Floors">
+  <a href="#ground">Ground</a><a href="#first">First</a><a href="#second">Second</a><a href="#palette">Palette</a><a href="#lighting">Lighting</a><a href="#budget">Furniture &amp; budget</a><a href="#next">Next steps</a>
+</nav>
+
+<section id="ground">
+  <p class="label">Sheet 1 of 3</p>
+  <h2>Ground floor: kitchen, dining, living, courtyard</h2>
+  <div class="floor">
+    <figure class="sheet" style="margin:0">{{ground}}
+      <figcaption class="cap"><span>Scale bar on sheet · north assumed up</span><a href="ground-3d.html">Open 3D model →</a></figcaption></figure>
+    <div class="notes">
+      <div><h3>Living (by the stair)</h3><ul>
+        <li>Sofa <span class="dims">220 cm</span> on the long east wall, facing a low <span class="dims">35 cm</span>-deep console with a wall-mounted TV. Screen to seat ≈ <span class="dims">1.3 m</span>, which suits a 43–50″ screen.</li>
+        <li>Coffee table <span class="dims">40 cm</span> from the sofa (within reach). A <span class="dims">200 × 290</span> rug takes every leg of the seating.</li>
+        <li>Armchair and side table look out through the French doors. A bookcase at the sofa's end screens the living area from the entry route.</li>
+        <li>Both stair and utility doors swing clear of all furniture (checked).</li></ul></div>
+      <div><h3>Kitchen & dining</h3><ul>
+        <li>The existing L-shaped run stays in place, so there are no new plumbing runs. Tall fridge at the north end, sink under the side window, hob and oven toward the courtyard windows.</li>
+        <li>Table <span class="dims">160 × 90</span> seats six, with a bench on the wall side to save <span class="dims">≈ 40 cm</span>. There is <span class="dims">78 cm</span> between the worktop and the table edge, enough for one cook.</li>
+        <li>Shoe bench and hooks <span class="dims">98 cm</span> long beside the front door, clear of its swing.</li></ul></div>
+      <div><h3>Courtyard</h3><ul>
+        <li>Bistro set for two in the larger strip, a climbing-plant planter facing the French doors, and a planter bed along the street wall.</li>
+        <li>The path from gate to front door stays clear, and the bins stay in their store.</li>
+        <li>Pale paving in a tone close to the oak floor makes the living room read as running outside.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="first">
+  <p class="label">Sheet 2 of 3</p>
+  <h2>First floor: main bedroom, bedroom 2, bathroom</h2>
+  <div class="floor">
+    <figure class="sheet" style="margin:0">{{first}}
+      <figcaption class="cap"><span>Bay shown as a dressing area</span><a href="first-3d.html">Open 3D model →</a></figcaption></figure>
+    <div class="notes">
+      <div><h3>Bedroom 1 <span class="dims">3.96 × 3.07 m</span></h3><ul>
+        <li>UK king (<span class="dims">150 × 200</span>) headboard on the north wall, with nightstands both sides. That leaves <span class="dims">≈ 97 cm</span> at the foot, room for a bench and to walk past.</li>
+        <li>The small bay becomes a dressing area: a <span class="dims">139 cm</span> wardrobe wall with its own window, which keeps the bedroom free of a bulky wardrobe.</li>
+        <li>A slim <span class="dims">45 cm</span> desk under the side window doubles as a dressing table.</li></ul></div>
+      <div><h3>Bedroom 2 <span class="dims">3.27 × 2.93 m</span></h3><ul>
+        <li>Double bed with its headboard on the party wall, facing the triple window. The entry nook holds a <span class="dims">99 cm</span> wardrobe, so the room itself stays clear.</li>
+        <li>Works as a guest room or nursery. Swap the bed for a sofa bed and a desk to make a study.</li></ul></div>
+      <div><h3>Bathroom</h3><ul>
+        <li>Keep the existing bath, basin and WC positions. Refresh with a thermostatic shower over the bath, a glass screen, a mirrored cabinet over the basin and a heated towel rail.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="second">
+  <p class="label">Sheet 3 of 3</p>
+  <h2>Second floor: bedroom 3 with shower room</h2>
+  <div class="floor">
+    <figure class="sheet" style="margin:0">{{second}}
+      <figcaption class="cap"><span>Glazed doors on the south wall, per the agent's plan</span><a href="second-3d.html">Open 3D model →</a></figcaption></figure>
+    <div class="notes">
+      <div><h3>Bedroom 3 <span class="dims">4.24 × 2.77 m</span></h3><ul>
+        <li>A private top-floor suite. Double bed with its headboard against the shower-room wall, entered from the landing past the foot of the bed.</li>
+        <li>Wardrobe <span class="dims">140 cm</span> on the west wall, with <span class="dims">62 cm</span> clear of the bed. A reading chair sits by the glazed doors, the best light in the house.</li>
+        <li>Narrow rooms feel wider when the walls, trim and ceiling are all one colour: colour-drench in oat.</li></ul></div>
+      <div><h3>Shower room</h3><ul>
+        <li>Existing layout kept. A niche in the shower wall and a wall-hung basin with a drawer add storage without taking floor space.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="palette">
+  <p class="label">Palette & materials</p>
+  <h2>Limewash, oak, olive</h2>
+  <p class="read">Matched to the existing oak-tone floors. Hex values are for matching at a paint supplier; test large samples on two walls and look at them morning and evening before buying.</p>
+  <div class="swatches">
+    <div class="sw"><div class="chip" style="background:#eee7dc"></div><b>Limewash white</b><span>Main walls everywhere · matt</span><code>#EEE7DC</code></div>
+    <div class="sw"><div class="chip" style="background:#d8cbb6"></div><b>Oat</b><span>Stair core, bedroom 3 drenched, linen</span><code>#D8CBB6</code></div>
+    <div class="sw"><div class="chip" style="background:#b08a5e"></div><b>Natural oak</b><span>Floors, table, shelving</span><code>#B08A5E</code></div>
+    <div class="sw"><div class="chip" style="background:#5f6b47"></div><b>Deep olive</b><span>Kitchen fronts, armchair, runner stripe</span><code>#5F6B47</code></div>
+    <div class="sw"><div class="chip" style="background:#6b4a4f"></div><b>Smoked plum</b><span>Bedroom 1 headboard wall</span><code>#6B4A4F</code></div>
+    <div class="sw"><div class="chip" style="background:#b3925a"></div><b>Aged brass</b><span>Handles, taps, picture lights</span><code>#B3925A</code></div>
+  </div>
+  <p class="read">Textures: bouclé or performance linen on the sofa, a wool flatweave rug, honed stone or quartz worktops, ribbed glass in the mirrored cabinet, and terracotta pots outside.</p>
+</section>
+
+<section id="lighting">
+  <p class="label">Lighting</p>
+  <h2>Three layers on every floor</h2>
+  <div class="lightgrid">
+    <div><h3>Ground</h3><p>A linen drum pendant 75–85 cm above the dining table, on a dimmer. LED strip under the wall cabinets (3000K, CRI 90+). A floor lamp by the armchair and a picture light over the console. String or wall lights in the courtyard.</p></div>
+    <div><h3>Stairs</h3><p>Low wall lights at each turn, around 30 cm above the treads, on a two-way switch. They are safer at night than a single ceiling light and pick out the runner.</p></div>
+    <div><h3>Bedrooms</h3><p>Wall-mounted swing-arm readers either side of each bed (frees the nightstands). A warm 2700K ceiling light on a dimmer. Blackout blinds plus sheer curtains hung close to the ceiling.</p></div>
+    <div><h3>Bathrooms</h3><p>Bathroom-rated downlights, plus light at face height from either side of the mirror for shaving and make-up.</p></div>
+  </div>
+</section>
+
+<section id="budget">
+  <p class="label">Furniture, fixtures & equipment</p>
+  <h2>Shopping list and budget</h2>
+  <p class="read">Mid-market ranges in GBP, furniture and lighting only (no building work). Generic specifications so you can shop around.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Room</th><th>Item</th><th>Spec</th><th style="text-align:right">Budget</th></tr></thead>
+    <tbody>
+      <tr><td>Living</td><td>3-seat sofa</td><td>≤ 220 × 95 cm, performance linen or bouclé, oat</td><td class="num">£900–1,800</td></tr>
+      <tr><td>Living</td><td>Armchair</td><td>≈ 80 × 80 cm, olive</td><td class="num">£350–700</td></tr>
+      <tr><td>Living</td><td>Rug</td><td>200 × 290 cm wool flatweave</td><td class="num">£250–600</td></tr>
+      <tr><td>Living</td><td>Console, coffee &amp; side table</td><td>Oak, console 180 × 35 cm</td><td class="num">£450–900</td></tr>
+      <tr><td>Living</td><td>Bookcase</td><td>120 × 35 × 200 cm</td><td class="num">£200–500</td></tr>
+      <tr><td>Dining</td><td>Table + bench + 4 chairs</td><td>160 × 90 cm oak table, bench 120 cm</td><td class="num">£800–1,800</td></tr>
+      <tr><td>Entry</td><td>Shoe bench + hooks</td><td>≈ 100 × 35 cm</td><td class="num">£120–300</td></tr>
+      <tr><td>Bedroom 1</td><td>King bed + mattress</td><td>150 × 200 cm, upholstered headboard</td><td class="num">£900–2,000</td></tr>
+      <tr><td>Bedroom 1</td><td>Fitted wardrobe in bay</td><td>≈ 139 cm, made to measure</td><td class="num">£900–2,000</td></tr>
+      <tr><td>Bedroom 1</td><td>Nightstands, desk, bench</td><td>Oak / walnut</td><td class="num">£400–900</td></tr>
+      <tr><td>Bedroom 2</td><td>Double bed + mattress, wardrobe</td><td>135 × 190 cm; wardrobe ≈ 100 cm</td><td class="num">£700–1,500</td></tr>
+      <tr><td>Bedroom 3</td><td>Double bed, wardrobe, chair</td><td>Wardrobe 140 cm</td><td class="num">£900–1,900</td></tr>
+      <tr><td>All</td><td>Lighting package</td><td>Pendants, wall lights, lamps, strips</td><td class="num">£700–1,600</td></tr>
+      <tr><td>All</td><td>Curtains, blinds, textiles</td><td>Blackout + sheers, cushions, throws</td><td class="num">£600–1,400</td></tr>
+      <tr><td>Courtyard</td><td>Bistro set, planters, plants</td><td>Weatherproof, climbers + evergreens</td><td class="num">£400–1,000</td></tr>
+      <tr><td>All</td><td>Paint (DIY materials)</td><td>≈ 3 colours, whole house</td><td class="num">£300–600</td></tr>
+      <tr class="total"><td colspan="3">Total, plus 10% contingency on top</td><td class="num">£8,870–19,500</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="next">
+  <p class="label">Next steps</p>
+  <h2>Before you buy anything</h2>
+  <ol class="steps">
+    <li><b>Measure on site.</b> These plans are traced from the agent's drawing, accurate to about ±10 cm. Check the sofa wall, the dining zone and the bedroom 1 bay before ordering large pieces.</li>
+    <li><b>Find out which way the courtyard faces.</b> If it faces south or west, the olive and limewash scheme holds well. If it faces north, warm the whites up a step.</li>
+    <li><b>Check the stair and doorway widths</b> against sofa and bed sizes. Narrow London stairs often need a sofa with removable legs or one delivered in sections.</li>
+    <li><b>Order of work:</b> paint → lighting (an electrician for any new wall lights) → fitted wardrobe → floors and rugs → furniture → courtyard planting.</li>
+  </ol>
+  <p class="caveat">This proposal moves no walls. Wiring for new wall lights must be done by a registered electrician. If the building is leasehold or in a conservation area, check before changing windows, the front door or courtyard boundaries.</p>
+</section>
+</div>

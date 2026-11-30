@@ -1,0 +1,304 @@
+{
+ "title": "Grange Hall N16 — First floor (proposal)",
+ "units": "cm",
+ "wall_thickness": 12,
+ "ceiling_height": 250,
+ "rooms": [
+  {
+   "name": "Bedroom 1",
+   "x": 0,
+   "y": 490,
+   "w": 396,
+   "h": 307,
+   "floor": "#e2d3bc"
+  },
+  {
+   "name": "Dressing bay",
+   "x": 13,
+   "y": 797,
+   "w": 190,
+   "h": 139,
+   "floor": "#e2d3bc"
+  },
+  {
+   "name": "Landing",
+   "x": 396,
+   "y": 0,
+   "w": 131,
+   "h": 576,
+   "floor": "#d9cdb8"
+  },
+  {
+   "name": "Stairs",
+   "x": 527,
+   "y": 0,
+   "w": 170,
+   "h": 240,
+   "floor": "#d9cdb8"
+  },
+  {
+   "name": "Bathroom",
+   "x": 527,
+   "y": 240,
+   "w": 170,
+   "h": 237,
+   "floor": "#dfe3e2"
+  },
+  {
+   "name": "Bed 2 entry",
+   "x": 527,
+   "y": 477,
+   "w": 170,
+   "h": 99,
+   "floor": "#e2d3bc"
+  },
+  {
+   "name": "Bedroom 2",
+   "x": 404,
+   "y": 576,
+   "w": 293,
+   "h": 230,
+   "floor": "#e2d3bc"
+  }
+ ],
+ "openings": [
+  {
+   "type": "opening",
+   "room": "Dressing bay",
+   "side": "N",
+   "offset": 0,
+   "width": 190
+  },
+  {
+   "type": "window",
+   "room": "Bedroom 1",
+   "side": "W",
+   "offset": 117,
+   "width": 68
+  },
+  {
+   "type": "window",
+   "room": "Dressing bay",
+   "side": "E",
+   "offset": 40,
+   "width": 54
+  },
+  {
+   "type": "door",
+   "room": "Landing",
+   "side": "W",
+   "offset": 495,
+   "width": 75,
+   "swing": "out",
+   "hinge": "end"
+  },
+  {
+   "type": "opening",
+   "room": "Stairs",
+   "side": "W",
+   "offset": 0,
+   "width": 240
+  },
+  {
+   "type": "door",
+   "room": "Landing",
+   "side": "E",
+   "offset": 260,
+   "width": 70,
+   "swing": "out",
+   "hinge": "start"
+  },
+  {
+   "type": "door",
+   "room": "Landing",
+   "side": "E",
+   "offset": 480,
+   "width": 75,
+   "swing": "out",
+   "hinge": "start"
+  },
+  {
+   "type": "opening",
+   "room": "Bedroom 2",
+   "side": "N",
+   "offset": 123,
+   "width": 170
+  },
+  {
+   "type": "window",
+   "room": "Bedroom 2",
+   "side": "S",
+   "offset": 25,
+   "width": 240
+  }
+ ],
+ "furniture": [
+  {
+   "name": "Stairs from ground",
+   "room": "Landing",
+   "kind": "stair",
+   "x": 15,
+   "y": 0,
+   "w": 90,
+   "d": 160,
+   "facing": "N",
+   "color": "#b9a27f"
+  },
+  {
+   "name": "Stairs to top floor",
+   "room": "Stairs",
+   "kind": "stair",
+   "x": 0,
+   "y": 20,
+   "w": 90,
+   "d": 170,
+   "facing": "E",
+   "color": "#b9a27f"
+  },
+  {
+   "name": "King bed 150×200",
+   "room": "Bedroom 1",
+   "x": 105,
+   "y": 0,
+   "w": 160,
+   "d": 210,
+   "h": 100,
+   "facing": "S",
+   "color": "#efe7dc"
+  },
+  {
+   "name": "Nightstand",
+   "room": "Bedroom 1",
+   "x": 60,
+   "y": 0,
+   "w": 45,
+   "d": 40,
+   "h": 55,
+   "facing": "S",
+   "color": "#8c6a4f"
+  },
+  {
+   "name": "Nightstand",
+   "room": "Bedroom 1",
+   "x": 265,
+   "y": 0,
+   "w": 45,
+   "d": 40,
+   "h": 55,
+   "facing": "S",
+   "color": "#8c6a4f"
+  },
+  {
+   "name": "Desk",
+   "room": "Bedroom 1",
+   "x": 0,
+   "y": 91,
+   "w": 120,
+   "d": 45,
+   "h": 75,
+   "facing": "E",
+   "color": "#a47148"
+  },
+  {
+   "name": "Bench",
+   "room": "Bedroom 1",
+   "x": 125,
+   "y": 210,
+   "w": 120,
+   "d": 40,
+   "h": 45,
+   "facing": "S",
+   "color": "#b5a48e"
+  },
+  {
+   "name": "Wardrobe",
+   "room": "Dressing bay",
+   "x": 0,
+   "y": 0,
+   "w": 139,
+   "d": 60,
+   "h": 230,
+   "facing": "E",
+   "color": "#cdbfae"
+  },
+  {
+   "name": "Bath 170×70",
+   "room": "Bathroom",
+   "kind": "fixture",
+   "x": 0,
+   "y": 167,
+   "w": 170,
+   "d": 70,
+   "h": 58,
+   "facing": "N",
+   "color": "#ffffff"
+  },
+  {
+   "name": "WC",
+   "room": "Bathroom",
+   "kind": "fixture",
+   "x": 105,
+   "y": 5,
+   "w": 40,
+   "d": 65,
+   "facing": "W",
+   "color": "#ffffff"
+  },
+  {
+   "name": "Basin",
+   "room": "Bathroom",
+   "kind": "fixture",
+   "x": 125,
+   "y": 80,
+   "w": 60,
+   "d": 45,
+   "h": 85,
+   "facing": "W",
+   "color": "#ffffff"
+  },
+  {
+   "name": "Wardrobe",
+   "room": "Bed 2 entry",
+   "x": 110,
+   "y": 0,
+   "w": 99,
+   "d": 60,
+   "h": 220,
+   "facing": "W",
+   "color": "#cdbfae"
+  },
+  {
+   "name": "Double bed 135×190",
+   "room": "Bedroom 2",
+   "x": 0,
+   "y": 45,
+   "w": 140,
+   "d": 200,
+   "h": 95,
+   "facing": "E",
+   "color": "#efe7dc"
+  },
+  {
+   "name": "Nightstand",
+   "room": "Bedroom 2",
+   "x": 0,
+   "y": 0,
+   "w": 45,
+   "d": 40,
+   "h": 55,
+   "facing": "E",
+   "color": "#8c6a4f"
+  },
+  {
+   "name": "Nightstand",
+   "room": "Bedroom 2",
+   "x": 0,
+   "y": 185,
+   "w": 45,
+   "d": 40,
+   "h": 55,
+   "facing": "E",
+   "color": "#8c6a4f"
+  }
+ ]
+}

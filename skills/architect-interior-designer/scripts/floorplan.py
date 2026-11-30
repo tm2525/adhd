@@ -30,7 +30,7 @@ def check(L):
     errors, warnings = [], []
     c = L.cm
     min_path = 60 * c
-    solid = [f for f in L.furniture if f["kind"] != "rug" and f.get("elevation", 0) == 0]
+    solid = [f for f in L.furniture if f["kind"] not in ("rug", "stair") and f.get("elevation", 0) == 0]
 
     for f in L.furniture:
         r = L.rooms[f["room"]]
@@ -38,11 +38,39 @@ def check(L):
         if x0 < r["x"] - 0.5 or y0 < r["y"] - 0.5 or x1 > r["x"] + r["w"] + 0.5 or y1 > r["y"] + r["h"] + 0.5:
             errors.append(f"'{f['name']}' extends outside the walls of {r['name']}.")
 
+    # rooms joined by wide openings form one space; only compare furniture within a space
+    wide = 120 * c
+    parent = {name: name for name in L.rooms}
+
+    def find(n):
+        while parent[n] != n:
+            n = parent[n]
+        return n
+
+    for o in L.openings:
+        if o["type"] == "opening" and o["width"] > wide:
+            for other, r in L.rooms.items():
+                if other == o["room"]:
+                    continue
+                # does the opening lie on this room's boundary?
+                (ax, ay), (bx, by) = o["a"], o["b"]
+                mx, my = (ax + bx) / 2, (ay + by) / 2
+                on_x = abs(mx - r["x"]) < 1 or abs(mx - r["x"] - r["w"]) < 1
+                on_y = abs(my - r["y"]) < 1 or abs(my - r["y"] - r["h"]) < 1
+                inside_x = r["x"] - 1 <= mx <= r["x"] + r["w"] + 1
+                inside_y = r["y"] - 1 <= my <= r["y"] + r["h"] + 1
+                if (on_x and inside_y) or (on_y and inside_x):
+                    parent[find(other)] = find(o["room"])
+
     for i, a in enumerate(solid):
         for b in solid[i + 1:]:
+            if find(a["room"]) != find(b["room"]):
+                continue
             if boxes_overlap(a["box"], b["box"]):
                 errors.append(f"'{a['name']}' overlaps '{b['name']}'.")
                 continue
+            if a["kind"] == "fixture" and b["kind"] == "fixture":
+                continue  # sanitaryware spacing isn't a walkway
             gx, gy = box_gap(a["box"], b["box"])
             # gap along one axis while the pieces face each other along the other
             for gap, other in ((gx, gy), (gy, gx)):
@@ -66,8 +94,8 @@ def check(L):
             xs = [ax, bx, ax + px, bx + px]
             ys = [ay, by, ay + py, by + py]
             zones.append(("approach", (min(xs), min(ys), max(xs), max(ys))))
-        if o["type"] == "window":
-            zones = []
+        if o["type"] == "window" or (o["type"] == "opening" and o["width"] > wide):
+            zones = []  # wide openings just join two parts of one space
         for zname, z in zones:
             for f in solid:
                 if boxes_overlap(f["box"], z, eps=1):
@@ -107,6 +135,37 @@ def report(L, errors, warnings):
 
 # --------------------------------------------------------------------------
 # SVG
+def draw_stair(add, f, X, Y, s, L):
+    """Treads perpendicular to the direction of travel; arrow points up the flight."""
+    x0, y0, x1, y1 = f["box"]
+    add(f'<rect x="{X(x0):.1f}" y="{Y(y0):.1f}" width="{(x1 - x0) * s:.1f}" height="{(y1 - y0) * s:.1f}" '
+        f'fill="#f6f3ee" stroke="{INK}" stroke-width="1"/>')
+    going = 25 * L.cm
+    vertical = f["facing"] in "NS"
+    length = (y1 - y0) if vertical else (x1 - x0)
+    n = max(int(length // going), 2)
+    for i in range(1, n):
+        if vertical:
+            yy = Y(y0 + i * length / n)
+            add(f'<line x1="{X(x0):.1f}" y1="{yy:.1f}" x2="{X(x1):.1f}" y2="{yy:.1f}" stroke="#777" stroke-width="0.8"/>')
+        else:
+            xx = X(x0 + i * length / n)
+            add(f'<line x1="{xx:.1f}" y1="{Y(y0):.1f}" x2="{xx:.1f}" y2="{Y(y1):.1f}" stroke="#777" stroke-width="0.8"/>')
+    cx, cy = X((x0 + x1) / 2), Y((y0 + y1) / 2)
+    half = (length * s) * 0.38
+    dx, dy = {"N": (0, -1), "S": (0, 1), "E": (1, 0), "W": (-1, 0)}[f["facing"]]
+    sx_, sy_ = cx - dx * half, cy - dy * half
+    ex, ey = cx + dx * half, cy + dy * half
+    add(f'<line x1="{sx_:.1f}" y1="{sy_:.1f}" x2="{ex:.1f}" y2="{ey:.1f}" stroke="{INK}" stroke-width="1.6"/>')
+    px, py = -dy, dx
+    add(f'<path d="M {ex:.1f} {ey:.1f} L {ex - dx * 8 + px * 4:.1f} {ey - dy * 8 + py * 4:.1f} '
+        f'L {ex - dx * 8 - px * 4:.1f} {ey - dy * 8 - py * 4:.1f} Z" fill="{INK}"/>')
+    fs = min(11, (x1 - x0) * s / max(len(f["name"]), 1) * 1.7)
+    if fs >= 6.5:
+        add(f'<text x="{sx_:.1f}" y="{sy_ + (fs + 2) * (1 if dy <= 0 else -1):.1f}" font-size="{fs:.1f}" text-anchor="middle" '
+            f'fill="{INK}" stroke="#f6f3ee" stroke-width="3" paint-order="stroke">{escape(f["name"])}</text>')
+
+
 # --------------------------------------------------------------------------
 def render(L, target_width=1100):
     bx0, by0, bx1, by1 = L.bounds()
@@ -140,8 +199,11 @@ def render(L, target_width=1100):
             f'fill="{r.get("floor", "#efe9df")}"/>')
 
     # rugs then furniture
-    for f in sorted(L.furniture, key=lambda f: (f["kind"] != "rug", f.get("elevation", 0))):
+    for f in sorted(L.furniture, key=lambda f: (f["kind"] not in ("rug", "stair"), f.get("elevation", 0))):
         x0, y0, x1, y1 = f["box"]
+        if f["kind"] == "stair":
+            draw_stair(add, f, X, Y, s, L)
+            continue
         is_rug = f["kind"] == "rug"
         op = "0.55" if is_rug else "0.92"
         dash = ' stroke-dasharray="6 4"' if is_rug else ""
