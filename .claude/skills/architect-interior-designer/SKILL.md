@@ -79,6 +79,11 @@ Present in this order so the client can follow the reasoning:
 
 Keep the client-facing explanation jargon-light; use design terms when they help, and explain them briefly.
 
+## Companion skills
+
+- `furniture-mover`: when the user wants to rearrange pieces, find the best spot for one, or drag things around themselves (it makes a phone-friendly drag-and-drop planner). It reads the same layout JSON.
+- `industrial-scandi-style`: when the user wants the industrial Scandinavian look. It sets the Scandi-to-industrial ratio, palette and pieces, and can recolour a layout JSON to the style.
+
 ## Professional boundaries
 
 Real buildings carry real risk. Be genuinely helpful on concept, layout and specification, and be clear about where licensed professionals come in:

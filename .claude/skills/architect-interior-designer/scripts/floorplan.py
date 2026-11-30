@@ -26,20 +26,13 @@ FONT = "Helvetica, Arial, sans-serif"
 # --------------------------------------------------------------------------
 # Checks
 # --------------------------------------------------------------------------
-def check(L):
-    errors, warnings = [], []
-    c = L.cm
-    min_path = 60 * c
-    solid = [f for f in L.furniture if f["kind"] not in ("rug", "stair") and f.get("elevation", 0) == 0]
+def is_solid(f):
+    return f["kind"] not in ("rug", "stair") and f.get("elevation", 0) == 0
 
-    for f in L.furniture:
-        r = L.rooms[f["room"]]
-        x0, y0, x1, y1 = f["box"]
-        if x0 < r["x"] - 0.5 or y0 < r["y"] - 0.5 or x1 > r["x"] + r["w"] + 0.5 or y1 > r["y"] + r["h"] + 0.5:
-            errors.append(f"'{f['name']}' extends outside the walls of {r['name']}.")
 
-    # rooms joined by wide openings form one space; only compare furniture within a space
-    wide = 120 * c
+def space_finder(L):
+    """Rooms joined by wide openings form one space. Returns find(room_name) -> space id."""
+    wide = 120 * L.cm
     parent = {name: name for name in L.rooms}
 
     def find(n):
@@ -49,70 +42,126 @@ def check(L):
 
     for o in L.openings:
         if o["type"] == "opening" and o["width"] > wide:
+            (ax, ay), (bx, by) = o["a"], o["b"]
+            mx, my = (ax + bx) / 2, (ay + by) / 2
             for other, r in L.rooms.items():
                 if other == o["room"]:
                     continue
-                # does the opening lie on this room's boundary?
-                (ax, ay), (bx, by) = o["a"], o["b"]
-                mx, my = (ax + bx) / 2, (ay + by) / 2
                 on_x = abs(mx - r["x"]) < 1 or abs(mx - r["x"] - r["w"]) < 1
                 on_y = abs(my - r["y"]) < 1 or abs(my - r["y"] - r["h"]) < 1
                 inside_x = r["x"] - 1 <= mx <= r["x"] + r["w"] + 1
                 inside_y = r["y"] - 1 <= my <= r["y"] + r["h"] + 1
                 if (on_x and inside_y) or (on_y and inside_x):
                     parent[find(other)] = find(o["room"])
+    return find
 
-    for i, a in enumerate(solid):
-        for b in solid[i + 1:]:
-            if find(a["room"]) != find(b["room"]):
-                continue
-            if boxes_overlap(a["box"], b["box"]):
-                errors.append(f"'{a['name']}' overlaps '{b['name']}'.")
-                continue
-            if a["kind"] == "fixture" and b["kind"] == "fixture":
-                continue  # sanitaryware spacing isn't a walkway
-            gx, gy = box_gap(a["box"], b["box"])
-            # gap along one axis while the pieces face each other along the other
-            for gap, other in ((gx, gy), (gy, gx)):
-                if 1 * c < gap < min_path and other < 0:
-                    warnings.append(
-                        f"Only {fmt_len(gap, L.units)} between '{a['name']}' and '{b['name']}' "
-                        f"— too tight to walk through (aim ≥ {fmt_len(min_path, L.units)}); fine if it isn't a route."
-                    )
 
+def opening_zones(L):
+    """Zones furniture should keep clear: (label, kind, box). kind: 'door swing' | 'approach' | 'window'."""
+    c = L.cm
+    wide = 120 * c
+    out = []
     for o in L.openings:
         label = f"{o['type']} on {o['room']} {o['side']} wall"
-        zones = []
-        if o["type"] == "door":
-            zones.append(("door swing", o["swing_box"]))
-        # approach zone on both sides of any door/opening
-        depth = 60 * c
         (ax, ay), (bx, by) = o["a"], o["b"]
         nx, ny = o["n"]
+        if o["type"] == "window":
+            px, py = nx * 15 * c, ny * 15 * c
+            band = (min(ax, bx) - 1, min(ay, by) - 1, max(ax, bx) + 1, max(ay, by) + 1)
+            band = (min(band[0], band[0] + px), min(band[1], band[1] + py),
+                    max(band[2], band[2] + px), max(band[3], band[3] + py))
+            out.append((label, "window", band, o))
+            continue
+        if o["type"] == "opening" and o["width"] > wide:
+            continue  # wide openings just join two parts of one space
+        if o["type"] == "door":
+            out.append((label, "door swing", o["swing_box"], o))
+        depth = 60 * c
         for sgn in (1, -1):
             px, py = nx * depth * sgn, ny * depth * sgn
             xs = [ax, bx, ax + px, bx + px]
             ys = [ay, by, ay + py, by + py]
-            zones.append(("approach", (min(xs), min(ys), max(xs), max(ys))))
-        if o["type"] == "window" or (o["type"] == "opening" and o["width"] > wide):
-            zones = []  # wide openings just join two parts of one space
-        for zname, z in zones:
-            for f in solid:
-                if boxes_overlap(f["box"], z, eps=1):
-                    (errors if zname == "door swing" else warnings).append(
-                        f"'{f['name']}' blocks the {zname} of the {label}."
-                    )
-        if o["type"] == "window":
-            for f in solid:
-                if f["h"] <= o["sill"]:
-                    continue
-                band = (min(ax, bx) - 1, min(ay, by) - 1, max(ax, bx) + 1, max(ay, by) + 1)
-                px, py = nx * 15 * c, ny * 15 * c
-                band = (min(band[0], band[0] + px), min(band[1], band[1] + py),
-                        max(band[2], band[2] + px), max(band[3], band[3] + py))
-                if boxes_overlap(f["box"], band, eps=0.5):
-                    warnings.append(f"'{f['name']}' ({fmt_len(f['h'], L.units)} tall) stands in front of the {label} (sill {fmt_len(o['sill'], L.units)}).")
+            out.append((label, "approach", (min(xs), min(ys), max(xs), max(ys)), o))
+    return out
 
+
+def bounds_issue(L, f):
+    r = L.rooms[f["room"]]
+    x0, y0, x1, y1 = f["box"]
+    if x0 < r["x"] - 0.5 or y0 < r["y"] - 0.5 or x1 > r["x"] + r["w"] + 0.5 or y1 > r["y"] + r["h"] + 0.5:
+        return f"'{f['name']}' extends outside the walls of {r['name']}."
+    return None
+
+
+def pair_issues(L, a, b, find):
+    """(errors, warnings) between two solid pieces."""
+    if find(a["room"]) != find(b["room"]):
+        return [], []
+    if boxes_overlap(a["box"], b["box"]):
+        return [f"'{a['name']}' overlaps '{b['name']}'."], []
+    if a["kind"] == "fixture" and b["kind"] == "fixture":
+        return [], []  # sanitaryware spacing isn't a walkway
+    c = L.cm
+    min_path = 60 * c
+    gx, gy = box_gap(a["box"], b["box"])
+    warns = []
+    for gap, other in ((gx, gy), (gy, gx)):
+        if 1 * c < gap < min_path and other < 0:
+            warns.append(f"Only {fmt_len(gap, L.units)} between '{a['name']}' and '{b['name']}' "
+                         f"— too tight to walk through (aim ≥ {fmt_len(min_path, L.units)}); fine if it isn't a route.")
+    return [], warns
+
+
+def zone_issues(L, f, zones):
+    errs, warns = [], []
+    for label, kind, z, o in zones:
+        if kind == "window":
+            if f["h"] > o["sill"] and boxes_overlap(f["box"], z, eps=0.5):
+                warns.append(f"'{f['name']}' ({fmt_len(f['h'], L.units)} tall) stands in front of the {label} (sill {fmt_len(o['sill'], L.units)}).")
+        elif boxes_overlap(f["box"], z, eps=1):
+            (errs if kind == "door swing" else warns).append(f"'{f['name']}' blocks the {kind} of the {label}.")
+    return errs, warns
+
+
+def item_issues(L, f, find=None, zones=None):
+    """All problems involving one piece (used by furniture-mover to score positions quickly)."""
+    find = find or space_finder(L)
+    zones = zones if zones is not None else opening_zones(L)
+    errs, warns = [], []
+    b = bounds_issue(L, f)
+    if b:
+        errs.append(b)
+    if is_solid(f):
+        for g in L.furniture:
+            if g is f or not is_solid(g):
+                continue
+            e, w = pair_issues(L, f, g, find)
+            errs += e
+            warns += w
+        e, w = zone_issues(L, f, zones)
+        errs += e
+        warns += w
+    return errs, warns
+
+
+def check(L):
+    errors, warnings = [], []
+    find = space_finder(L)
+    zones = opening_zones(L)
+    solid = [f for f in L.furniture if is_solid(f)]
+    for f in L.furniture:
+        b = bounds_issue(L, f)
+        if b:
+            errors.append(b)
+    for i, a in enumerate(solid):
+        for b in solid[i + 1:]:
+            e, w = pair_issues(L, a, b, find)
+            errors += e
+            warnings += w
+    for f in solid:
+        e, w = zone_issues(L, f, zones)
+        errors += e
+        warnings += w
     # de-duplicate while keeping order
     return list(dict.fromkeys(errors)), list(dict.fromkeys(warnings))
 

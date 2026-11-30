@@ -1,0 +1,377 @@
+{
+ "title": "Grange Hall N16 — Ground floor (proposal, option B) · industrial scandi",
+ "units": "cm",
+ "wall_thickness": 14,
+ "ceiling_height": 255,
+ "rooms": [
+  {
+   "name": "Stairs",
+   "x": 419,
+   "y": 0,
+   "w": 172,
+   "h": 222,
+   "floor": "#D4B88F"
+  },
+  {
+   "name": "Utility",
+   "x": 591,
+   "y": 0,
+   "w": 97,
+   "h": 222,
+   "floor": "#C9C6C0"
+  },
+  {
+   "name": "Living",
+   "x": 419,
+   "y": 222,
+   "w": 269,
+   "h": 554,
+   "floor": "#D4B88F"
+  },
+  {
+   "name": "Kitchen / Dining",
+   "x": 0,
+   "y": 474,
+   "w": 419,
+   "h": 302,
+   "floor": "#D4B88F"
+  },
+  {
+   "name": "Kitchen",
+   "x": 0,
+   "y": 776,
+   "w": 206,
+   "h": 145,
+   "floor": "#D4B88F"
+  },
+  {
+   "name": "Courtyard",
+   "x": 206,
+   "y": 776,
+   "w": 482,
+   "h": 145,
+   "floor": "#B9B5AD"
+  },
+  {
+   "name": "Courtyard entry",
+   "x": 0,
+   "y": 921,
+   "w": 688,
+   "h": 206,
+   "floor": "#B9B5AD"
+  }
+ ],
+ "openings": [
+  {
+   "type": "door",
+   "room": "Stairs",
+   "side": "S",
+   "offset": 11,
+   "width": 80,
+   "swing": "out",
+   "hinge": "start"
+  },
+  {
+   "type": "door",
+   "room": "Utility",
+   "side": "S",
+   "offset": 10,
+   "width": 70,
+   "swing": "out",
+   "hinge": "end"
+  },
+  {
+   "type": "opening",
+   "room": "Living",
+   "side": "W",
+   "offset": 252,
+   "width": 302
+  },
+  {
+   "type": "opening",
+   "room": "Kitchen",
+   "side": "N",
+   "offset": 0,
+   "width": 206
+  },
+  {
+   "type": "window",
+   "room": "Kitchen / Dining",
+   "side": "W",
+   "offset": 69,
+   "width": 114
+  },
+  {
+   "type": "door",
+   "room": "Kitchen / Dining",
+   "side": "S",
+   "offset": 229,
+   "width": 80,
+   "swing": "in",
+   "hinge": "end"
+  },
+  {
+   "type": "window",
+   "room": "Kitchen",
+   "side": "S",
+   "offset": 34,
+   "width": 138
+  },
+  {
+   "type": "window",
+   "room": "Living",
+   "side": "S",
+   "offset": 11,
+   "width": 66
+  },
+  {
+   "type": "door",
+   "room": "Living",
+   "side": "S",
+   "offset": 85,
+   "width": 68,
+   "swing": "out",
+   "hinge": "start"
+  },
+  {
+   "type": "door",
+   "room": "Living",
+   "side": "S",
+   "offset": 153,
+   "width": 69,
+   "swing": "out",
+   "hinge": "end"
+  },
+  {
+   "type": "opening",
+   "room": "Courtyard",
+   "side": "S",
+   "offset": 0,
+   "width": 482
+  },
+  {
+   "type": "door",
+   "room": "Courtyard entry",
+   "side": "S",
+   "offset": 321,
+   "width": 90,
+   "swing": "in",
+   "hinge": "start"
+  }
+ ],
+ "furniture": [
+  {
+   "name": "Stairs up",
+   "room": "Stairs",
+   "kind": "stair",
+   "x": 7,
+   "y": 0,
+   "w": 90,
+   "d": 165,
+   "facing": "N",
+   "color": "#C9A97E"
+  },
+  {
+   "name": "Washer + store",
+   "room": "Utility",
+   "x": 10,
+   "y": 0,
+   "w": 87,
+   "d": 62,
+   "h": 90,
+   "facing": "S",
+   "color": "#E3DDD3"
+  },
+  {
+   "name": "Worktop · hob",
+   "room": "Kitchen",
+   "x": 0,
+   "y": 0,
+   "w": 145,
+   "d": 62,
+   "h": 90,
+   "facing": "E",
+   "color": "#A7A39C"
+  },
+  {
+   "name": "Worktop · oven",
+   "room": "Kitchen",
+   "x": 62,
+   "y": 83,
+   "w": 144,
+   "d": 62,
+   "h": 90,
+   "facing": "N",
+   "color": "#A7A39C"
+  },
+  {
+   "name": "Climber planter",
+   "room": "Courtyard",
+   "x": 442,
+   "y": 0,
+   "w": 140,
+   "d": 40,
+   "h": 60,
+   "facing": "W",
+   "color": "#6B7F5A"
+  },
+  {
+   "name": "Bistro table + 2",
+   "room": "Courtyard entry",
+   "x": 470,
+   "y": 25,
+   "w": 110,
+   "d": 70,
+   "h": 74,
+   "facing": "S",
+   "color": "#232323"
+  },
+  {
+   "name": "Planter bed",
+   "room": "Courtyard entry",
+   "x": 520,
+   "y": 166,
+   "w": 160,
+   "d": 40,
+   "h": 50,
+   "facing": "N",
+   "color": "#6B7F5A"
+  },
+  {
+   "name": "Refuse",
+   "room": "Courtyard entry",
+   "x": 0,
+   "y": 137,
+   "w": 126,
+   "d": 69,
+   "h": 120,
+   "facing": "N",
+   "color": "#4A4A48"
+  },
+  {
+   "name": "Rug 170×240",
+   "room": "Living",
+   "kind": "rug",
+   "x": 30,
+   "y": 60,
+   "w": 240,
+   "d": 170,
+   "facing": "E",
+   "color": "#CFC6B6"
+  },
+  {
+   "name": "Media console",
+   "room": "Living",
+   "x": 0,
+   "y": 95,
+   "w": 180,
+   "d": 35,
+   "h": 45,
+   "facing": "E",
+   "color": "#6E5240"
+  },
+  {
+   "name": "Coffee table",
+   "room": "Living",
+   "x": 79,
+   "y": 135,
+   "w": 100,
+   "d": 55,
+   "h": 40,
+   "facing": "E",
+   "color": "#C9A97E"
+  },
+  {
+   "name": "Deep sofa 220",
+   "room": "Living",
+   "x": 174,
+   "y": 75,
+   "w": 220,
+   "d": 95,
+   "h": 80,
+   "facing": "W",
+   "color": "#9A5B34"
+  },
+  {
+   "name": "Round table Ø110",
+   "room": "Living",
+   "x": 50,
+   "y": 365,
+   "w": 110,
+   "d": 110,
+   "h": 75,
+   "facing": "S",
+   "color": "#C9A97E"
+  },
+  {
+   "name": "Sideboard",
+   "room": "Living",
+   "x": 224,
+   "y": 360,
+   "w": 130,
+   "d": 45,
+   "h": 80,
+   "facing": "W",
+   "color": "#6E5240"
+  },
+  {
+   "name": "Tall fridge",
+   "room": "Kitchen / Dining",
+   "x": 0,
+   "y": 0,
+   "w": 65,
+   "d": 62,
+   "h": 200,
+   "facing": "E",
+   "color": "#E3DDD3"
+  },
+  {
+   "name": "Sink run",
+   "room": "Kitchen / Dining",
+   "x": 0,
+   "y": 65,
+   "w": 237,
+   "d": 62,
+   "h": 90,
+   "facing": "E",
+   "color": "#A7A39C"
+  },
+  {
+   "name": "Island 160×90",
+   "room": "Kitchen / Dining",
+   "x": 167,
+   "y": 40,
+   "w": 160,
+   "d": 90,
+   "h": 92,
+   "facing": "W",
+   "color": "#8A9278"
+  },
+  {
+   "name": "3 stools",
+   "room": "Kitchen / Dining",
+   "x": 257,
+   "y": 45,
+   "w": 150,
+   "d": 40,
+   "h": 65,
+   "facing": "W",
+   "color": "#232323"
+  },
+  {
+   "name": "Shoe bench + hooks",
+   "room": "Kitchen / Dining",
+   "x": 318,
+   "y": 267,
+   "w": 98,
+   "d": 35,
+   "h": 45,
+   "facing": "N",
+   "color": "#C9A97E"
+  }
+ ],
+ "style": {
+  "name": "industrial scandi",
+  "ratio": "70:30"
+ }
+}
