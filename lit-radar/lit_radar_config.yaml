@@ -1,0 +1,265 @@
+# Lit Radar — search config
+# Two streams: PhD (high recall: catch everything) and Cardiothoracic (high precision: what matters).
+#
+# PubMed queries use standard E-utilities syntax. The code adds the date clause, so it is
+# not in the strings below. It searches by entry date OR MeSH date:
+#   (YYYY/MM/DD:YYYY/MM/DD[edat] OR YYYY/MM/DD:YYYY/MM/DD[mhda])
+# so a paper that only matches on [Mesh]/[pt] is caught the week it gets indexed, not lost
+# because it entered PubMed before its MeSH arrived. Anything already shown in an earlier
+# digest is filtered out using the local state database, so the overlap never repeats a card.
+#
+# Templates: {name} expands to any block below (phd.blocks, cardiothoracic.ct_topics /
+# high_evidence) and {<list>_ta} expands a journal list into ("A"[ta] OR "B"[ta] ...).
+
+settings:
+  window_days: 7          # date window for edat/mhda
+  lookback_days: 30       # Europe PMC / OpenAlex date window (their dates are less reliable;
+                          # seen-filtering stops repeats)
+  dedupe_on: [doi, pmid]
+  recheck_days: 365       # re-check papers shown in the last year for retractions / EoCs
+  max_cards:
+    phd: all              # never drop a PhD-relevant paper
+    cardiothoracic: 25    # top-ranked only
+
+# Publication types excluded from PubMed queries in every stream.
+# Letters are NOT here: research letters often carry short ECMO case series, so the PhD
+# stream keeps them (ranked lower via boosts.study_type.Letter). The CT stream drops them.
+exclude_pt:
+  - preprint
+  - comment
+  - editorial
+  - news
+  - published erratum
+  - retraction of publication
+
+# Flags come from the PubMed record's CommentsCorrections links, which sit on the
+# ORIGINAL article. ("Expression of Concern"[pt] is on the notice, not the paper, so a
+# publication-type search would miss the paper itself.)
+flag_reftypes:
+  RetractionIn: "Retracted"
+  ExpressionOfConcernIn: "Expression of concern"
+
+# ---------------------------------------------------------------------------
+# STREAM 1 — PhD: postcardiotomy VA-ECMO
+# ---------------------------------------------------------------------------
+phd:
+  label: "PhD · Postcardiotomy VA-ECMO"
+  sources: [pubmed, europepmc, openalex]
+  also_exclude_pt: []
+
+  blocks:
+    # NB veno-arterial/venoarterial alone also hits "venoarterial CO2 gap" papers:
+    # accepted noise for a recall stream.
+    ecmo: >-
+      ("Extracorporeal Membrane Oxygenation"[Mesh]
+      OR "extracorporeal membrane oxygenation"[tiab] OR "extra-corporeal membrane oxygenation"[tiab]
+      OR ECMO[tiab] OR ECLS[tiab] OR "extracorporeal life support"[tiab]
+      OR "VA-ECMO"[tiab] OR "veno-arterial"[tiab] OR "venoarterial"[tiab])
+
+    # [Mesh:NoExp] on Cardiac Surgical Procedures: the exploded heading includes
+    # transcatheter (TAVR) and possibly PCI subtrees, which would let AMI-shock /
+    # Impella trials with no surgery through shock_after_surgery.
+    postcardiotomy: >-
+      (postcardiotomy[tiab] OR "post-cardiotomy"[tiab] OR PCCS[tiab]
+      OR "Cardiac Surgical Procedures"[Mesh:NoExp] OR "Coronary Artery Bypass"[Mesh]
+      OR "Heart Valve Prosthesis Implantation"[Mesh:NoExp]
+      OR "cardiac surgery"[tiab] OR "cardiac surgeries"[tiab] OR "cardiac surgical"[tiab]
+      OR "cardiac operation"[tiab] OR "cardiac operations"[tiab]
+      OR "heart surgery"[tiab] OR "valve surgery"[tiab] OR CABG[tiab]
+      OR "coronary artery bypass"[tiab] OR "aortic dissection"[tiab]
+      OR "cardiopulmonary bypass"[tiab]
+      OR "failure to wean"[tiab] OR "weaning from bypass"[tiab]
+      OR "weaning from cardiopulmonary bypass"[tiab])
+
+    shock: >-
+      ("Shock, Cardiogenic"[Mesh] OR "cardiogenic shock"[tiab]
+      OR "Cardiac Output, Low"[Mesh] OR "low cardiac output"[tiab])
+
+    mcs: >-
+      ("Heart-Assist Devices"[Mesh] OR "mechanical circulatory support"[tiab]
+      OR Impella[tiab] OR ECPELLA[tiab] OR "left ventricular unloading"[tiab]
+      OR "LV venting"[tiab] OR "LV unloading"[tiab] OR "left ventricular venting"[tiab]
+      OR "intra-aortic balloon"[tiab] OR "intraaortic balloon"[tiab])
+
+  queries:
+    core: "{ecmo} AND {postcardiotomy}"
+    shock_after_surgery: "{shock} AND {postcardiotomy} AND {mcs}"
+    unloading_on_ecmo: "{ecmo} AND {mcs}"   # broader: all VA-ECMO unloading work
+    adjacent_journals: "({adjacent_journals_ta}) AND ({ecmo} OR {shock})"
+
+  # Europe PMC / OpenAlex rank by relevance, so their tails drift off topic. A paper found
+  # ONLY by them (not by a PubMed query) must also pass this check: every group must
+  # match at least one keyword in the title/abstract (same matching rules as themes).
+  text_filter:
+    - [ECMO, ECLS, "extracorporeal membrane oxygenation", "extracorporeal life support", veno-arterial, venoarterial]
+    - [postcardiotomy, post-cardiotomy, PCCS, "cardiac surgery", "cardiac surgical", "heart surgery", "cardiac operation*", "cardiopulmonary bypass", CABG, "valve surgery", "aortic dissection", Impella, ECPELLA, unloading, venting]
+
+  # Europe PMC: adds full-text matches and non-MEDLINE journals. Preprints are removed
+  # (NOT SRC:PPR here, plus a pubType check in code). Date clause added by code.
+  europepmc_search:
+    - '(postcardiotomy OR "post-cardiotomy") AND (ECMO OR "extracorporeal membrane oxygenation" OR ECLS)'
+    - '"cardiac surgery" AND ("VA-ECMO" OR "venoarterial ECMO" OR "veno-arterial ECMO")'
+    - '("VA-ECMO" OR "venoarterial ECMO") AND (Impella OR ECPELLA OR "left ventricular unloading")'
+
+  # OpenAlex: types restricted in code to article / review / letter (no preprints).
+  openalex_search:
+    - "postcardiotomy extracorporeal membrane oxygenation"
+    - "postcardiotomy cardiogenic shock"
+    - "post-cardiotomy ECLS"
+    - "VA-ECMO cardiac surgery weaning"
+    - "ECMO left ventricular unloading Impella"
+
+  # Themes used to tag each card (matched on title + abstract).
+  # Matching rules: whole words; a trailing * means "word starts with";
+  # ALL-CAPS keywords (AKI, ELSO, VATS...) are case-sensitive, the rest are not.
+  themes:
+    weaning: [wean*, decannulat*, "bridge to recovery", "myocardial recovery", "cardiac recovery", "ventricular recovery"]
+    unloading: [Impella, ECPELLA, unloading, venting, "intra-aortic balloon", "intraaortic balloon", IABP]
+    cannulation: ["central cannulation", "central ECMO", "peripheral cannulation", "peripheral ECMO", axillary, femoral, cannulation, "limb ischaemia", "limb ischemia"]
+    anticoagulation: [heparin, bivalirudin, anticoagula*, bleeding, thrombosis, haemolysis, hemolysis]
+    timing: [intraoperative, "in theatre", "early versus late", prophylactic, pre-emptive, preemptive]
+    neuro: [stroke, neurological, "brain injury"]
+    renal: ["acute kidney injury", AKI, "renal replacement"]
+    outcomes: [survival, mortality, "quality of life", "long-term", follow-up]
+    registries: [ELSO, PELS, registry, multicentre, multicenter]
+    prediction: ["risk score", "prediction model", "predictive model", "risk model", "machine learning", nomogram]
+
+# ---------------------------------------------------------------------------
+# STREAM 2 — Cardiothoracic surgery in general
+# Routes in: (a) anything in the core CT journals, (b) CT papers in journals that are
+# broader than CT surgery, (c) high-evidence CT papers in the big general journals.
+# ---------------------------------------------------------------------------
+cardiothoracic:
+  label: "Cardiothoracic"
+  sources: [pubmed]
+  also_exclude_pt: [letter]
+
+  core_journals:   # NLM title abbreviations ([ta]) — taken whole
+    - "J Thorac Cardiovasc Surg"
+    - "JTCVS Open"
+    - "JTCVS Tech"
+    - "Eur J Cardiothorac Surg"
+    - "Ann Thorac Surg"
+    - "Ann Thorac Surg Short Rep"
+    - "Interdiscip Cardiovasc Thorac Surg"   # renamed 2023
+    - "Interact Cardiovasc Thorac Surg"      # former title, keep for backfill
+    - "Ann Cardiothorac Surg"
+    - "J Card Surg"
+
+  topic_filtered_journals:   # CT-relevant but mostly something else — only CT topics
+    - "J Heart Lung Transplant"
+    - "J Thorac Oncol"           # mostly medical oncology; would swamp the top 25
+    - "J Cardiothorac Vasc Anesth"
+
+  adjacent_journals:   # ECMO / critical care — also searched by the PhD stream
+    - "ASAIO J"
+    - "Perfusion"
+    - "Artif Organs"
+    - "Intensive Care Med"
+    - "Crit Care Med"
+    - "Crit Care"
+    - "Eur Heart J Acute Cardiovasc Care"
+    - "Circ Heart Fail"
+
+  general_journals:
+    - "N Engl J Med"
+    - "Lancet"
+    - "JAMA"
+    - "BMJ"
+    - "Circulation"
+    - "Eur Heart J"
+    - "J Am Coll Cardiol"
+
+  # MeSH plus title/abstract equivalents: brand-new records have no MeSH yet.
+  ct_topics: >-
+    ("Cardiac Surgical Procedures"[Mesh] OR "Thoracic Surgical Procedures"[Mesh]
+    OR "Coronary Artery Bypass"[Mesh] OR "Heart Valve Prosthesis Implantation"[Mesh]
+    OR "Transcatheter Aortic Valve Replacement"[Mesh]
+    OR "Pneumonectomy"[Mesh] OR "Thoracic Surgery, Video-Assisted"[Mesh]
+    OR "Robotic Surgical Procedures"[Mesh]
+    OR "Heart Transplantation"[Mesh] OR "Lung Transplantation"[Mesh]
+    OR "Extracorporeal Membrane Oxygenation"[Mesh]
+    OR "cardiac surgery"[tiab] OR "cardiac surgical"[tiab] OR "heart surgery"[tiab]
+    OR CABG[tiab] OR "coronary artery bypass"[tiab]
+    OR "valve replacement"[tiab] OR "valve repair"[tiab] OR TAVI[tiab] OR TAVR[tiab]
+    OR "transcatheter aortic"[tiab] OR "aortic dissection"[tiab] OR "aortic aneurysm"[tiab]
+    OR lobectomy[tiab] OR segmentectomy[tiab] OR pneumonectomy[tiab]
+    OR esophagectomy[tiab] OR oesophagectomy[tiab] OR "thoracic surgery"[tiab]
+    OR "heart transplantation"[tiab] OR "lung transplantation"[tiab]
+    OR "heart transplant"[tiab] OR "lung transplant"[tiab]
+    OR LVAD[tiab] OR "ventricular assist device"[tiab]
+    OR ECMO[tiab] OR "extracorporeal membrane oxygenation"[tiab])
+
+  # [pt] plus text equivalents: RCT/meta-analysis types are added at indexing, so a
+  # brand-new NEJM trial often has only "Journal Article".
+  high_evidence: >-
+    ("Randomized Controlled Trial"[pt] OR "Meta-Analysis"[pt]
+    OR "Systematic Review"[pt] OR "Practice Guideline"[pt] OR Guideline[pt]
+    OR randomized[ti] OR randomised[ti] OR "randomized controlled"[tiab]
+    OR "randomised controlled"[tiab] OR "randomized trial"[tiab] OR "randomised trial"[tiab]
+    OR "meta-analysis"[tiab] OR "systematic review"[tiab]
+    OR guideline[ti] OR guidelines[ti] OR "consensus statement"[ti])
+
+  queries:
+    core_journals: "({core_journals_ta})"
+    topic_filtered: "({topic_filtered_journals_ta}) AND {ct_topics}"
+    general_high_evidence: "({general_journals_ta}) AND {ct_topics} AND {high_evidence}"
+    adjacent_ct: "({adjacent_journals_ta}) AND {ct_topics}"
+
+  # Subspecialty tags for filtering the digest (same matching rules as PhD themes)
+  themes:
+    coronary: [CABG, "coronary artery bypass", off-pump, "arterial graft", "radial artery"]
+    valve: ["aortic valve", mitral, tricuspid, TAVI, TAVR, "Ross procedure", "valve repair", "valve replacement"]
+    aorta: ["aortic dissection", aneurysm, "frozen elephant trunk", "aortic root", "aortic arch", "arch replacement"]
+    lung_cancer: [lobectomy, segmentectomy, non-small cell, NSCLC, VATS, RATS, robotic]
+    thoracic_other: [pneumothorax, empyema, oesophag*, esophag*, mediastin*, "chest wall", "chest drain"]
+    transplant_mcs: [transplant*, LVAD, "ventricular assist", ECMO, donor, "normothermic perfusion"]
+    critical_care: ["low cardiac output", vasoplegia, "acute kidney injury", delirium, "atrial fibrillation"]
+    training_quality: [training, simulation, "learning curve", volume-outcome, audit]
+
+# ---------------------------------------------------------------------------
+# Ranking: text each abstract is compared against.
+# The 👍/👎 classifier takes over as ratings accumulate (see ranking below).
+# ---------------------------------------------------------------------------
+interest_profile:
+  phd: >-
+    Postcardiotomy cardiogenic shock and veno-arterial ECMO after cardiac surgery:
+    patient selection, timing of initiation (intraoperative vs postoperative),
+    central versus peripheral cannulation, left ventricular unloading (Impella,
+    IABP, venting), anticoagulation and bleeding, weaning and decannulation
+    strategies, complications (stroke, limb ischaemia, AKI, haemolysis),
+    short- and long-term survival, quality of life, multicentre registries
+    (ELSO, PELS) and risk prediction models.
+  cardiothoracic: >-
+    Practice-changing adult cardiothoracic surgery evidence: randomised trials,
+    meta-analyses and guidelines in coronary, valve, aortic and thoracic oncology
+    surgery; minimally invasive and robotic thoracic surgery including VATS
+    lobectomy; mechanical circulatory support and transplantation; cardiac
+    surgical critical care; surgical training and outcomes research.
+
+ranking:
+  # "tfidf" needs nothing extra. "sentence-transformers" uses the model below if the
+  # package is installed, and falls back to tfidf if it is not.
+  embedder: tfidf
+  embedding_model: all-MiniLM-L6-v2
+  feedback_min_ratings: 10       # need at least this many, with both 👍 and 👎
+  feedback_full_weight_at: 50    # classifier weight ramps 0 → 1 between min and this
+
+# Boosts applied on top of the model score (keys are PubMed publication types)
+boosts:
+  study_type:
+    "Randomized Controlled Trial": 0.30
+    "Practice Guideline": 0.25
+    "Guideline": 0.25
+    "Meta-Analysis": 0.20
+    "Systematic Review": 0.20
+    "Multicenter Study": 0.10
+    "Letter": -0.15
+    "Case Reports": -0.10
+  # Text fallbacks while [pt] is missing on new records (only the best one applies per
+  # paper, and never on top of the matching [pt] boost)
+  study_type_text:
+    "Randomized Controlled Trial": ["randomized controlled", "randomised controlled", "randomized trial", "randomised trial"]
+    "Meta-Analysis": ["meta-analysis"]
+    "Systematic Review": ["systematic review"]
+  phd_stream: 0.50     # PhD papers float above general CT papers

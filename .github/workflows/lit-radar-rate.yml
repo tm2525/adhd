@@ -1,0 +1,55 @@
+name: Lit Radar rate paper
+
+# Run from the Lit Radar phone app (sends all queued ratings in one run), or by hand:
+# Actions → "Lit Radar rate paper" → Run workflow.
+# Ratings are batched because a concurrency group keeps only ONE pending run: separate
+# runs fired in quick succession would cancel each other.
+on:
+  workflow_dispatch:
+    inputs:
+      ratings:
+        description: "One or more: KEY up|down, e.g. pmid:40000001 up, pmid:40000002 down"
+        required: true
+      note:
+        description: "Optional note (applies to all)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lit-radar-state
+  cancel-in-progress: false
+
+jobs:
+  rate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lit-radar
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install "PyYAML>=6"
+
+      - name: Rate
+        env:
+          RATINGS: ${{ github.event.inputs.ratings }}
+          NOTE: ${{ github.event.inputs.note }}
+        run: python -m litradar rate "$RATINGS" --note "$NOTE"
+
+      - name: Commit state
+        env:
+          RATINGS: ${{ github.event.inputs.ratings }}
+        run: |
+          git config user.name "lit-radar[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state
+          git diff --cached --quiet || git commit -m "Lit Radar ratings: ${RATINGS:0:200}"
+          git pull --rebase
+          git push

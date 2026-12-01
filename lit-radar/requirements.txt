@@ -1,0 +1,3 @@
+PyYAML>=6
+pytest>=8
+# optional: sentence-transformers  (set ranking.embedder: sentence-transformers)
