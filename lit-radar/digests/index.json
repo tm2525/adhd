@@ -1,0 +1,13 @@
+{
+ "digests": [
+  {
+   "date": "2026-12-02",
+   "file": "2026-12-02.json",
+   "counts": {
+    "phd": 81,
+    "cardiothoracic": 25
+   },
+   "flagged": 0
+  }
+ ]
+}
