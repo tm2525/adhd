@@ -188,6 +188,13 @@ const EVIDENCE = new Set(["RCT","Meta-analysis","Systematic review","Guideline"]
 const LABELS = {phd:"PhD", cardiothoracic:"Cardiothoracic", saved:"★ Saved"};
 
 const $ = s => document.querySelector(s);
+// Source text can carry HTML (Europe PMC: <i>, <h4>Label</h4>, &amp;). Reduce it to plain
+// text first; DOMParser never runs scripts. Everything is escaped again before display.
+const plain = s => {
+  const t = String(s ?? "").replace(/<h4>\s*(.*?)\s*<\/h4>/gi, "\n$1: ").replace(/<br\s*\/?>|<\/p>/gi, "\n");
+  if (!/[<&]/.test(t)) return t;
+  return new DOMParser().parseFromString(t, "text/html").body.textContent;
+};
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store = {
   get(k, d){ try { const v = localStorage.getItem("lr:"+k); return v == null ? d : JSON.parse(v); } catch { return d; } },
@@ -277,7 +284,7 @@ function renderTabs(){
 function types(c){ return [...new Set((c.pub_types||[]).map(t => SHORT[t]).filter(Boolean))]; }
 
 function absHTML(text){
-  return String(text||"").split(/\n+/).map(line => {
+  return plain(text).split(/\n+/).map(l => l.replace(/\s+/g, " ").trim()).filter(Boolean).map(line => {
     const m = line.match(/^([A-Z][A-Z /&-]{2,40}):\s*(.*)$/);
     return m ? `<p><b>${esc(m[1])}</b> ${esc(m[2])}</p>` : `<p>${esc(line)}</p>`;
   }).join("");
@@ -296,7 +303,7 @@ function cardHTML(c, i){
   const status = r.v ? `<span class="status">${r.s==="sent"?"sent":"queued"}</span>` : "";
   return `<article class="card ${state.read[c.key]?"read":""} ${open?"open":""}" data-key="${esc(c.key)}">
     <span class="rank">${i+1}</span>
-    <a class="title" href="${esc(c.url||"#")}" target="_blank" rel="noopener" data-act="open">${esc(c.title||"(no title)")}</a>
+    <a class="title" href="${esc(c.url||"#")}" target="_blank" rel="noopener" data-act="open">${esc(plain(c.title)||"(no title)")}</a>
     <div class="meta">${[c.journal?`<i>${esc(c.journal)}</i>`:"", esc(c.pub_date||"")].filter(Boolean).join(" · ")}</div>
     ${pills ? `<div class="pills">${pills}</div>` : ""}
     ${c.abstract ? `<div class="abs ${open?"":"clamp"}">${absHTML(c.abstract)}</div>` : ""}

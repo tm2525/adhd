@@ -4,7 +4,7 @@ from __future__ import annotations
 from datetime import date
 
 from .http import Client
-from .models import Paper
+from .models import Paper, clean_html
 
 URL = "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
 PAGE = 1000
@@ -25,8 +25,8 @@ def parse_result(r: dict) -> Paper | None:
         return None
     j = ((r.get("journalInfo") or {}).get("journal") or {})
     return Paper(
-        title=" ".join((r.get("title") or "").split()).rstrip("."),
-        abstract=" ".join((r.get("abstractText") or "").replace("<h4>", "\n").split()),
+        title=clean_html(r.get("title")).rstrip("."),
+        abstract=clean_html(r.get("abstractText"), keep_lines=True),
         pmid=r.get("pmid"), doi=r.get("doi"),
         journal=j.get("medlineAbbreviation") or j.get("isoabbreviation") or j.get("title") or "",
         pub_date=r.get("firstPublicationDate") or "",

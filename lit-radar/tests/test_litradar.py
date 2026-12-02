@@ -139,7 +139,7 @@ def test_europepmc_drops_preprints():
                                 "abstractText": "<h4>Methods</h4>We did it",
                                 "journalInfo": {"journal": {"medlineAbbreviation": "Perfusion"}}})
     assert p.pmid == "1" and p.doi == "10.1/a" and p.title == "T" and p.journal == "Perfusion"
-    assert "<h4>" not in p.abstract
+    assert p.abstract == "Methods: We did it"
     assert "SRC:PPR" in europepmc.build_query("ecmo", date(2026, 11, 1), TODAY)
 
 
@@ -326,3 +326,11 @@ def test_keys_have_no_spaces():
     k = Paper(title="A paper with  no identifiers").key
     assert " " not in k and k == Paper(title="a paper WITH no identifiers").key
     assert parse_ratings([f"{k} up"]) == [(k, "up")]
+
+
+def test_clean_html():
+    from litradar.models import clean_html
+    assert clean_html("<i>Background and Objectives</i>: VA-ECMO &amp; IABP") == \
+        "Background and Objectives: VA-ECMO & IABP"
+    assert clean_html("<h4>Methods</h4>We did <b>it</b>.<h4>Results</h4>Good",
+                      keep_lines=True) == "Methods: We did it.\nResults: Good"
