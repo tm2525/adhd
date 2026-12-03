@@ -1,7 +1,24 @@
 from __future__ import annotations
 
 import hashlib
+import html
+import re
 from dataclasses import dataclass, field
+
+
+_H4 = re.compile(r"<h4>\s*(.*?)\s*</h4>", re.I | re.S)
+_BREAK = re.compile(r"<br\s*/?>|</p>", re.I)
+_TAG = re.compile(r"</?[A-Za-z][^>]*>")
+
+
+def clean_html(s: str | None, keep_lines: bool = False) -> str:
+    """Plain text from source HTML: <h4>Label</h4> → "Label: ", tags dropped, entities decoded."""
+    t = _H4.sub(lambda m: f"\n{m.group(1)}: ", s or "")
+    t = _BREAK.sub("\n", t)
+    t = html.unescape(_TAG.sub("", t))
+    if keep_lines:
+        return "\n".join(" ".join(l.split()) for l in t.splitlines() if l.strip())
+    return " ".join(t.split())
 
 
 def norm_doi(doi: str | None) -> str | None:

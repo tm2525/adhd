@@ -5,7 +5,7 @@ import os
 from datetime import date
 
 from .http import Client
-from .models import Paper
+from .models import Paper, clean_html
 
 URL = "https://api.openalex.org/works"
 PAGE = 200
@@ -32,8 +32,8 @@ def parse_work(w: dict) -> Paper | None:
         pmid = pmid.rstrip("/").rsplit("/", 1)[-1]
     src = ((w.get("primary_location") or {}).get("source") or {})
     return Paper(
-        title=" ".join((w.get("title") or w.get("display_name") or "").split()),
-        abstract=abstract_from_index(w.get("abstract_inverted_index")),
+        title=clean_html(w.get("title") or w.get("display_name")),
+        abstract=clean_html(abstract_from_index(w.get("abstract_inverted_index"))),
         pmid=pmid, doi=w.get("doi"), journal=src.get("display_name") or "",
         pub_date=w.get("publication_date") or "",
         pub_types=[(w.get("type") or "").title()] if w.get("type") else [],

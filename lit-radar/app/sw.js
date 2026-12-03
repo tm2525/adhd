@@ -1,6 +1,6 @@
 // App shell: cache-first. Digests: network-first, falling back to the last copy so the
 // latest week can be read offline. GitHub API calls (ratings) are never cached.
-const CACHE = 'lit-radar-v1';
+const CACHE = 'lit-radar-v2';
 const SHELL = ['./index.html', './manifest.webmanifest', './sample.json', './icon.svg',
                './icon-180.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 self.addEventListener('install', e => e.waitUntil(
