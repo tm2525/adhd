@@ -45,3 +45,7 @@ Planning aid only — not medical advice. Medication doses and timing belong to 
 ## Also in this repo: Lit Radar
 
 [`lit-radar/`](lit-radar/) is a weekly literature digest (PubMed / Europe PMC / OpenAlex) with a postcardiotomy VA-ECMO PhD stream and a cardiothoracic stream. The phone app is in [`lit-radar/app/`](lit-radar/app/). See [`lit-radar/README.md`](lit-radar/README.md).
+
+## Also in this repo: Longevity Radar
+
+[`longevity-radar/`](longevity-radar/) is an installable app with a live feed of new peer-reviewed longevity and peptide research (via Europe PMC), A–D evidence grades for longevity interventions and peptides, and the publicly stated protocols of well-known wealthy longevity enthusiasts, each item linked to its source. See [`longevity-radar/README.md`](longevity-radar/README.md).

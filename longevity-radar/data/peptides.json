@@ -1,0 +1,895 @@
+{
+"reviewed": "2026-12-03",
+"substances": [
+{
+"name": "Semaglutide",
+"aka": "Ozempic, Wegovy, Rybelsus, oral Wegovy",
+"class": "GLP-1 receptor agonist (peptide)",
+"claimed_use": "Weight loss, glycaemic control, cardiometabolic risk reduction; touted as a 'gerotherapeutic'",
+"evidence_grade": "A",
+"evidence_summary": "SELECT (n=17,604, overweight/obesity with established CVD, no diabetes) cut MACE by 20% (HR 0.80) over about 40 months, with about 10% weight loss sustained to 4 years. A prespecified SELECT kidney analysis also favoured semaglutide (HR 0.78). EVOKE/EVOKE+ (oral semaglutide, early Alzheimer's, n=3,808) missed their primary endpoint (topline Nov 2025). Limits: GI intolerance (16.6% vs 8.2% discontinued for adverse events in SELECT), weight regain on stopping, and lean-mass loss.",
+"longevity_relevance": "No lifespan trial in healthy people. Mortality and MACE benefit is shown only in high-risk disease populations; a post hoc analysis of a 32-week RCT in HIV lipohypertrophy (n=84) found slower epigenetic-clock ageing, which is hypothesis-generating only.",
+"regulatory": "FDA-approved for T2D, chronic weight management and CV risk reduction; further label indications (CKD in T2D, MASH) and the Dec 2025 oral Wegovy approval are from my prior knowledge, not re-verified here. A 25 mg oral Ozempic dose was announced as approved on 2026-12-02 (Novo press release). Off the FDA shortage list since 2025; FDA proposed on 2026-04-30 to keep semaglutide off the 503B bulks list and announced 30 warning letters to telehealth sellers of compounded GLP-1s on 2026-03-03. WADA: not prohibited; in the Monitoring Program (continues for 2027).",
+"risks": "Nausea, vomiting, gallbladder disease, pancreatitis; boxed warning for thyroid C-cell tumours (rodent data). Compounded and 'research' versions add dosing and purity risk.",
+"key_refs": [
+{
+"title": "Semaglutide and Cardiovascular Outcomes in Obesity without Diabetes (SELECT)",
+"journal_year": "NEJM 2023",
+"url": "https://pubmed.ncbi.nlm.nih.gov/37952131/"
+},
+{
+"title": "Long-term weight loss effects of semaglutide in obesity without diabetes in the SELECT trial",
+"journal_year": "Nat Med 2024",
+"url": "https://pubmed.ncbi.nlm.nih.gov/38740993/"
+},
+{
+"title": "Semaglutide slows epigenetic aging in a randomized trial of HIV-associated lipohypertrophy",
+"journal_year": "Nat Commun 2026",
+"url": "https://pubmed.ncbi.nlm.nih.gov/42156721/"
+},
+{
+"title": "evoke and evoke+: design of two phase 3 studies of semaglutide in early Alzheimer's disease",
+"journal_year": "Alzheimers Res Ther 2025",
+"url": "https://pubmed.ncbi.nlm.nih.gov/39780249/"
+}
+]
+},
+{
+"name": "Tirzepatide",
+"aka": "Mounjaro, Zepbound, LY3298176",
+"class": "Dual GIP/GLP-1 receptor agonist (peptide)",
+"claimed_use": "Weight loss, T2D, sleep apnoea, cardiometabolic health",
+"evidence_grade": "A",
+"evidence_summary": "SURMOUNT-1 (n=2,539): -15.0%, -19.5% and -20.9% body weight at 72 weeks on 5, 10 and 15 mg vs -3.1% on placebo. SURPASS-CVOT (n=13,165, T2D with ASCVD) showed non-inferiority to dulaglutide for 3-point MACE; a post hoc 6-component cardiorenal composite favoured tirzepatide (HR 0.84). There is no placebo-controlled hard-outcome trial in obesity yet (SURMOUNT-MMO was still ongoing in the sources found).",
+"longevity_relevance": "No lifespan or healthspan trial. An indirect imputed-placebo analysis suggests lower all-cause mortality (HR 0.61), but it is exploratory.",
+"regulatory": "FDA-approved for T2D (Mounjaro), chronic weight management (Zepbound) and moderate-to-severe obstructive sleep apnoea with obesity. Removed from the shortage list in 2024; proposed exclusion from the 503B bulks list 2026-04-30. No new indication found in 2026 (label updates and a KwikPen only). WADA: not prohibited; added to the Monitoring Program from 2026-01-01.",
+"risks": "GI adverse events (42.5% vs 35.9% with dulaglutide in SURPASS-CVOT), gallbladder disease, pancreatitis; thyroid C-cell boxed warning.",
+"key_refs": [
+{
+"title": "Tirzepatide Once Weekly for the Treatment of Obesity (SURMOUNT-1)",
+"journal_year": "NEJM 2022",
+"url": "https://pubmed.ncbi.nlm.nih.gov/35658024/"
+},
+{
+"title": "Cardiorenal Outcomes With Tirzepatide Compared With Dulaglutide: post hoc analysis of SURPASS-CVOT",
+"journal_year": "JAMA Cardiol 2026",
+"url": "https://pubmed.ncbi.nlm.nih.gov/41903177/"
+},
+{
+"title": "Estimating the True MACE Benefits From Tirzepatide in SURPASS-CVOT Using an Imputed Placebo Analysis of REWIND",
+"journal_year": "Diabetes Care 2026",
+"url": "https://pubmed.ncbi.nlm.nih.gov/41940793/"
+}
+]
+},
+{
+"name": "Retatrutide",
+"aka": "LY3437943, 'triple G', 'reta'",
+"class": "Triple GIP/GLP-1/glucagon receptor agonist (peptide)",
+"claimed_use": "Maximal weight loss; widely bought as a grey-market 'research' peptide",
+"evidence_grade": "A",
+"evidence_summary": "Phase 3 TRIUMPH-1 (n=2,339, 80 weeks): -17.6%, -23.7% and -25.0% body weight on 4, 9 and 12 mg vs -3.9% on placebo (treatment-regimen estimand; Lilly's press release gives 28.3% for 12 mg on a different analysis). Knee osteoarthritis pain and apnoea-hypopnoea index also improved. Phase 2 (n=338): -24.2% at 48 weeks. Limits: not approved, no outcome data, dose-related discontinuation (11.3% at 12 mg), and dysesthesia reported in TRIUMPH-2/-3 (about 4.5-7.3% vs 0.7-1.3%).",
+"longevity_relevance": "None. No mortality, cardiovascular-outcome or ageing data.",
+"regulatory": "Not approved anywhere; Lilly plans a US BLA in Q1 2027 (company statement, July 2026). Cannot lawfully be compounded. A Public Citizen report counts 14 FDA warning letters to retatrutide sellers since 2024. WADA: no specific listing found; an unapproved drug would fall under S0 (inference, unverified).",
+"risks": "GI effects, heart-rate increase, dysesthesia; long-term safety unknown. Grey-market vials carry identity, sterility and dosing risk.",
+"key_refs": [
+{
+"title": "Retatrutide, a Triple Hormone Receptor Agonist, for Treatment of Obesity (TRIUMPH-1)",
+"journal_year": "NEJM 2026",
+"url": "https://pubmed.ncbi.nlm.nih.gov/42814954/"
+},
+{
+"title": "Triple-Hormone-Receptor Agonist Retatrutide for Obesity - A Phase 2 Trial",
+"journal_year": "NEJM 2023",
+"url": "https://pubmed.ncbi.nlm.nih.gov/37366315/"
+},
+{
+"title": "Triple hormone receptor agonist retatrutide for MASLD: a randomized phase 2a trial",
+"journal_year": "Nat Med 2024",
+"url": "https://pubmed.ncbi.nlm.nih.gov/38858523/"
+}
+]
+},
+{
+"name": "Cagrilintide (CagriSema)",
+"aka": "AM833; CagriSema = cagrilintide 2.4 mg + semaglutide 2.4 mg",
+"class": "Long-acting amylin analogue (peptide), alone or combined with a GLP-1 RA",
+"claimed_use": "Weight loss; cagrilintide alone is sold as a grey-market add-on to GLP-1s",
+"evidence_grade": "A",
+"evidence_summary": "REDEFINE 1 (n=3,417, 68 weeks): -20.4% with CagriSema vs -3.0% placebo; the trial also had semaglutide-alone and cagrilintide-alone arms. REDEFINE 2 (n=1,206, T2D): -13.7% vs -3.4%. GI adverse events affected 79.6% vs 39.9%. No outcome trial has reported.",
+"longevity_relevance": "None beyond weight and risk-factor changes such as blood pressure.",
+"regulatory": "Not approved in the US or EU. NDA submitted 2025-12-18; Novo guided to an FDA decision in Q4 2026, and I found no decision reported as of sources dated 2026-11-21. One source says FDA has stated cagrilintide cannot be used in compounding. WADA: no specific listing found (unverified).",
+"risks": "GI adverse events; long-term safety of chronic amylin agonism is uncharacterised. Grey-market monotherapy has no dose-finding basis outside trials.",
+"key_refs": [
+{
+"title": "Coadministered Cagrilintide and Semaglutide in Adults with Overweight or Obesity (REDEFINE 1)",
+"journal_year": "NEJM 2025",
+"url": "https://pubmed.ncbi.nlm.nih.gov/40544433/"
+},
+{
+"title": "Cagrilintide-Semaglutide in Adults with Overweight or Obesity and Type 2 Diabetes (REDEFINE 2)",
+"journal_year": "NEJM 2025",
+"url": "https://pubmed.ncbi.nlm.nih.gov/40544432/"
+}
+]
+},
+{
+"name": "Orforglipron (NON-PEPTIDE comparator)",
+"aka": "Foundayo, LY3502970",
+"class": "Oral small-molecule GLP-1 receptor agonist; NOT a peptide",
+"claimed_use": "Oral weight loss and T2D",
+"evidence_grade": "A",
+"evidence_summary": "ATTAIN-1 (n=3,127, 72 weeks): -7.5%, -8.4% and -11.2% vs -2.1% placebo, which is less than injectable incretins. Adverse-event discontinuation was 5.3-10.3% vs 2.7%. A 2026 review reports about twice the discontinuation rate of oral semaglutide in ACHIEVE-3 and cardiovascular non-inferiority to insulin glargine in ACHIEVE-4; there is no placebo-controlled outcome trial.",
+"longevity_relevance": "None.",
+"regulatory": "FDA-approved 2026-04-01 for chronic weight management (Foundayo). A T2D submission was planned for later in 2026 and I did not verify whether it was filed. WADA: not listed, as far as I found (unverified).",
+"risks": "GI adverse events, CYP3A4 interactions, and the class thyroid C-cell boxed warning (per the 2026 review).",
+"key_refs": [
+{
+"title": "Orforglipron, an Oral Small-Molecule GLP-1 Receptor Agonist for Obesity Treatment (ATTAIN-1)",
+"journal_year": "NEJM 2025",
+"url": "https://pubmed.ncbi.nlm.nih.gov/40960239/"
+},
+{
+"title": "A comparative analysis of the safety and tolerability of oral small-molecule versus injectable peptide GLP-1 receptor agonists",
+"journal_year": "Endocrine 2026",
+"url": "https://pubmed.ncbi.nlm.nih.gov/43037879/"
+}
+]
+},
+{
+"name": "Tesamorelin",
+"aka": "Egrifta SV, Egrifta WR (F8 formulation), TH9507",
+"class": "GHRH analogue (GH secretagogue)",
+"claimed_use": "Visceral fat loss, 'GH optimisation', cognition",
+"evidence_grade": "A",
+"evidence_summary": "Grade A applies to HIV-associated abdominal fat only. RCTs show reduced visceral fat (-42 cm2 treatment effect, n=50) and liver fat (-37% relative, n=61) in people with HIV. Evidence in non-HIV adults is small and surrogate-only, with no functional or hard outcomes. Transient glucose rises occur.",
+"longevity_relevance": "No lifespan or healthspan outcome data; raising IGF-1 is not an established longevity strategy.",
+"regulatory": "FDA-approved for excess abdominal fat in adults with HIV and lipodystrophy; Egrifta WR approved March 2025. Not approved for weight loss or anti-ageing. FDA warning letters in August 2026 targeted online 'research' sellers of tesamorelin. WADA: GH-releasing factors are prohibited under S2 (class statement from prior knowledge; the named example was not re-verified).",
+"risks": "Arthralgia, oedema, injection-site reactions, glucose intolerance, IGF-1 elevation with a theoretical neoplasia concern.",
+"key_refs": [
+{
+"title": "Effect of tesamorelin on visceral fat and liver fat in HIV-infected patients with abdominal fat accumulation",
+"journal_year": "JAMA 2014",
+"url": "https://pubmed.ncbi.nlm.nih.gov/25038357/"
+},
+{
+"title": "Effects of tesamorelin on non-alcoholic fatty liver disease in HIV",
+"journal_year": "Lancet HIV 2019",
+"url": "https://pubmed.ncbi.nlm.nih.gov/31611038/"
+}
+]
+},
+{
+"name": "Sermorelin",
+"aka": "GHRH(1-29), Geref (discontinued)",
+"class": "GHRH analogue (GH secretagogue)",
+"claimed_use": "Anti-ageing GH restoration, sleep, body composition",
+"evidence_grade": "B",
+"evidence_summary": "Small trials in older adults show raised nocturnal GH and IGF-1. In a 5-month single-blind study (n=19, a closely related GHRH(1-29) analogue), skin thickness rose in both sexes and lean mass in men only, with no change in bone density or sleep. No adequately powered trial shows functional, strength or clinical benefit.",
+"longevity_relevance": "None. Biomarker-only data.",
+"regulatory": "Formerly FDA-approved (paediatric GH deficiency and diagnosis) and later withdrawn from the US market by the manufacturer; it is commonly compounded on that basis and was not among the Category 2 peptides. This status is from my prior knowledge and was not re-verified. WADA: S2 class, prohibited (prior knowledge).",
+"risks": "Injection-site reactions, flushing, headache; a transient lipid rise in the trial above; theoretical IGF-1-related risks.",
+"key_refs": [
+{
+"title": "Endocrine and metabolic effects of long-term administration of [Nle27]GHRH-(1-29)-NH2 in age-advanced men and women",
+"journal_year": "J Clin Endocrinol Metab 1997",
+"url": "https://pubmed.ncbi.nlm.nih.gov/9141536/"
+},
+{
+"title": "Growth hormone in the aging male",
+"journal_year": "Best Pract Res Clin Endocrinol Metab 2013",
+"url": "https://pubmed.ncbi.nlm.nih.gov/24054930/"
+}
+]
+},
+{
+"name": "CJC-1295",
+"aka": "CJC-1295 with DAC; 'CJC-1295 without DAC' (modified GRF 1-29) is a different, shorter-acting molecule",
+"class": "Long-acting GHRH analogue (GH secretagogue)",
+"claimed_use": "Muscle gain, fat loss, recovery; usually stacked with ipamorelin",
+"evidence_grade": "C",
+"evidence_summary": "Human data are limited to short phase 1 pharmacology: single doses in healthy adults raised GH 2-10-fold for at least 6 days and IGF-1 1.5-3-fold for 9-11 days. There are no efficacy trials for body composition, performance or ageing. Graded C despite the randomised design because only PK/PD was measured.",
+"longevity_relevance": "None.",
+"regulatory": "Never approved. Placed in FDA Category 2 in September 2023 and removed in September 2024 after its nomination was withdrawn; reviewed by PCAC on 2024-12-04, where FDA proposed not adding it to the 503A list (vote tally not retrieved). It is not on the 503A bulks list, so there is no lawful compounding basis. WADA: S2 class, prohibited (prior knowledge).",
+"risks": "Sustained GH/IGF-1 elevation (oedema, glucose intolerance, theoretical tumour promotion), injection reactions, unknown long-term safety.",
+"key_refs": [
+{
+"title": "Prolonged stimulation of GH and IGF-I secretion by CJC-1295, a long-acting analog of GH-releasing hormone, in healthy adults",
+"journal_year": "J Clin Endocrinol Metab 2006",
+"url": "https://pubmed.ncbi.nlm.nih.gov/16352683/"
+},
+{
+"title": "The emerging landscape of performance-enhancing peptides modulating GH-IGF1 axis",
+"journal_year": "Front Endocrinol 2026",
+"url": "https://pubmed.ncbi.nlm.nih.gov/42395176/"
+}
+]
+},
+{
+"name": "Ipamorelin",
+"aka": "NNC 26-0161",
+"class": "Ghrelin-receptor agonist (GH secretagogue pentapeptide)",
+"claimed_use": "GH release for recovery, sleep and body composition",
+"evidence_grade": "C",
+"evidence_summary": "The only sizeable RCT was a negative phase 2 trial in postoperative ileus (n=117; time to first tolerated meal 25.3 vs 32.6 h, p=0.15). There are no controlled human data on muscle, fat, sleep or ageing.",
+"longevity_relevance": "None.",
+"regulatory": "Never approved. In Category 2 from September 2023, removed September 2024 (nomination withdrawn); on the PCAC agenda 2024-10-29 (outcome not retrieved). One source says ipamorelin acetate remains in the 503B Category 2 list. August 2026 FDA warning letters targeted online sellers. WADA: S2 class, prohibited (prior knowledge).",
+"risks": "Poorly characterised with chronic use; class effects of GH/IGF-1 elevation.",
+"key_refs": [
+{
+"title": "Prospective, randomized, controlled, proof-of-concept study of the ghrelin mimetic ipamorelin for postoperative ileus",
+"journal_year": "Int J Colorectal Dis 2014",
+"url": "https://pubmed.ncbi.nlm.nih.gov/25331030/"
+}
+]
+},
+{
+"name": "MK-677 / Ibutamoren (NON-PEPTIDE)",
+"aka": "Ibutamoren mesylate, MK-0677; sold as a 'SARM-adjacent' supplement",
+"class": "Oral non-peptide ghrelin-receptor agonist (GH secretagogue)",
+"claimed_use": "Muscle gain, sleep, appetite, 'oral GH'",
+"evidence_grade": "B",
+"evidence_summary": "A 2-year RCT in 65 healthy adults aged 60-81 raised GH and IGF-1 to young-adult levels and added 1.1 kg fat-free mass, with no gain in strength or function, while fasting glucose rose and insulin sensitivity fell. A 2026 scoping review notes congestive heart failure signals in other MK-677 trials.",
+"longevity_relevance": "None positive. It adds lean mass without functional benefit and worsens glycaemia.",
+"regulatory": "Never approved. Reviewed by PCAC on 2024-10-29, where FDA proposed not adding ibutamoren mesylate to the 503A list; an October 2026 source lists it as still in Category 2. Not lawful as a dietary supplement. WADA: S2 class, prohibited (prior knowledge).",
+"risks": "Hyperglycaemia and insulin resistance, oedema, increased appetite, possible heart-failure signal in frail elderly.",
+"key_refs": [
+{
+"title": "Effects of an oral ghrelin mimetic on body composition and clinical outcomes in healthy older adults: a randomized trial",
+"journal_year": "Ann Intern Med 2008",
+"url": "https://pubmed.ncbi.nlm.nih.gov/18981485/"
+},
+{
+"title": "Peptide Supplements and Their Therapeutic Applications in Sports Medicine (scoping review)",
+"journal_year": "Am J Sports Med 2026",
+"url": "https://pubmed.ncbi.nlm.nih.gov/42578445/"
+}
+]
+},
+{
+"name": "BPC-157",
+"aka": "Body Protection Compound-157, PL 14736, 'Wolverine peptide'",
+"class": "Synthetic 15-amino-acid gastric-peptide fragment",
+"claimed_use": "Tendon, ligament and gut healing; injury recovery",
+"evidence_grade": "C",
+"evidence_summary": "A 2026 systematic review found three human studies totalling 30 people, all uncontrolled: intra-articular knee injections (n=16, retrospective), intravesical use for interstitial cystitis (n=12) and an IV safety pilot (n=2). All were rated poor quality, with very low certainty. There is no completed phase 2 trial and no RCT; the extensive animal literature comes largely from one research group.",
+"longevity_relevance": "None.",
+"regulatory": "Not approved anywhere. Category 2 from September 2023; removed April 2026 (FR notice 2026-04-16). PCAC voted 8-6-1 on 2026-07-23 to recommend adding it to the 503A list, against FDA staff, who cited insufficient clinical safety information. HHS's enforcement-discretion policy of 2026-10-28 covers BPC-157 under conditions; it is not an approval and no final 503A rule exists. WADA: prohibited under S0 (secondary sources).",
+"risks": "Human safety essentially unstudied; theoretical pro-angiogenic concern in cancer; product identity and sterility problems.",
+"key_refs": [
+{
+"title": "Human evidence for BPC-157 in orthopaedic and regenerative medicine: a systematic review",
+"journal_year": "Acta Orthop Belg 2026",
+"url": "https://pubmed.ncbi.nlm.nih.gov/42885452/"
+},
+{
+"title": "Effect of BPC-157 on Symptoms in Patients with Interstitial Cystitis: A Pilot Study",
+"journal_year": "Altern Ther Health Med 2024",
+"url": "https://pubmed.ncbi.nlm.nih.gov/39325560/"
+},
+{
+"title": "BPC-157 as an Investigational Peptide Therapeutic: Biopharmaceutical Challenges",
+"journal_year": "Pharmaceutics 2026",
+"url": "https://pubmed.ncbi.nlm.nih.gov/42198317/"
+}
+]
+},
+{
+"name": "TB-500 / Thymosin beta-4",
+"aka": "TB-500 is a synthetic fragment/derivative of thymosin beta-4; RGN-259 and NL005 are full-length thymosin beta-4 drug candidates",
+"class": "Actin-sequestering peptide",
+"claimed_use": "Soft-tissue repair, recovery, anti-inflammatory",
+"evidence_grade": "C",
+"evidence_summary": "Human data exist only for full-length thymosin beta-4, not TB-500. A phase 1 IV study in 84 healthy volunteers was well tolerated. A phase 3 trial of topical eye drops in neurotrophic keratopathy had 18 patients and missed its primary endpoint narrowly (6/10 vs 1/8 healed, p=0.066). There are no human trials of injected TB-500 for musculoskeletal injury.",
+"longevity_relevance": "None.",
+"regulatory": "Not approved. TB-500 was in Category 2 from 2023 and removed April 2026; PCAC voted 8-6-1 on 2026-07-23 to recommend 503A listing; covered by the 2026-10-28 HHS enforcement-discretion policy. WADA: thymosin beta-4 and derivatives such as TB-500 are named as prohibited under S2.",
+"risks": "Unknown long-term safety; theoretical tumour-progression concern; unregulated product quality.",
+"key_refs": [
+{
+"title": "A first-in-human phase I study of recombinant human thymosin beta-4 in healthy Chinese volunteers",
+"journal_year": "J Cell Mol Med 2021",
+"url": "https://pubmed.ncbi.nlm.nih.gov/34346165/"
+},
+{
+"title": "0.1% RGN-259 (Thymosin beta-4) Ophthalmic Solution in Neurotrophic Keratopathy: Phase III Trial",
+"journal_year": "Int J Mol Sci 2022",
+"url": "https://pubmed.ncbi.nlm.nih.gov/36613994/"
+}
+]
+},
+{
+"name": "Thymosin alpha-1",
+"aka": "Thymalfasin, Zadaxin, Ta1",
+"class": "Immunomodulatory thymic peptide",
+"claimed_use": "'Immune support', chronic infection, adjunct in cancer and long COVID",
+"evidence_grade": "B",
+"evidence_summary": "The largest rigorous trial, TESTS (n=1,106 with sepsis, double-blind), found no reduction in 28-day mortality (23.4% vs 24.1%, HR 0.99). It is licensed in some countries outside the US and EU, largely on older, smaller trials. There is no evidence for immune enhancement in healthy people.",
+"longevity_relevance": "None. No trials on immunosenescence outcomes.",
+"regulatory": "Not FDA- or EMA-approved. Category 2 from September 2023, removed September 2024 (nomination withdrawn); reviewed by PCAC on 2024-12-04 with FDA proposing not to list (vote tally not retrieved). Not on the 503A list. WADA: no specific listing found (unverified).",
+"risks": "Generally well tolerated in trials; in TESTS a subgroup interaction suggested possible harm under age 60 (HR 1.67), which is exploratory.",
+"key_refs": [
+{
+"title": "The efficacy and safety of thymosin alpha-1 for sepsis (TESTS): phase 3 trial",
+"journal_year": "BMJ 2025",
+"url": "https://pubmed.ncbi.nlm.nih.gov/39814420/"
+}
+]
+},
+{
+"name": "GHK-Cu",
+"aka": "Copper tripeptide-1, glycyl-L-histidyl-L-lysine copper",
+"class": "Copper-binding tripeptide",
+"claimed_use": "Skin rejuvenation, hair growth, wound healing; also injected for 'systemic regeneration'",
+"evidence_grade": "C",
+"evidence_summary": "A 2026 systematic review found the human literature 'thin and fragmented': small trials of facial cosmetic creams, with no adequately powered registered RCT. There are no human trials of injected GHK-Cu.",
+"longevity_relevance": "None. Gene-expression 'resetting' claims come from in-vitro and database analyses.",
+"regulatory": "Topical GHK-Cu is sold as a cosmetic ingredient. Injectable GHK-Cu was in Category 2 from 2023 and removed April 2026; PCAC review is expected before the end of February 2027. It is not on the 503A list and not in the October 2026 HHS policy. WADA: no listing found (unverified).",
+"risks": "Topical: irritation. Injected: unstudied, including copper load and sterility.",
+"key_refs": [
+{
+"title": "A Systematic Review of GHK-Cu in Topical Microneedle Delivery: A Case for Expanded Clinical Trials",
+"journal_year": "Arch Intern Med Res 2026",
+"url": "https://pubmed.ncbi.nlm.nih.gov/42787770/"
+},
+{
+"title": "GHK Peptide as a Natural Modulator of Multiple Cellular Pathways in Skin Regeneration",
+"journal_year": "Biomed Res Int 2015",
+"url": "https://pubmed.ncbi.nlm.nih.gov/26236730/"
+}
+]
+},
+{
+"name": "Epitalon",
+"aka": "Epithalon, AEDG; distinct from epithalamin (bovine pineal extract)",
+"class": "Synthetic tetrapeptide ('pineal bioregulator')",
+"claimed_use": "Telomerase activation, 'anti-ageing', sleep and melatonin",
+"evidence_grade": "C",
+"evidence_summary": "A 2026 narrative review concludes human evidence is limited to small physiological or biomarker studies and one older controlled study in retinitis pigmentosa. No adequately powered RCT exists, and PK, dose-ranging and long-term safety data are inadequate. Most work is from one Russian group and lacks independent replication; older mortality claims relate to epithalamin, a different product.",
+"longevity_relevance": "Marketed specifically for longevity, but there is no credible, replicated human lifespan or healthspan evidence.",
+"regulatory": "Not approved by FDA or EMA. Category 2 from 2023, removed April 2026; PCAC voted 7-4-1 on 2026-07-24 to recommend 503A listing; covered by the 2026-10-28 HHS policy. WADA: no specific listing found (unverified).",
+"risks": "Essentially uncharacterised; theoretical oncological concern from telomerase activation; immunogenicity and product quality.",
+"key_refs": [
+{
+"title": "Epitalon and Epithalamin: A Narrative Review of Mechanistic, Preclinical, and Clinical Evidence",
+"journal_year": "Int J Mol Sci 2026",
+"url": "https://pubmed.ncbi.nlm.nih.gov/42884164/"
+},
+{
+"title": "Overview of Epitalon - Highly Bioactive Pineal Tetrapeptide with Promising Properties",
+"journal_year": "Int J Mol Sci 2025",
+"url": "https://pubmed.ncbi.nlm.nih.gov/40141333/"
+}
+]
+},
+{
+"name": "MOTS-c",
+"aka": "Mitochondrial ORF of the 12S rRNA type-c",
+"class": "Mitochondrial-derived peptide",
+"claimed_use": "'Exercise mimetic', insulin sensitivity, fat loss, longevity",
+"evidence_grade": "D",
+"evidence_summary": "I found no published human interventional trial of MOTS-c itself. Evidence consists of mouse studies (improved insulin sensitivity and weight in diet-induced obesity) and human observational or genetic associations, such as the m.1382A>C variant and T2D risk in sedentary men.",
+"longevity_relevance": "Genetic-association speculation about Japanese longevity and mouse data only; no human ageing outcomes.",
+"regulatory": "Not approved. Category 2 from 2023, removed April 2026; PCAC voted 7-5-2 on 2026-07-23 to recommend 503A listing; covered by the 2026-10-28 HHS policy. WADA: Sport Integrity Australia lists it among prohibited unapproved peptides; WADA's own wording was not retrieved.",
+"risks": "Unknown in humans.",
+"key_refs": [
+{
+"title": "The mitochondrial-derived peptide MOTS-c is a regulator of plasma metabolites and enhances insulin sensitivity",
+"journal_year": "Physiol Rep 2019",
+"url": "https://pubmed.ncbi.nlm.nih.gov/31293078/"
+},
+{
+"title": "A pro-diabetogenic mtDNA polymorphism in the mitochondrial-derived peptide, MOTS-c",
+"journal_year": "Aging 2021",
+"url": "https://pubmed.ncbi.nlm.nih.gov/33468709/"
+},
+{
+"title": "MOTS-c: A promising mitochondrial-derived peptide for therapeutic exploitation",
+"journal_year": "Front Endocrinol 2023",
+"url": "https://pubmed.ncbi.nlm.nih.gov/36761202/"
+}
+]
+},
+{
+"name": "Humanin",
+"aka": "HN; HNG (S14G-humanin analogue)",
+"class": "Mitochondrial-derived peptide",
+"claimed_use": "Neuroprotection, cytoprotection, longevity",
+"evidence_grade": "D",
+"evidence_summary": "No human interventional trials found. Evidence is animal work (worm lifespan extension; improved metabolic markers in middle-aged mice given HNG) plus observational human data: levels fall with age and are higher in children of centenarians.",
+"longevity_relevance": "Lifespan extension in C. elegans and correlational human data only.",
+"regulatory": "Not approved; no compounding category entry found (unverified). WADA: no listing found (unverified).",
+"risks": "Unknown in humans; theoretical concern that an anti-apoptotic peptide could favour tumour cell survival.",
+"key_refs": [
+{
+"title": "The mitochondrial derived peptide humanin is a regulator of lifespan and healthspan",
+"journal_year": "Aging 2020",
+"url": "https://pubmed.ncbi.nlm.nih.gov/32575074/"
+}
+]
+},
+{
+"name": "SS-31 / Elamipretide",
+"aka": "Forzinity, MTP-131, Bendavia",
+"class": "Mitochondria-targeted (cardiolipin-binding) tetrapeptide",
+"claimed_use": "Mitochondrial function, fatigue, 'mitochondrial ageing'",
+"evidence_grade": "B",
+"evidence_summary": "MMPOWER-3 (n=218, primary mitochondrial myopathy) was negative on both primary endpoints. In Barth syndrome, the 12-patient randomised portion of TAZPOWER was also not superior to placebo; approval rests on knee-extensor strength in open-label extension, supported by a natural-history comparison (8 treated vs 19 controls). There are no data in healthy ageing.",
+"longevity_relevance": "No human ageing or healthspan outcomes.",
+"regulatory": "FDA accelerated approval on 2025-09-19 for Barth syndrome in patients weighing at least 30 kg, on a surrogate endpoint, with a confirmatory randomised trial required. Not approved for any other use. WADA: no listing found (unverified).",
+"risks": "Injection-site reactions, mostly mild to moderate; long-term safety outside rare disease unknown.",
+"key_refs": [
+{
+"title": "Efficacy and Safety of Elamipretide in Primary Mitochondrial Myopathy: MMPOWER-3",
+"journal_year": "Neurology 2023",
+"url": "https://pubmed.ncbi.nlm.nih.gov/37268435/"
+},
+{
+"title": "Natural history comparison study to assess the efficacy of elamipretide in patients with Barth syndrome",
+"journal_year": "Orphanet J Rare Dis 2022",
+"url": "https://pubmed.ncbi.nlm.nih.gov/36056411/"
+}
+]
+},
+{
+"name": "FOXO4-DRI",
+"aka": "Proxofim, FOXO4 D-retro-inverso peptide",
+"class": "Senolytic peptide (disrupts the FOXO4-p53 interaction)",
+"claimed_use": "Clearing senescent cells; 'rejuvenation'",
+"evidence_grade": "D",
+"evidence_summary": "No human data. The evidence is a single mouse study in which the peptide restored fitness, fur density and renal function in fast-ageing and naturally aged mice.",
+"longevity_relevance": "Mouse healthspan markers only; no lifespan data in mice and nothing in humans.",
+"regulatory": "Not approved; sold only as a 'research chemical'. No compounding category entry found (unverified). WADA: no listing found (unverified).",
+"risks": "Unknown; off-target apoptosis is a theoretical concern.",
+"key_refs": [
+{
+"title": "Targeted Apoptosis of Senescent Cells Restores Tissue Homeostasis in Response to Chemotoxicity and Aging",
+"journal_year": "Cell 2017",
+"url": "https://pubmed.ncbi.nlm.nih.gov/28340339/"
+}
+]
+},
+{
+"name": "Semax",
+"aka": "ACTH(4-7)-Pro-Gly-Pro",
+"class": "Synthetic ACTH-fragment neuropeptide (intranasal)",
+"claimed_use": "Nootropic, focus, neuroprotection, stroke recovery",
+"evidence_grade": "C",
+"evidence_summary": "Clinical data are Russian-language trials of limited quality. One stroke study (n=110) reported higher plasma BDNF and better Barthel scores with Semax. I found no large blinded Western RCT and no trial of cognitive enhancement in healthy people.",
+"longevity_relevance": "None.",
+"regulatory": "Reported as licensed in Russia (prior knowledge); not FDA- or EMA-approved. Category 2 from 2023, removed April 2026; PCAC voted 8-5-1 on 2026-07-24 to recommend 503A listing; covered by the 2026-10-28 HHS policy. WADA: no listing found (unverified).",
+"risks": "Poorly characterised by modern standards.",
+"key_refs": [
+{
+"title": "[The efficacy of semax in the treatment of patients at different stages of ischemic stroke]",
+"journal_year": "Zh Nevrol Psikhiatr 2018",
+"url": "https://pubmed.ncbi.nlm.nih.gov/29798983/"
+}
+]
+},
+{
+"name": "Selank",
+"aka": "TP-7, tuftsin analogue",
+"class": "Synthetic heptapeptide anxiolytic (intranasal)",
+"claimed_use": "Anxiety, stress, focus",
+"evidence_grade": "C",
+"evidence_summary": "One Russian comparison in 62 patients with generalised anxiety disorder or neurasthenia reported anxiolytic effects similar to medazepam. There is no placebo-controlled, independently replicated trial; the rest is rodent data.",
+"longevity_relevance": "None.",
+"regulatory": "Reported as licensed in Russia (prior knowledge); not FDA- or EMA-approved. Selank acetate was in Category 2 from September 2023 and removed in September 2024 (nomination withdrawn). It is not on the 503A list, was not on the 2026 PCAC agenda and is not in the HHS policy. WADA: no listing found (unverified).",
+"risks": "Poorly characterised.",
+"key_refs": [
+{
+"title": "[Efficacy and possible mechanisms of action of the peptide anxiolytic selank in generalized anxiety disorders and neurasthenia]",
+"journal_year": "Zh Nevrol Psikhiatr 2008",
+"url": "https://pubmed.ncbi.nlm.nih.gov/18454096/"
+}
+]
+},
+{
+"name": "DSIP",
+"aka": "Delta sleep-inducing peptide, emideltide",
+"class": "Endogenous nonapeptide",
+"claimed_use": "Sleep, stress",
+"evidence_grade": "C",
+"evidence_summary": "Evidence is a handful of very small, old trials with mixed results. A double-blind study (n=16, 1992) found weak polysomnographic effects and concluded DSIP was unlikely to be of major benefit; an earlier controlled study (n=14) was positive. Nothing modern or adequately powered exists.",
+"longevity_relevance": "None.",
+"regulatory": "Not approved. Category 2 from 2023, removed April 2026; PCAC voted against 503A listing (6 yes, 7 no, 1 abstain) on 2026-07-24. It is not in the October 2026 HHS policy and not on the 503A list. WADA: no listing found (unverified).",
+"risks": "Largely unknown with repeated dosing.",
+"key_refs": [
+{
+"title": "Effects of delta sleep-inducing peptide on sleep of chronic insomniac patients. A double-blind study",
+"journal_year": "Neuropsychobiology 1992",
+"url": "https://pubmed.ncbi.nlm.nih.gov/1299794/"
+},
+{
+"title": "Effects of delta-sleep-inducing peptide on 24-hour sleep-wake behaviour in severe chronic insomnia",
+"journal_year": "Eur Neurol 1987",
+"url": "https://pubmed.ncbi.nlm.nih.gov/3622582/"
+}
+]
+},
+{
+"name": "PT-141 / Bremelanotide",
+"aka": "Vyleesi",
+"class": "Melanocortin receptor agonist (cyclic peptide)",
+"claimed_use": "Libido and sexual arousal; used off-label in men",
+"evidence_grade": "A",
+"evidence_summary": "Grade A applies to premenopausal women with hypoactive sexual desire disorder only. The two RECONNECT phase 3 RCTs (n=1,267) showed statistically significant but small improvements in desire (+0.35 on the FSFI desire domain) and distress. Nausea, flushing and headache each exceeded 10%. Use in men and postmenopausal women is not supported by phase 3 data.",
+"longevity_relevance": "None.",
+"regulatory": "FDA-approved (Vyleesi) for acquired, generalised HSDD in premenopausal women; approval year 2019 is from prior knowledge. Not approved for men. WADA: no listing found (unverified).",
+"risks": "Nausea, flushing, headache; blood-pressure rises and skin hyperpigmentation are label concerns I did not re-verify.",
+"key_refs": [
+{
+"title": "Bremelanotide for the Treatment of Hypoactive Sexual Desire Disorder: Two Randomized Phase 3 Trials (RECONNECT)",
+"journal_year": "Obstet Gynecol 2019",
+"url": "https://pubmed.ncbi.nlm.nih.gov/31599840/"
+}
+]
+},
+{
+"name": "AOD-9604",
+"aka": "hGH fragment 177-191 analogue; 'hGH frag 176-191'",
+"class": "Modified C-terminal fragment of growth hormone",
+"claimed_use": "Fat loss, cartilage repair",
+"evidence_grade": "C",
+"evidence_summary": "I could not retrieve a peer-reviewed efficacy trial. My recollection, unverified here, is that the sponsor's larger obesity trial failed and development was dropped. A 2026 review places the fragment among GH-axis peptides lacking clinical evidence for body-composition claims.",
+"longevity_relevance": "None.",
+"regulatory": "Not approved. Category 2 from September 2023, removed September 2024 (nomination withdrawn); reviewed by PCAC on 2024-12-04 with FDA proposing not to list (vote tally not retrieved). Not on the 503A list. WADA: S2 class, prohibited (prior knowledge).",
+"risks": "Appears tolerable short term by report; no efficacy to offset unknown long-term risk and product-quality problems.",
+"key_refs": [
+{
+"title": "The emerging landscape of performance-enhancing peptides modulating GH-IGF1 axis",
+"journal_year": "Front Endocrinol 2026",
+"url": "https://pubmed.ncbi.nlm.nih.gov/42395176/"
+}
+]
+},
+{
+"name": "Kisspeptin",
+"aka": "Kisspeptin-54, kisspeptin-10, metastin",
+"class": "Reproductive neuropeptide (KISS1R agonist)",
+"claimed_use": "Libido, testosterone or fertility support",
+"evidence_grade": "B",
+"evidence_summary": "Small academic crossover RCTs of a single IV kisspeptin-54 infusion (32 completers each) showed altered sexual brain processing on fMRI in women and men with HSDD, and increased penile tumescence in men. These are mechanistic, single-dose studies. There are no chronic-dosing or clinical-outcome trials, and none of the subcutaneous kisspeptin-10 sold by clinics.",
+"longevity_relevance": "None.",
+"regulatory": "Not approved. Kisspeptin-10 was reviewed by PCAC on 2024-10-29 with FDA proposing not to list it; an October 2026 source says it remains in Category 2. WADA: no specific listing found (unverified).",
+"risks": "Short-term infusion well tolerated; chronic dosing may desensitise the reproductive axis (known pharmacology, not from the cited trials).",
+"key_refs": [
+{
+"title": "Effects of Kisspeptin Administration in Women With Hypoactive Sexual Desire Disorder",
+"journal_year": "JAMA Netw Open 2022",
+"url": "https://pubmed.ncbi.nlm.nih.gov/36287566/"
+},
+{
+"title": "Effects of Kisspeptin on Sexual Brain Processing and Penile Tumescence in Men With Hypoactive Sexual Desire Disorder",
+"journal_year": "JAMA Netw Open 2023",
+"url": "https://pubmed.ncbi.nlm.nih.gov/36735255/"
+}
+]
+},
+{
+"name": "LL-37",
+"aka": "Cathelicidin, CAP-18 fragment",
+"class": "Human antimicrobial / host-defence peptide",
+"claimed_use": "Antimicrobial, 'immune and gut' support, biofilm and chronic infection",
+"evidence_grade": "B",
+"evidence_summary": "Grade B applies to topical wound use only; injected or systemic use has no human evidence. A first-in-human RCT (n=34) suggested faster healing of venous leg ulcers at low doses, but the phase 2b HEAL LL-37 trial (n=148) found no benefit overall, with a positive post hoc signal only in large ulcers.",
+"longevity_relevance": "None.",
+"regulatory": "Not approved. Category 2 from 2023, removed April 2026; PCAC review expected before the end of February 2027. Not on the 503A list and not in the HHS policy. WADA: no listing found (unverified).",
+"risks": "Topical use tolerated in trials. Systemic injection is unstudied; LL-37 is pro-inflammatory in some settings.",
+"key_refs": [
+{
+"title": "Evaluation of LL-37 in healing of hard-to-heal venous leg ulcers: randomized placebo-controlled trial",
+"journal_year": "Wound Repair Regen 2021",
+"url": "https://pubmed.ncbi.nlm.nih.gov/34687253/"
+},
+{
+"title": "Treatment with LL-37 is safe and effective in enhancing healing of hard-to-heal venous leg ulcers",
+"journal_year": "Wound Repair Regen 2014",
+"url": "https://pubmed.ncbi.nlm.nih.gov/25041740/"
+}
+]
+},
+{
+"name": "KPV",
+"aka": "Lys-Pro-Val, alpha-MSH(11-13)",
+"class": "Anti-inflammatory tripeptide (alpha-MSH fragment)",
+"claimed_use": "Gut inflammation, IBD, skin inflammation",
+"evidence_grade": "D",
+"evidence_summary": "No human clinical trials found. Evidence is from mouse colitis and colitis-associated cancer models, where its effect depends on the PepT1 transporter, and from cell studies.",
+"longevity_relevance": "None.",
+"regulatory": "Not approved. Category 2 from 2023, removed April 2026; PCAC voted 8-6-1 on 2026-07-23 to recommend 503A listing despite FDA staff recommending against; covered by the 2026-10-28 HHS policy. WADA: no listing found (unverified).",
+"risks": "Unknown in humans.",
+"key_refs": [
+{
+"title": "Critical role of PepT1 in promoting colitis-associated cancer and therapeutic benefits of the anti-inflammatory tripeptide KPV in a murine model",
+"journal_year": "Cell Mol Gastroenterol Hepatol 2016",
+"url": "https://pubmed.ncbi.nlm.nih.gov/27458604/"
+}
+]
+},
+{
+"name": "Collagen peptides (oral)",
+"aka": "Hydrolysed collagen, collagen hydrolysate",
+"class": "Dietary protein hydrolysate (oral supplement)",
+"claimed_use": "Skin elasticity and wrinkles, joint pain, tendon health",
+"evidence_grade": "B",
+"evidence_summary": "There are many small RCTs. Meta-analyses report improved skin hydration and elasticity (26 RCTs, n=1,721), less knee osteoarthritis pain (11 RCTs, n=870) and small gains in fat-free mass and strength with training (19 studies, n=768; low to moderate certainty). A 2026 re-analysis found data errors and inappropriate pooling in the skin meta-analyses, and its dose-adjusted meta-regression showed no benefit. Heterogeneity is high.",
+"longevity_relevance": "None. Cosmetic and symptomatic endpoints only.",
+"regulatory": "Sold as a food or dietary supplement; no drug approval needed and no approved health claim that I verified. Not relevant to compounding lists. WADA: not prohibited (supplement contamination risk applies generally).",
+"risks": "Minimal; mild GI symptoms, allergen source (fish or bovine), variable product quality.",
+"key_refs": [
+{
+"title": "Effects of Oral Collagen for Skin Anti-Aging: A Systematic Review and Meta-Analysis",
+"journal_year": "Nutrients 2023",
+"url": "https://pubmed.ncbi.nlm.nih.gov/37432180/"
+},
+{
+"title": "Hydrolyzed Collagen for Skin Aging Meta-Analyses Are Unreliable",
+"journal_year": "J Cosmet Dermatol 2026",
+"url": "https://pubmed.ncbi.nlm.nih.gov/43047302/"
+},
+{
+"title": "Effect of collagen supplementation on knee osteoarthritis: updated systematic review and meta-analysis",
+"journal_year": "Clin Exp Rheumatol 2025",
+"url": "https://pubmed.ncbi.nlm.nih.gov/39212129/"
+},
+{
+"title": "Impact of Collagen Peptide Supplementation in Combination with Long-Term Physical Training: Systematic Review with Meta-analysis",
+"journal_year": "Sports Med 2024",
+"url": "https://pubmed.ncbi.nlm.nih.gov/39060741/"
+}
+]
+},
+{
+"name": "Melanotan II",
+"aka": "MT-II, 'Barbie drug'",
+"class": "Non-selective melanocortin receptor agonist (cyclic peptide)",
+"claimed_use": "Sunless tanning, libido, appetite suppression",
+"evidence_grade": "C",
+"evidence_summary": "I found no adequately powered RCTs; my recollection of small 1990s pilot studies of tanning and erections was not re-verified. The clinical literature I retrieved is case reports of harm, including a 2026 report on social-media-driven use.",
+"longevity_relevance": "None.",
+"regulatory": "Never approved. Category 2 from 2023, removed April 2026; PCAC review expected before the end of February 2027. Not on the 503A list and not in the HHS policy. WADA: no specific listing verified.",
+"risks": "Nausea, flushing, spontaneous erections and priapism, darkening or changing moles with melanoma case reports (causality unproven), and contaminated products.",
+"key_refs": [
+{
+"title": "The dangers of social media misinformation: A case report on the risks of Melanotan II",
+"journal_year": "JAAD Case Rep 2026",
+"url": "https://pubmed.ncbi.nlm.nih.gov/43060386/"
+}
+]
+},
+{
+"name": "Cerebrolysin",
+"aka": "Porcine brain-derived peptide preparation (FPF-1070)",
+"class": "Mixture of low-molecular-weight neuropeptides and amino acids (IV/IM)",
+"claimed_use": "Nootropic, neuroprotection, stroke/TBI/dementia recovery",
+"evidence_grade": "B",
+"evidence_summary": "Many RCTs exist, mostly in acute ischaemic stroke, with inconsistent results. A 2025 meta-analysis of 14 RCTs (n=2,884) found a small early NIHSS improvement but no significant effect on functional independence or mortality. A 2021 safety meta-analysis (12 RCTs, n=2,202) found no excess serious adverse events. There is no evidence for cognitive enhancement in healthy people.",
+"longevity_relevance": "None.",
+"regulatory": "Not FDA-approved; licensed in a number of countries outside the US (prior knowledge, not re-verified). No US compounding basis identified. WADA: no listing found (unverified).",
+"risks": "Injection reactions, dizziness, agitation; animal-derived biological with batch-variability and hypersensitivity concerns.",
+"key_refs": [
+{
+"title": "Safety and Efficacy of Cerebrolysin for Neurorecovery After Acute Ischemic Stroke: Meta-Analysis of 14 RCTs",
+"journal_year": "Cureus 2025",
+"url": "https://pubmed.ncbi.nlm.nih.gov/41018475/"
+},
+{
+"title": "Safety of Cerebrolysin for Neurorecovery after Acute Ischemic Stroke: Meta-Analysis of Twelve RCTs",
+"journal_year": "Pharmaceuticals 2021",
+"url": "https://pubmed.ncbi.nlm.nih.gov/34959697/"
+}
+]
+},
+{
+"name": "5-Amino-1MQ (NON-PEPTIDE)",
+"aka": "5-amino-1-methylquinolinium, NNMT inhibitor",
+"class": "Small-molecule nicotinamide N-methyltransferase inhibitor; NOT a peptide",
+"claimed_use": "Fat loss, NAD+ boosting, muscle preservation",
+"evidence_grade": "D",
+"evidence_summary": "No published human trials found. The evidence is in-vitro work and diet-induced-obese mouse studies from one group showing reduced body weight and fat mass.",
+"longevity_relevance": "None in humans.",
+"regulatory": "Not approved; sold as a 'research chemical' or by some compounders with no identified lawful basis. Its compounding category status was not verified. WADA: no listing found (unverified).",
+"risks": "Human pharmacokinetics, dosing and toxicity are unknown.",
+"key_refs": [
+{
+"title": "Selective and membrane-permeable small molecule inhibitors of NNMT reverse high fat diet-induced obesity in mice",
+"journal_year": "Biochem Pharmacol 2018",
+"url": "https://pubmed.ncbi.nlm.nih.gov/29155147/"
+},
+{
+"title": "Reduced calorie diet combined with NNMT inhibition establishes a distinct microbiome in DIO mice",
+"journal_year": "Sci Rep 2022",
+"url": "https://pubmed.ncbi.nlm.nih.gov/35013352/"
+}
+]
+},
+{
+"name": "Follistatin 344",
+"aka": "FS344; the delivered product in trials was an AAV1 gene therapy, not an injectable peptide",
+"class": "Myostatin/activin-binding glycoprotein",
+"claimed_use": "Muscle growth via myostatin inhibition",
+"evidence_grade": "D",
+"evidence_summary": "There are no human trials of injected recombinant follistatin 344 as sold online. The only human data are from intramuscular AAV1-follistatin gene therapy in 6 men with Becker muscular dystrophy (uncontrolled; 4 of 6 improved their 6-minute walk distance). Grey-market 'follistatin' vials are a different, unvalidated product.",
+"longevity_relevance": "None.",
+"regulatory": "Not approved; no compounding basis identified (unverified). WADA: myostatin inhibitors are prohibited under S4 (prior knowledge; the 2026 wording was not retrieved).",
+"risks": "Unknown for the injected protein; activin/FSH-axis effects are a recognised concern; product authenticity is doubtful.",
+"key_refs": [
+{
+"title": "A phase 1/2a follistatin gene therapy trial for Becker muscular dystrophy",
+"journal_year": "Mol Ther 2015",
+"url": "https://pubmed.ncbi.nlm.nih.gov/25322757/"
+}
+]
+},
+{
+"name": "IGF-1 LR3",
+"aka": "Long R3 IGF-I",
+"class": "IGF-1 analogue with reduced IGF-binding-protein affinity",
+"claimed_use": "Muscle hypertrophy, recovery",
+"evidence_grade": "D",
+"evidence_summary": "No human clinical trials found. It is a laboratory reagent, and a 2026 review places it in the tier with no human studies. In a mouse cancer-cachexia model it preserved muscle but accelerated tumour growth.",
+"longevity_relevance": "None supportive.",
+"regulatory": "Not approved; no lawful compounding basis identified (unverified). WADA: IGF-1 and its analogues are prohibited under S2 (prior knowledge; the 2026 wording was not retrieved).",
+"risks": "Hypoglycaemia; mitogenic and tumour-promoting potential (shown in the mouse model above); unknown human pharmacology.",
+"key_refs": [
+{
+"title": "Inhibition of activin-like kinase 4/5 attenuates cancer cachexia associated muscle wasting (includes LR3 IGF-I arm)",
+"journal_year": "Sci Rep 2019",
+"url": "https://pubmed.ncbi.nlm.nih.gov/31285507/"
+},
+{
+"title": "The emerging landscape of performance-enhancing peptides modulating GH-IGF1 axis",
+"journal_year": "Front Endocrinol 2026",
+"url": "https://pubmed.ncbi.nlm.nih.gov/42395176/"
+}
+]
+},
+{
+"name": "Klotho",
+"aka": "alpha-klotho, soluble klotho (protein, about 130 kDa; not a peptide)",
+"class": "Longevity-associated circulating protein; preclinical",
+"claimed_use": "Cognitive enhancement, kidney protection, lifespan extension",
+"evidence_grade": "D",
+"evidence_summary": "I found no published human trial of administered klotho. A single low dose improved memory in aged rhesus macaques, while a high dose did not; mouse data are supportive.",
+"longevity_relevance": "Strong preclinical rationale (mouse work and one primate cognition study), but no interventional human evidence.",
+"regulatory": "No approved product. Any 'klotho' sold to consumers is unvalidated. WADA: no listing found (unverified).",
+"risks": "Unknown in humans; the primate dose-response was non-monotonic, so more is not better.",
+"key_refs": [
+{
+"title": "Longevity factor klotho enhances cognition in aged nonhuman primates",
+"journal_year": "Nat Aging 2023",
+"url": "https://pubmed.ncbi.nlm.nih.gov/37400721/"
+},
+{
+"title": "Platelet factors are induced by longevity factor klotho and enhance cognition in young and aging mice",
+"journal_year": "Nat Aging 2023",
+"url": "https://pubmed.ncbi.nlm.nih.gov/37587231/"
+}
+]
+},
+{
+"name": "GHRP-2 / GHRP-6 / hexarelin (ADDED)",
+"aka": "Pralmorelin (GHRP-2), examorelin (hexarelin)",
+"class": "Ghrelin-receptor agonist GH-releasing peptides",
+"claimed_use": "GH release, appetite, muscle gain",
+"evidence_grade": "C",
+"evidence_summary": "These reliably raise GH acutely. Controlled data for body composition or performance are lacking; a retrospective series of 14 men on GHRP-2, GHRP-6 and sermorelin showed IGF-1 rising from about 160 to 239 ng/mL with no clinical outcomes. A 2026 review notes prolactin and cortisol elevations.",
+"longevity_relevance": "None.",
+"regulatory": "Not FDA-approved. Category 2 status as of late 2026 is conflicting across sources and unverified. WADA: GHRP-1 to -6 and examorelin are named as prohibited under S2.",
+"risks": "Appetite stimulation, cortisol and prolactin rises, dysglycaemia, fluid retention.",
+"key_refs": [
+{
+"title": "Growth Hormone Secretagogue Treatment in Hypogonadal Men Raises Serum IGF-1 Levels",
+"journal_year": "Am J Mens Health 2017",
+"url": "https://pubmed.ncbi.nlm.nih.gov/28830317/"
+},
+{
+"title": "The emerging landscape of performance-enhancing peptides modulating GH-IGF1 axis",
+"journal_year": "Front Endocrinol 2026",
+"url": "https://pubmed.ncbi.nlm.nih.gov/42395176/"
+}
+]
+},
+{
+"name": "PEG-MGF and dihexa (ADDED; both were in the April 2026 Category 2 removal)",
+"aka": "Pegylated mechano growth factor (IGF-1Ec fragment); dihexa (angiotensin IV-derived compound)",
+"class": "IGF-1 splice-variant analogue; nootropic small peptide-like compound",
+"claimed_use": "PEG-MGF: muscle repair. Dihexa: cognition",
+"evidence_grade": "D",
+"evidence_summary": "I found no human clinical trials for either. A 2026 review places PEG-MGF in the tier with no human studies. I did not retrieve any peer-reviewed dihexa reference, so its entry rests on the absence of findings.",
+"longevity_relevance": "None.",
+"regulatory": "Neither is approved. Secondary sources say both were removed from Category 2 in April 2026 with PCAC review expected before the end of February 2027; neither is on the 503A list or in the HHS policy. WADA: IGF-1 analogues fall under S2 (prior knowledge); dihexa status unverified.",
+"risks": "Unknown; growth-factor pathway activation raises a theoretical oncogenic concern.",
+"key_refs": [
+{
+"title": "The emerging landscape of performance-enhancing peptides modulating GH-IGF1 axis",
+"journal_year": "Front Endocrinol 2026",
+"url": "https://pubmed.ncbi.nlm.nih.gov/42395176/"
+}
+]
+}
+],
+"timeline": [
+{
+"date": "2023-09",
+"event": "FDA moves about 19 peptides into Category 2 of its interim 503A bulk-substance policy (significant safety risks; not to be compounded). Most sources give 2023-09-29. Those corroborated here include AOD-9604, BPC-157, CJC-1295, ipamorelin acetate, selank acetate, semax and thymosin alpha-1; the full list was not verified against FDA's page.",
+"source_url": "https://www.lexology.com/library/detail.aspx?g=2e55b76a-3173-4e04-beda-bf021202f18d"
+},
+{
+"date": "2024-09",
+"event": "FDA announces (2024-09-20) removal of AOD-9604, CJC-1295, ipamorelin acetate, thymosin alpha-1 and selank acetate from Category 2 after the nominators withdrew them, and refers the substances to PCAC. Removal did not authorise compounding.",
+"source_url": "https://www.lexology.com/library/detail.aspx?g=2e55b76a-3173-4e04-beda-bf021202f18d"
+},
+{
+"date": "2024-10",
+"event": "PCAC meeting 2024-10-29 on ipamorelin, ibutamoren mesylate, kisspeptin-10 and L-theanine; FDA proposed not adding ibutamoren or kisspeptin-10 to the 503A list. Vote tallies not retrieved.",
+"source_url": "https://www.fda.gov/advisory-committees/advisory-committee-calendar/october-29-2024-meeting-pharmacy-compounding-advisory-committee-10292024"
+},
+{
+"date": "2024-12",
+"event": "PCAC meeting 2024-12-04 on CJC-1295, AOD-9604 and thymosin alpha-1; FDA proposed excluding all. Secondary sources say the committee voted against listing; tallies not verified.",
+"source_url": "https://www.fda.gov/media/184044/download"
+},
+{
+"date": "2025-03",
+"event": "FDA approves Egrifta WR (tesamorelin F8 formulation) for HIV-associated excess abdominal fat.",
+"source_url": "https://www.drugs.com/newdrugs/theratechnologies-receives-fda-approval-egrifta-wr-tesamorelin-f8-excess-visceral-abdominal-fat-6482.html"
+},
+{
+"date": "2025-09",
+"event": "FDA grants accelerated approval (2025-09-19) to Forzinity (elamipretide / SS-31) for Barth syndrome, with a confirmatory trial required.",
+"source_url": "https://www.fda.gov/news-events/press-announcements/fda-grants-accelerated-approval-first-treatment-barth-syndrome"
+},
+{
+"date": "2025-12",
+"event": "Novo Nordisk submits the CagriSema NDA (2025-12-18). No FDA decision was found as of late November 2026.",
+"source_url": "https://www.drugs.com/history/cagrisema.html"
+},
+{
+"date": "2026-02",
+"event": "HHS Secretary Kennedy says on a podcast (2026-02-27) that about 14 of the 19 Category 2 peptides will be moved back to allow compounding. Also in February, a compounded semaglutide pill launched by Hims & Hers was withdrawn within days after FDA warnings.",
+"source_url": "https://www.statnews.com/2026/04/29/rfk-jr-peptides-upcoming-fda-policy-shift-compounding-drugs/"
+},
+{
+"date": "2026-03",
+"event": "FDA announces 30 warning letters to telehealth firms marketing compounded GLP-1s (2026-03-03); on 2026-03-31 it issues warning letters to 'research use only' peptide vendors.",
+"source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/gram-peptides-721806-03312026"
+},
+{
+"date": "2026-04",
+"event": "FDA approves orforglipron (Foundayo) for chronic weight management on 2026-04-01.",
+"source_url": "https://www.drugs.com/history/foundayo.html"
+},
+{
+"date": "2026-04",
+"event": "Federal Register notice (published 2026-04-16, docket FDA-2025-N-6895) schedules PCAC for July 23-24 on BPC-157, KPV, TB-500, MOTS-c, emideltide (DSIP), semax and epitalon. Secondary sources say 12 peptides left Category 2 around April 15-23: those seven plus LL-37, dihexa, PEG-MGF, melanotan II and injectable GHK-Cu, with the latter five to go to PCAC before the end of February 2027. Removal does not place a substance on the 503A list.",
+"source_url": "https://www.federalregister.gov/documents/2026/04/16/2026-07361/pharmacy-compounding-advisory-committee-notice-of-meeting-establishment-of-a-public-docket-request"
+},
+{
+"date": "2026-04",
+"event": "FDA proposes (2026-04-30; Federal Register 2026-05-01) to exclude semaglutide, tirzepatide and liraglutide from the 503B bulks list; comments were due 2026-06-29. I did not find whether it was finalised.",
+"source_url": "https://www.fda.gov/news-events/press-announcements/fda-proposes-exclude-semaglutide-tirzepatide-and-liraglutide-503b-bulks-list"
+},
+{
+"date": "2026-07",
+"event": "PCAC (July 23-24) votes to recommend 503A listing for six peptides, against FDA staff recommendations: BPC-157 8-6-1, KPV 8-6-1, TB-500 8-6-1, MOTS-c 7-5-2, semax 8-5-1, epitalon 7-4-1. It votes against emideltide (DSIP), 6 yes to 7 no with 1 abstention. Votes are advisory; tallies are from NCPA and McDermott summaries, not FDA minutes.",
+"source_url": "https://www.mcdermottlaw.com/insights/bulk-list-bound-pcac-backs-majority-of-peptides-in-two-day-public-meeting/"
+},
+{
+"date": "2026-08",
+"event": "FDA warning letters (2026-08-24) to five online peptide sellers, extending enforcement to tesamorelin and ipamorelin sold as 'research use only'.",
+"source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/txp-innovations-llc-dba-tex-peptides-735067-08242026"
+},
+{
+"date": "2026-10",
+"event": "HHS announces (2026-10-28; Federal Register publication scheduled 2026-10-30) an enforcement-discretion policy: no action against state-licensed pharmacies, federal facilities or physicians compounding BPC-157, epitalon, KPV, MOTS-c, semax or TB-500 if conditions are met, pending FDA rulemaking. HHS states it is not an approval and does not establish safety or efficacy; AP reported most FDA scientific staff opposed it. One law firm describes the policy as a draft, so its exact legal status is unverified.",
+"source_url": "https://www.arnoldporter.com/en/perspectives/advisories/2026/11/hhs-announces-draft-enforcement-discretion-policy-paving-way-for-pharmacies"
+},
+{
+"date": "2026-11",
+"event": "The American Medical Association reportedly calls (2026-11-09) for the HHS policy to be rescinded; this rests on a single secondary source. As of sources dated 2026-11-21, no CagriSema decision had been reported and no final 503A rule had been proposed for any of the six peptides.",
+"source_url": "https://abcnews.com/Technology/wireStory/fda-scientists-opposed-trump-administrations-effort-ease-peptides-137644299"
+}
+]
+}

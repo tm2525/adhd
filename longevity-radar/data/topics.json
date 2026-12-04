@@ -1,0 +1,305 @@
+{
+  "context": [
+    "longevity",
+    "lifespan",
+    "healthspan",
+    "aging",
+    "ageing",
+    "geroscience",
+    "biological age",
+    "senescence",
+    "older adults",
+    "all-cause mortality"
+  ],
+  "exclude_types": [
+    "Editorial",
+    "Letter",
+    "Comment",
+    "News",
+    "Published Erratum",
+    "Retraction of Publication",
+    "Preprint"
+  ],
+  "topics": [
+    {
+      "id": "longevity",
+      "group": "Longevity",
+      "label": "All longevity",
+      "terms": [
+        "healthspan",
+        "lifespan extension",
+        "life span extension",
+        "extends lifespan",
+        "geroscience",
+        "gerotherapeutic",
+        "gerotherapeutics",
+        "healthy longevity",
+        "human longevity",
+        "exceptional longevity",
+        "longevity intervention",
+        "longevity interventions",
+        "biological age",
+        "biological aging",
+        "epigenetic clock",
+        "anti-aging",
+        "senolytic",
+        "hallmarks of aging"
+      ]
+    },
+    {
+      "id": "rapamycin",
+      "group": "Longevity",
+      "label": "Rapamycin / mTOR",
+      "context": true,
+      "terms": [
+        "rapamycin",
+        "sirolimus",
+        "everolimus",
+        "rapalog",
+        "mTOR inhibitor"
+      ]
+    },
+    {
+      "id": "metformin",
+      "group": "Longevity",
+      "label": "Metformin",
+      "context": true,
+      "terms": [
+        "metformin"
+      ]
+    },
+    {
+      "id": "metabolic",
+      "group": "Longevity",
+      "label": "GLP-1 / SGLT2 & ageing",
+      "context": true,
+      "terms": [
+        "GLP-1 receptor agonist",
+        "semaglutide",
+        "tirzepatide",
+        "SGLT2 inhibitor",
+        "empagliflozin",
+        "dapagliflozin",
+        "acarbose"
+      ]
+    },
+    {
+      "id": "senolytics",
+      "group": "Longevity",
+      "label": "Senolytics",
+      "terms": [
+        "senolytic",
+        "senolytics",
+        "senomorphic",
+        "fisetin",
+        "dasatinib and quercetin",
+        "dasatinib plus quercetin"
+      ]
+    },
+    {
+      "id": "nad",
+      "group": "Longevity",
+      "label": "NAD+ (NMN / NR)",
+      "terms": [
+        "nicotinamide mononucleotide",
+        "nicotinamide riboside",
+        "NAD+ precursor",
+        "NAD+ precursors"
+      ]
+    },
+    {
+      "id": "supplements",
+      "group": "Longevity",
+      "label": "Supplements",
+      "context": true,
+      "terms": [
+        "taurine",
+        "urolithin A",
+        "spermidine",
+        "creatine",
+        "omega-3",
+        "vitamin D",
+        "GlyNAC",
+        "alpha-ketoglutarate",
+        "multivitamin",
+        "magnesium supplementation"
+      ]
+    },
+    {
+      "id": "exercise",
+      "group": "Longevity",
+      "label": "Exercise & fitness",
+      "context": true,
+      "terms": [
+        "cardiorespiratory fitness",
+        "VO2max",
+        "resistance training",
+        "strength training",
+        "muscle strength",
+        "physical activity"
+      ]
+    },
+    {
+      "id": "diet",
+      "group": "Longevity",
+      "label": "Diet & fasting",
+      "context": true,
+      "terms": [
+        "caloric restriction",
+        "calorie restriction",
+        "intermittent fasting",
+        "time-restricted eating",
+        "fasting-mimicking diet",
+        "Mediterranean diet"
+      ]
+    },
+    {
+      "id": "sleep",
+      "group": "Longevity",
+      "label": "Sleep, sauna & cold",
+      "context": true,
+      "terms": [
+        "sleep duration",
+        "sleep regularity",
+        "sauna",
+        "cold-water immersion",
+        "cold exposure"
+      ]
+    },
+    {
+      "id": "clocks",
+      "group": "Longevity",
+      "label": "Biological-age clocks",
+      "terms": [
+        "epigenetic clock",
+        "epigenetic age",
+        "epigenetic aging",
+        "biological age",
+        "DNA methylation age",
+        "GrimAge",
+        "DunedinPACE",
+        "proteomic clock"
+      ]
+    },
+    {
+      "id": "frontier",
+      "group": "Longevity",
+      "label": "Frontier therapies",
+      "context": true,
+      "terms": [
+        "therapeutic plasma exchange",
+        "plasmapheresis",
+        "hyperbaric oxygen",
+        "partial reprogramming",
+        "epigenetic reprogramming",
+        "young plasma",
+        "klotho",
+        "follistatin gene therapy"
+      ]
+    },
+    {
+      "id": "peptides",
+      "group": "Peptides",
+      "label": "All peptides",
+      "terms": [
+        "BPC-157",
+        "BPC 157",
+        "thymosin beta-4",
+        "TB-500",
+        "thymosin alpha 1",
+        "GHK-Cu",
+        "tesamorelin",
+        "sermorelin",
+        "CJC-1295",
+        "ipamorelin",
+        "MOTS-c",
+        "humanin",
+        "elamipretide",
+        "epitalon",
+        "epithalon",
+        "semax",
+        "selank",
+        "kisspeptin",
+        "bremelanotide",
+        "mitochondrial-derived peptide"
+      ]
+    },
+    {
+      "id": "incretins",
+      "group": "Peptides",
+      "label": "GLP-1 class",
+      "terms": [
+        "semaglutide",
+        "tirzepatide",
+        "retatrutide",
+        "cagrilintide",
+        "survodutide",
+        "orforglipron",
+        "mazdutide"
+      ]
+    },
+    {
+      "id": "healing",
+      "group": "Peptides",
+      "label": "Healing (BPC-157, TB-500, GHK-Cu)",
+      "terms": [
+        "BPC-157",
+        "BPC 157",
+        "thymosin beta-4",
+        "thymosin beta 4",
+        "TB-500",
+        "GHK-Cu",
+        "copper tripeptide",
+        "KPV peptide",
+        "LL-37"
+      ]
+    },
+    {
+      "id": "ghs",
+      "group": "Peptides",
+      "label": "GH secretagogues",
+      "terms": [
+        "tesamorelin",
+        "sermorelin",
+        "CJC-1295",
+        "ipamorelin",
+        "ibutamoren",
+        "MK-677",
+        "growth hormone secretagogue",
+        "growth hormone-releasing peptide"
+      ]
+    },
+    {
+      "id": "mito",
+      "group": "Peptides",
+      "label": "Mitochondrial (MOTS-c, SS-31)",
+      "terms": [
+        "MOTS-c",
+        "humanin",
+        "elamipretide",
+        "SS-31",
+        "mitochondrial-derived peptide",
+        "mitochondrial-derived peptides"
+      ]
+    },
+    {
+      "id": "neuro",
+      "group": "Peptides",
+      "label": "Neuro & other",
+      "terms": [
+        "epitalon",
+        "epithalon",
+        "semax",
+        "selank",
+        "thymosin alpha 1",
+        "thymalfasin",
+        "cerebrolysin",
+        "bremelanotide",
+        "kisspeptin",
+        "delta sleep-inducing peptide",
+        "collagen peptides",
+        "FOXO4-DRI"
+      ]
+    }
+  ]
+}

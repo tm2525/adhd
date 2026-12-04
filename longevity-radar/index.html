@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12261f" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1713" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Latest peer-reviewed longevity and peptide research, evidence grades, and the publicly stated protocols of wealthy individuals.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Longevity Radar">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Longevity Radar</title>
+<style>
+:root{
+  --bg:#f3f5f2; --surface:#fff; --surface-2:#eaefea; --text:#15231d; --muted:#5a6b63;
+  --line:#d9e1db; --brand:#12261f; --accent:#0c7a5b; --accent-soft:#dff2ea;
+  --gA:#12754a; --gA-soft:#dcf2e5; --gB:#1c6a9c; --gB-soft:#deedf7;
+  --gC:#8a5a00; --gC-soft:#fdefcf; --gD:#a8392f; --gD-soft:#fae5e2;
+  --warn:#8a5a00; --warn-soft:#fff1d1;
+  --shadow:0 1px 2px rgba(18,38,31,.06),0 2px 8px rgba(18,38,31,.05);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0b1713; --surface:#13231d; --surface-2:#1a2f27; --text:#e3ece7; --muted:#93a69d;
+  --line:#254036; --brand:#0b1713; --accent:#4fcfa3; --accent-soft:#163a2e;
+  --gA:#63d69a; --gA-soft:#143a28; --gB:#7dbfea; --gB-soft:#15303f;
+  --gC:#f0c05a; --gC-soft:#3a2d10; --gD:#f08f86; --gD-soft:#3f1e1b;
+  --warn:#f0c05a; --warn-soft:#3a2d10;
+  --shadow:none; color-scheme:dark;
+}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);
+  font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--accent)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+header{position:sticky;top:0;z-index:10;background:var(--brand);color:#fff;
+  padding:calc(env(safe-area-inset-top) + 10px) 16px 0}
+.bar{display:flex;align-items:center;gap:10px;max-width:780px;margin:0 auto}
+.logo{width:28px;height:28px;flex:none}
+h1{font-size:19px;margin:0;font-weight:700;letter-spacing:.2px;flex:1}
+.iconbtn{background:transparent;border:0;color:#fff;width:40px;height:40px;border-radius:10px;
+  display:grid;place-items:center;font-size:19px}
+.iconbtn:active{background:rgba(255,255,255,.12)}
+.tabs{display:flex;gap:4px;max-width:780px;margin:8px auto 0;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
+.tab{flex:1;white-space:nowrap;background:transparent;border:0;color:rgba(255,255,255,.72);
+  padding:10px 8px 12px;border-bottom:3px solid transparent;font-weight:600;font-size:15px}
+.tab[aria-selected=true]{color:#fff;border-bottom-color:#4fcfa3}
+
+main{max-width:780px;margin:0 auto;padding:12px 16px calc(env(safe-area-inset-bottom) + 48px)}
+.banner{border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:14px}
+.banner.info{background:var(--accent-soft)}
+.banner.warn{background:var(--warn-soft);color:var(--warn)}
+.lede{font-size:14px;color:var(--muted);margin:2px 2px 12px}
+.tools{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.q{flex:1 1 180px;min-width:0;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 12px}
+select.sel{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 8px;max-width:100%}
+.toggle{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 12px;white-space:nowrap;font-size:14px}
+.toggle[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.toggle[aria-pressed=true]{color:#06231a}}
+.chiplabel{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin:8px 2px 5px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.chips.wrap{flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 11px;font-size:13px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.summary{font-size:13px;color:var(--muted);margin:8px 2px 10px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.linkbtn{background:none;border:0;color:var(--accent);padding:0;font-size:13px;white-space:nowrap}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:var(--shadow)}
+.title{display:block;font-size:16.5px;font-weight:700;line-height:1.3;color:var(--text);text-decoration:none}
+a.title:active{color:var(--accent)}
+.meta{font-size:13px;color:var(--muted);margin:6px 0 0}
+.pills{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 0}
+.pill{font-size:12px;padding:2px 8px;border-radius:6px;background:var(--surface-2);color:var(--muted);font-weight:600}
+.pill.ev{background:var(--accent-soft);color:var(--accent)}
+.pill.flag,.pill.stopped{background:var(--gD-soft);color:var(--gD)}
+.pill.current{background:var(--gA-soft);color:var(--gA)}
+.pill.line{background:transparent;border:1px solid var(--line);font-weight:500}
+.abs{font-size:14.5px;margin:10px 0 0}
+.abs.clamp{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.actions{display:flex;align-items:center;gap:6px;margin:10px 0 0}
+.act{border:1px solid var(--line);background:var(--surface);border-radius:10px;min-width:44px;height:36px;padding:0 10px;font-size:16px}
+.act.save[aria-pressed=true]{background:var(--warn-soft);border-color:var(--warn)}
+.act.more{margin-left:auto;font-size:14px;color:var(--accent);border-color:transparent;background:transparent}
+.empty{text-align:center;color:var(--muted);padding:40px 10px}
+.loadmore{display:block;margin:14px auto;background:var(--surface-2);border:0;border-radius:10px;padding:10px 18px;font-weight:600}
+
+/* evidence cards */
+.ehead{display:flex;gap:12px;align-items:flex-start;width:100%;background:none;border:0;padding:0;text-align:left}
+.grade{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:18px}
+.gA{background:var(--gA-soft);color:var(--gA)} .gB{background:var(--gB-soft);color:var(--gB)}
+.gC{background:var(--gC-soft);color:var(--gC)} .gD{background:var(--gD-soft);color:var(--gD)}
+.ehead .t{font-weight:700;font-size:16px;line-height:1.3}
+.ehead .s{font-size:14px;color:var(--muted);margin-top:3px}
+.chev{margin-left:auto;color:var(--muted);flex:none;transition:transform .15s}
+.card.open .chev{transform:rotate(90deg)}
+.body{display:none;margin-top:12px;border-top:1px solid var(--line);padding-top:4px}
+.card.open .body{display:block}
+.body h3{font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin:12px 0 3px}
+.body p{font-size:14.5px;margin:0}
+.body ul{margin:0;padding-left:18px;font-size:14px}
+.body li{margin:3px 0}
+.minigrade{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:5px;font-size:12px;font-weight:800;vertical-align:1px}
+details.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:12px}
+details.box summary{font-weight:700;cursor:pointer}
+details.box ol,details.box ul{padding-left:0;list-style:none;margin:10px 0 2px;font-size:14px}
+details.box li{margin:0 0 9px}
+details.box time{font-weight:700;font-variant-numeric:tabular-nums;margin-right:6px}
+.thread{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.thread:first-child{border-top:0}
+.thread .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;font-weight:700;font-size:13px}
+.thread b{display:block}
+.thread span.who{color:var(--muted);font-size:13px}
+.item{padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.item:first-of-type{border-top:0}
+.item .d{color:var(--muted);font-size:13.5px}
+.item .pill{margin-left:4px;font-size:11px;padding:1px 6px}
+.item a{font-size:12.5px}
+footer{max-width:780px;margin:0 auto;padding:0 18px calc(env(safe-area-inset-bottom) + 28px);font-size:12.5px;color:var(--muted)}
+
+dialog{border:0;border-radius:16px;padding:0;width:min(540px,calc(100vw - 32px));background:var(--surface);color:var(--text)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.dlg{padding:18px}
+.dlg h2{margin:0 0 6px;font-size:18px}
+.dlg p,.dlg li{font-size:14px;margin:6px 0}
+.dlg ul{padding-left:0;list-style:none}
+.dlg .row{display:flex;justify-content:flex-end;margin-top:14px}
+.primary{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:700}
+@media (prefers-color-scheme:dark){.primary{color:#06231a}}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="#4fcfa3" stroke-width="4"/><path d="M12 38 C20 38 22 22 30 22 S40 44 52 26" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="52" cy="26" r="4.5" fill="#fff"/></svg>
+    <h1>Longevity Radar</h1>
+    <button class="iconbtn" id="refreshBtn" aria-label="Refresh the latest feed">↻</button>
+    <button class="iconbtn" id="aboutBtn" aria-label="About, evidence grades and sources">ⓘ</button>
+  </div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+</header>
+
+<main id="main" aria-live="polite"></main>
+<footer>Information only, not medical advice. Several items here are prescription-only, unapproved or banned in sport; evidence grades describe the research, not what is right for you. Talk to your doctor before changing medication, hormones or supplements.</footer>
+
+<dialog id="about"><form method="dialog" class="dlg">
+  <h2>About Longevity Radar</h2>
+  <p><b>Latest</b> queries Europe PMC live for PubMed-indexed journal articles (preprints, editorials, letters and news excluded), newest first. Indexing in PubMed means a journal article, which is nearly always peer reviewed, but not that the finding is right: check the study type.</p>
+  <p><b>Evidence grades</b> (Evidence and Peptides tabs):</p>
+  <ul>
+    <li><span class="minigrade gA">A</span> Large randomised trials or regulatory approval for a relevant outcome, or very strong cohort evidence on hard outcomes.</li>
+    <li><span class="minigrade gB">B</span> Human randomised trials on surrogate endpoints, or strong observational data.</li>
+    <li><span class="minigrade gC">C</span> Small, pilot, uncontrolled or conflicting human data.</li>
+    <li><span class="minigrade gD">D</span> Animal or lab data only, or no credible human data.</li>
+  </ul>
+  <p>A grade says how good the evidence is, not that the result is positive: an A can mean a large trial showed no benefit. Read the bottom line.</p>
+  <p><b>Who does what</b> lists only what each person has said publicly or what a named outlet reported, with a source link per item. It records what they do, not whether it works. Doses are theirs, not recommendations.</p>
+  <p id="aboutDates"></p>
+  <div class="row"><button class="primary">Close</button></div>
+</form></dialog>
+
+<script>
+"use strict";
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const decoder = document.createElement("textarea");
+const unescapeHTML = s => { decoder.innerHTML = s; return decoder.value; };
+// Europe PMC returns titles with escaped markup (&lt;i&gt;): decode, then drop the tags. Output is escaped again by esc().
+const strip = s => unescapeHTML(String(s ?? "").replace(/<[^>]+>/g, " ")).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+const safeUrl = u => /^https?:\/\//i.test(u || "") ? u : "#";
+const link = (u, text) => `<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`;
+const host = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return "source"; } };
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("lgr:" + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem("lgr:" + k, JSON.stringify(v)); } catch {} },
+};
+
+const API = "https://www.ebi.ac.uk/europepmc/webservices/rest/search";
+const TABS = [["latest", "Latest"], ["evidence", "Evidence"], ["peptides", "Peptides"], ["people", "Who does what"]];
+const TYPES = {
+  all: {label: "All research articles", match: null},
+  trials: {label: "Trials & meta-analyses", match: ["Randomized Controlled Trial", "Clinical Trial", "Meta-Analysis", "Systematic Review"]},
+  rct: {label: "Randomised trials only", match: ["Randomized Controlled Trial"]},
+  meta: {label: "Meta-analyses & systematic reviews", match: ["Meta-Analysis", "Systematic Review"]},
+  review: {label: "Reviews", match: ["Review", "Systematic Review"]},
+};
+const WINDOWS = {30: "Last 30 days", 90: "Last 90 days", 365: "Last 12 months"};
+const TYPE_PILLS = [["Randomized Controlled Trial", "RCT"], ["Meta-Analysis", "Meta-analysis"], ["Systematic Review", "Systematic review"],
+  ["Clinical Trial", "Clinical trial"], ["Observational Study", "Observational"], ["Review", "Review"], ["Case Reports", "Case report"]];
+const CACHE_MS = 3 * 3600 * 1000;
+
+const S = {
+  tab: "latest", data: {},
+  feed: Object.assign({topic: "longevity", type: "all", win: 90, q: "", savedOnly: false}, store.get("feedPrefs", {})),
+  feedState: null,           // {key, items, next, hit, at, mode: live|cache|snapshot, error}
+  saved: store.get("saved", {}),
+  ev: {q: "", cat: "all", grade: "all"}, pep: {q: "", grade: "all"}, ppl: {q: ""},
+  open: new Set(),
+};
+
+/* ---------- data ---------- */
+async function getJSON(path) {
+  if (!S.data[path]) S.data[path] = fetch(path).then(r => { if (!r.ok) throw new Error(path + " " + r.status); return r.json(); });
+  return S.data[path];
+}
+const iso = d => d.toISOString().slice(0, 10);
+// Topic terms must be in the title or author keywords: abstract matches drift off topic.
+const fieldOr = (terms, fields = ["TITLE", "KW"]) => { const q = terms.map(t => `"${t}"`).join(" OR "); return "(" + fields.map(f => `${f}:(${q})`).join(" OR ") + ")"; };
+// Keep in step with build_query() in tools/build_snapshot.py
+function buildQuery(cfg, topic, type, win) {
+  const end = new Date(), start = new Date(end - win * 864e5);
+  const parts = [fieldOr(topic.terms)];
+  if (topic.context) parts.push(fieldOr(cfg.context, ["TITLE", "ABSTRACT", "KW"]));
+  parts.push("SRC:MED");
+  parts.push("NOT PUB_TYPE:(" + cfg.exclude_types.map(t => `"${t}"`).join(" OR ") + ")");
+  if (TYPES[type].match) parts.push("PUB_TYPE:(" + TYPES[type].match.map(t => `"${t}"`).join(" OR ") + ")");
+  parts.push(`FIRST_PDATE:[${iso(start)} TO ${iso(end)}]`);
+  return parts.join(" AND ");
+}
+function slim(r) {
+  const j = (r.journalInfo || {}).journal || {};
+  return {id: r.id, pmid: r.pmid, doi: r.doi, t: strip(r.title).replace(/\.$/, ""), au: r.authorString || "",
+    j: j.medlineAbbreviation || j.isoabbreviation || j.title || "", d: r.firstPublicationDate || "",
+    pt: ((r.pubTypeList || {}).pubType || []).filter(Boolean), ab: strip(r.abstractText), c: r.citedByCount || 0, oa: r.isOpenAccess === "Y"};
+}
+async function fetchPage(query, cursor) {
+  const u = API + "?" + new URLSearchParams({query, format: "json", resultType: "core", pageSize: "25", sort: "P_PDATE_D desc", cursorMark: cursor || "*"});
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 25000);
+  try {
+    const res = await fetch(u, {signal: ctl.signal});
+    if (!res.ok) throw new Error("Europe PMC returned " + res.status);
+    const data = await res.json();
+    const items = ((data.resultList || {}).result || []).map(slim);
+    const next = data.nextCursorMark && data.nextCursorMark !== cursor && items.length === 25 ? data.nextCursorMark : null;
+    return {items, next, hit: data.hitCount || items.length};
+  } finally { clearTimeout(timer); }
+}
+const feedKey = () => `${S.feed.topic}|${S.feed.type}|${S.feed.win}`;
+
+async function loadFeed(force) {
+  const key = feedKey();
+  store.set("feedPrefs", {topic: S.feed.topic, type: S.feed.type, win: S.feed.win});
+  const cached = store.get("feed:" + key, null);
+  if (!force && cached && Date.now() - cached.at < CACHE_MS) { S.feedState = {...cached, key, mode: "live"}; return render(); }
+  S.feedState = {key, loading: true, items: cached ? cached.items : []};
+  render();
+  const cfg = await getJSON("data/topics.json");
+  const topic = cfg.topics.find(t => t.id === S.feed.topic) || cfg.topics[0];
+  let st;
+  try {
+    const page = await fetchPage(buildQuery(cfg, topic, S.feed.type, S.feed.win));
+    st = {key, ...page, at: Date.now(), mode: "live", query: buildQuery(cfg, topic, S.feed.type, S.feed.win)};
+    store.set("feed:" + key, {items: st.items, next: st.next, hit: st.hit, at: st.at, query: st.query});
+  } catch (err) {
+    if (cached) st = {...cached, key, mode: "cache"};
+    else {
+      try {
+        const snap = await getJSON("data/snapshot.json");
+        const cutoff = iso(new Date(new Date(snap.built) - S.feed.win * 864e5)), m = TYPES[S.feed.type].match;
+        const items = (snap.topics[topic.id] || []).filter(p => p.d >= cutoff && (!m || p.pt.some(t => m.includes(t))));
+        st = {key, items, next: null, hit: items.length, at: Date.parse(snap.built), mode: "snapshot", built: snap.built};
+      } catch { st = {key, items: [], next: null, hit: 0, mode: "error", error: err.message}; }
+    }
+  }
+  if (feedKey() === key) { S.feedState = st; render(); }
+}
+async function loadMore() {
+  const st = S.feedState;
+  if (!st || !st.next || st.more) return;
+  st.more = true; render();
+  try {
+    const page = await fetchPage(st.query, st.next);
+    const seen = new Set(st.items.map(p => p.id));
+    st.items = st.items.concat(page.items.filter(p => !seen.has(p.id))); st.next = page.next;
+    store.set("feed:" + st.key, {items: st.items.slice(0, 100), next: st.next, hit: st.hit, at: st.at, query: st.query});
+  } catch { st.next = null; }
+  st.more = false; render();
+}
+
+/* ---------- rendering ---------- */
+const chip = (attr, val, label, on) => `<button class="chip" data-${attr}="${esc(val)}" aria-pressed="${on}">${esc(label)}</button>`;
+const gradeBox = (g, cls = "grade") => `<span class="${cls} g${esc(g)}" title="Evidence grade ${esc(g)}">${esc(g)}</span>`;
+const fmtDate = d => { const t = Date.parse(d); return isNaN(t) ? esc(d) : new Date(t).toLocaleDateString(undefined, {day: "numeric", month: "short", year: "numeric"}); };
+const matches = (q, ...fields) => !q || fields.join(" ").toLowerCase().includes(q.toLowerCase());
+const refs = list => (list || []).length ? `<h3>Key references</h3><ul>${list.map(r => `<li>${link(r.url, r.title)} <span style="color:var(--muted)">${esc(r.journal_year || "")}</span></li>`).join("")}</ul>` : "";
+const sect = (h, text) => text ? `<h3>${esc(h)}</h3><p>${esc(text)}</p>` : "";
+
+function paperCard(p) {
+  const url = p.pmid ? `https://pubmed.ncbi.nlm.nih.gov/${p.pmid}/` : p.doi ? `https://doi.org/${p.doi}` : `https://europepmc.org/article/MED/${p.id}`;
+  const pills = TYPE_PILLS.filter(([t]) => p.pt.includes(t)).slice(0, 2).map(([, l]) => `<span class="pill ev">${l}</span>`).join("")
+    + (p.pt.includes("Retracted Publication") ? `<span class="pill flag">Retracted</span>` : "")
+    + (p.oa ? `<span class="pill line">Open access</span>` : "") + (p.c ? `<span class="pill line">Cited ${p.c}×</span>` : "");
+  const open = S.open.has("p" + p.id), saved = !!S.saved[p.id];
+  const au = p.au.length > 90 ? p.au.split(",").slice(0, 3).join(",") + " et al." : p.au;
+  return `<article class="card">
+    <a class="title" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(p.t)}</a>
+    <div class="meta"><i>${esc(p.j)}</i> · ${fmtDate(p.d)}${au ? " · " + esc(au) : ""}</div>
+    ${pills ? `<div class="pills">${pills}</div>` : ""}
+    ${p.ab ? `<div class="abs ${open ? "" : "clamp"}">${esc(p.ab)}</div>` : `<div class="abs" style="color:var(--muted)">No abstract available.</div>`}
+    <div class="actions">
+      <button class="act save" data-save="${esc(p.id)}" aria-pressed="${saved}" aria-label="${saved ? "Remove from saved" : "Save paper"}">${saved ? "★" : "☆"}</button>
+      ${p.ab && p.ab.length > 260 ? `<button class="act more" data-open="p${esc(p.id)}">${open ? "Less" : "More"}</button>` : ""}
+    </div></article>`;
+}
+
+function viewLatest() {
+  const cfg = S.cfg, f = S.feed, st = S.feedState || {items: []};
+  const groups = [...new Set(cfg.topics.map(t => t.group))];
+  let h = groups.map(g => `<div class="chiplabel">${esc(g)}</div><div class="chips">${cfg.topics.filter(t => t.group === g).map(t => chip("topic", t.id, t.label, f.topic === t.id && !f.savedOnly)).join("")}</div>`).join("");
+  h += `<div class="tools" style="margin-top:8px">
+    <label class="sr" for="typeSel">Study type</label><select class="sel" id="typeSel">${Object.entries(TYPES).map(([k, v]) => `<option value="${k}" ${f.type === k ? "selected" : ""}>${v.label}</option>`).join("")}</select>
+    <label class="sr" for="winSel">Time window</label><select class="sel" id="winSel">${Object.entries(WINDOWS).map(([k, v]) => `<option value="${k}" ${+f.win === +k ? "selected" : ""}>${v}</option>`).join("")}</select>
+    <button class="toggle" id="savedBtn" aria-pressed="${f.savedOnly}">★ Saved (${Object.keys(S.saved).length})</button>
+    <input class="q" id="feedQ" type="search" placeholder="Filter these results" value="${esc(f.q)}" aria-label="Filter these results"></div>`;
+  let items, note = "";
+  if (f.savedOnly) {
+    items = Object.values(S.saved).sort((a, b) => b.d.localeCompare(a.d));
+    note = `${items.length} saved on this device`;
+  } else {
+    items = st.items || [];
+    if (st.mode === "snapshot") h += `<div class="banner warn"><b>Showing the saved snapshot from ${fmtDate(st.built)}.</b> The live Europe PMC feed can’t be reached from here (offline, or this page is hosted somewhere that blocks outside requests).</div>`;
+    if (st.mode === "cache") h += `<div class="banner warn">Couldn’t reach Europe PMC. Showing results fetched ${fmtDate(new Date(st.at).toISOString())}.</div>`;
+    if (st.mode === "error") h += `<div class="banner warn">Couldn’t load the feed: ${esc(st.error)}</div>`;
+    note = st.loading ? "Loading from Europe PMC…" : st.mode === "live"
+      ? `${st.hit.toLocaleString()} peer-reviewed journal articles · newest first · updated ${new Date(st.at).toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"})}`
+      : `${items.length} articles`;
+  }
+  const shown = items.filter(p => matches(f.q, p.t, p.ab, p.j, p.au));
+  h += `<div class="summary"><span>${esc(note)}${f.q ? ` · ${shown.length} match “${esc(f.q)}”` : ""}</span></div>`;
+  h += shown.map(paperCard).join("") || (st.loading ? "" : `<div class="empty">${f.savedOnly ? "Nothing saved yet. Tap ☆ on a paper." : "No articles for this topic, study type and window. Try a longer window."}</div>`);
+  if (!f.savedOnly && st.next) h += `<button class="loadmore" id="moreBtn">${st.more ? "Loading…" : "Load more"}</button>`;
+  return h;
+}
+
+function evidenceCard(key, x, sub, body) {
+  const open = S.open.has(key);
+  return `<article class="card ${open ? "open" : ""}">
+    <button class="ehead" data-open="${esc(key)}" aria-expanded="${open}">${gradeBox(x.evidence_grade)}
+      <span><span class="t">${esc(x.name)}</span><span class="s" style="display:block">${sub}</span></span><span class="chev" aria-hidden="true">›</span></button>
+    ${open ? `<div class="body" style="display:block">${body()}</div>` : ""}</article>`;
+}
+const gradeChips = cur => `<div class="chips">${["all", "A", "B", "C", "D"].map(g => chip("grade", g, g === "all" ? "All grades" : "Grade " + g, cur === g)).join("")}</div>`;
+const DIR = {benefit: ["Benefit shown", "current"], no_benefit: ["No benefit shown", "stopped"], mixed: ["Mixed results", ""], unknown: ["Unproven", ""]};
+
+function viewEvidence() {
+  const d = S.interventions, f = S.ev;
+  const cats = ["all", ...new Set(d.items.map(x => x.category))];
+  const order = {A: 0, B: 1, C: 2, D: 3};
+  const list = d.items.filter(x => (f.cat === "all" || x.category === f.cat) && (f.grade === "all" || x.evidence_grade === f.grade)
+    && matches(f.q, x.name, x.bottom_line, x.evidence_summary)).sort((a, b) => order[a.evidence_grade] - order[b.evidence_grade]);
+  return `<p class="lede">Longevity interventions graded by the strength of peer-reviewed human evidence. Reviewed ${fmtDate(d.reviewed)}. Tap a card for the trials, risks and references.</p>
+    <div class="tools"><input class="q" id="evQ" type="search" placeholder="Search interventions" value="${esc(f.q)}" aria-label="Search interventions"></div>
+    <div class="chips">${cats.map(c => chip("cat", c, c === "all" ? "All types" : c[0].toUpperCase() + c.slice(1), f.cat === c)).join("")}</div>${gradeChips(f.grade)}
+    <div class="summary"><span>${list.length} of ${d.items.length} interventions · strongest evidence first</span></div>`
+    + (list.map(x => evidenceCard("e" + x.name, x,
+        `${esc(x.bottom_line)}<span class="pills"><span class="pill line">${esc(x.category)}</span>${DIR[x.direction] ? `<span class="pill ${DIR[x.direction][1]}">${DIR[x.direction][0]}</span>` : ""}</span>`,
+        () => sect("What the evidence shows", x.evidence_summary) + sect("What the trials used", x.typical_protocol) + sect("Risks", x.risks) + sect("Latest development", x.latest) + refs(x.key_refs))).join("")
+      || `<div class="empty">Nothing matches.</div>`);
+}
+
+function viewPeptides() {
+  const d = S.peptides, f = S.pep, order = {A: 0, B: 1, C: 2, D: 3};
+  const list = d.substances.filter(x => (f.grade === "all" || x.evidence_grade === f.grade) && matches(f.q, x.name, x.aka, x.class, x.claimed_use, x.evidence_summary))
+    .sort((a, b) => order[a.evidence_grade] - order[b.evidence_grade]);
+  const tl = [...d.timeline].reverse();
+  return `<p class="lede">Peptides graded for the use people actually take them for. Most “longevity” peptides have little or no controlled human data, and several are sold outside any approved route. Reviewed ${fmtDate(d.reviewed)}.</p>
+    <details class="box" ${S.open.has("tl") ? "open" : ""} id="tlBox"><summary>US regulatory timeline, 2023–2026 (${tl.length} events)</summary>
+      <ol>${tl.map(e => `<li><time>${esc(e.date)}</time>${esc(e.event)} ${link(e.source_url, host(e.source_url))}</li>`).join("")}</ol></details>
+    <div class="tools"><input class="q" id="pepQ" type="search" placeholder="Search peptides" value="${esc(f.q)}" aria-label="Search peptides"></div>${gradeChips(f.grade)}
+    <div class="summary"><span>${list.length} of ${d.substances.length} substances · strongest evidence first</span></div>`
+    + (list.map(x => evidenceCard("s" + x.name, x,
+        `${esc(x.claimed_use)}<span class="pills"><span class="pill line">${esc(x.class)}</span></span>`,
+        () => (x.aka ? sect("Also known as", x.aka) : "") + sect("What the human evidence shows", x.evidence_summary) + sect("Longevity relevance", x.longevity_relevance)
+          + sect("Regulatory status", x.regulatory) + sect("Risks", x.risks) + refs(x.key_refs))).join("")
+      || `<div class="empty">Nothing matches.</div>`);
+}
+
+const THREAD_EVIDENCE = [[/metformin/i, ["Metformin"]], [/rapamycin/i, ["Rapamycin"]], [/NAD/i, ["NAD+"]], [/sauna/i, ["Sauna"]], [/cold/i, ["Cold exposure"]],
+  [/testosterone/i, ["Testosterone"]], [/fasting/i, ["Intermittent fasting"]], [/magnesium/i, ["Magnesium"]], [/creatine/i, ["Creatine"]],
+  [/strength/i, ["Resistance training", "Aerobic exercise"]], [/stem cell/i, ["Stem-cell"]], [/hyperbaric/i, ["Hyperbaric"]], [/plasma/i, ["Therapeutic plasma"]]];
+function threadGrades(practice) {
+  const hit = THREAD_EVIDENCE.find(([re]) => re.test(practice));
+  if (!hit) return "";
+  return hit[1].map(prefix => S.interventions.items.find(x => x.name.startsWith(prefix))).filter(Boolean)
+    .map(x => `<button class="linkbtn" data-goto="${esc(x.name)}">${gradeBox(x.evidence_grade, "minigrade")} ${esc(x.name.split(" (")[0])}</button>`).join(" &nbsp; ");
+}
+function viewPeople() {
+  const d = S.people, f = S.ppl;
+  const list = d.people.filter(p => matches(f.q, p.name, p.who, p.summary, p.investments, ...p.items.map(i => i.item + " " + i.detail)));
+  const threads = [...d.threads].sort((a, b) => b.people.length - a.people.length);
+  return `<p class="lede">What well-known wealthy people have publicly said they do, each item linked to its source. This is a record of their choices, not evidence that they work: compare each shared practice with its evidence grade. Reviewed ${fmtDate(d.reviewed)}.</p>
+    <details class="box" open><summary>Practices several of them share</summary><div style="margin-top:8px">
+      ${threads.map(t => `<div class="thread"><span class="n">${t.people.length}</span><div><b>${esc(t.practice)}</b><span class="who">${esc(t.people.join(" · "))}</span><div style="margin-top:3px">${threadGrades(t.practice)}</div></div></div>`).join("")}
+    </div></details>
+    <div class="tools"><input class="q" id="pplQ" type="search" placeholder="Search a person or a practice (e.g. rapamycin)" value="${esc(f.q)}" aria-label="Search people and practices"></div>
+    <div class="summary"><span>${list.length} of ${d.people.length} people</span></div>`
+    + (list.map(p => {
+        const key = "h" + p.name, open = S.open.has(key);
+        const cats = [...new Set(p.items.map(i => i.category))];
+        const body = () => (p.items.length ? cats.map(c => `<h3>${esc(c)}</h3>` + p.items.filter(i => i.category === c).map(i => `<div class="item"><b>${esc(i.item)}</b>
+            ${i.status !== "unknown" ? `<span class="pill ${esc(i.status)}">${esc(i.status)}</span>` : ""}${i.confidence === "reported" ? `<span class="pill">reported, not self-stated</span>` : ""}
+            ${i.detail ? `<div class="d">${esc(i.detail)}</div>` : ""}<div>${link(i.source_url, host(i.source_url))}</div></div>`).join("")).join("")
+            : `<p style="margin-top:10px">No sourced personal protocol found.</p>`)
+          + sect("Longevity investments", p.investments)
+          + (p.sources.length ? `<h3>Sources</h3><ul>${p.sources.map(s => `<li>${link(s.url, s.title)}</li>`).join("")}</ul>` : "");
+        return `<article class="card ${open ? "open" : ""}"><button class="ehead" data-open="${esc(key)}" aria-expanded="${open}">
+          <span><span class="t">${esc(p.name)}</span><span class="s" style="display:block">${esc(p.who)}</span>
+          <span class="s" style="display:block;color:var(--text)">${esc(p.summary)}</span>
+          <span class="pills"><span class="pill line">${p.items.length ? p.items.length + " sourced items" : "Investments only"}</span><span class="pill line">Current to ${esc(p.as_of)}</span></span></span>
+          <span class="chev" aria-hidden="true">›</span></button>${open ? `<div class="body" style="display:block">${body()}</div>` : ""}</article>`;
+      }).join("") || `<div class="empty">Nothing matches.</div>`);
+}
+
+const VIEWS = {latest: viewLatest, evidence: viewEvidence, peptides: viewPeptides, people: viewPeople};
+function render() {
+  $("#tabs").innerHTML = TABS.map(([id, label]) => `<button class="tab" role="tab" data-tab="${id}" aria-selected="${S.tab === id}">${label}</button>`).join("");
+  $("#refreshBtn").style.visibility = S.tab === "latest" ? "visible" : "hidden";
+  const active = document.activeElement, id = active && active.id, pos = active && active.selectionStart;
+  $("#main").innerHTML = VIEWS[S.tab]();
+  if (id && /Q$/.test(id) && $("#" + id)) { const el = $("#" + id); el.focus(); try { el.setSelectionRange(pos, pos); } catch {} }
+}
+function setTab(tab, push) {
+  S.tab = VIEWS[tab] ? tab : "latest";
+  if (push && location.hash !== "#" + S.tab) { try { history.replaceState(null, "", "#" + S.tab); } catch { location.hash = S.tab; } }
+  render(); window.scrollTo(0, 0);
+  if (S.tab === "latest" && !S.feedState) loadFeed(false);
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click", e => {
+  const t = e.target.closest("button"); if (!t) return;
+  const d = t.dataset;
+  if (d.tab) return setTab(d.tab, true);
+  if (d.topic) { S.feed.topic = d.topic; S.feed.savedOnly = false; S.feed.q = ""; return loadFeed(false); }
+  if (d.open) { S.open.has(d.open) ? S.open.delete(d.open) : S.open.add(d.open); return render(); }
+  if (d.save) {
+    if (S.saved[d.save]) delete S.saved[d.save];
+    else { const p = (S.feedState.items || []).find(x => x.id === d.save); if (p) S.saved[p.id] = p; }
+    store.set("saved", S.saved); return render();
+  }
+  if (d.cat) { S.ev.cat = d.cat; return render(); }
+  if (d.grade) { (S.tab === "evidence" ? S.ev : S.pep).grade = d.grade; return render(); }
+  if (d.goto) { S.ev = {q: "", cat: "all", grade: "all"}; S.open.add("e" + d.goto); setTab("evidence", true);
+    const el = [...document.querySelectorAll(".ehead")].find(b => b.dataset.open === "e" + d.goto); if (el) el.scrollIntoView({block: "center"}); return; }
+  if (t.id === "savedBtn") { S.feed.savedOnly = !S.feed.savedOnly; return render(); }
+  if (t.id === "moreBtn") return loadMore();
+  if (t.id === "refreshBtn") { S.feed.savedOnly = false; return loadFeed(true); }
+  if (t.id === "aboutBtn") return $("#about").showModal();
+});
+document.addEventListener("change", e => {
+  if (e.target.id === "typeSel") { S.feed.type = e.target.value; S.feed.savedOnly = false; loadFeed(false); }
+  if (e.target.id === "winSel") { S.feed.win = +e.target.value; S.feed.savedOnly = false; loadFeed(false); }
+});
+document.addEventListener("input", e => {
+  const map = {feedQ: S.feed, evQ: S.ev, pepQ: S.pep, pplQ: S.ppl}, f = map[e.target.id];
+  if (f) { f.q = e.target.value; render(); }
+});
+document.addEventListener("toggle", e => { if (e.target.id === "tlBox") e.target.open ? S.open.add("tl") : S.open.delete("tl"); }, true);
+window.addEventListener("hashchange", () => setTab(location.hash.slice(1), false));
+
+async function init() {
+  [S.cfg, S.interventions, S.peptides, S.people] = await Promise.all(
+    ["data/topics.json", "data/interventions.json", "data/peptides.json", "data/people.json"].map(getJSON));
+  if (!S.cfg.topics.some(t => t.id === S.feed.topic)) S.feed.topic = S.cfg.topics[0].id;
+  if (!TYPES[S.feed.type]) S.feed.type = "all";
+  if (!WINDOWS[S.feed.win]) S.feed.win = 90;
+  $("#aboutDates").textContent = `Evidence, peptide and protocol summaries were last reviewed on ${S.interventions.reviewed}. The Latest feed is live.`;
+  setTab(location.hash.slice(1) || "latest", false);
+}
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1"))
+  try { navigator.serviceWorker.register("./sw.js").catch(() => {}); } catch {}
+init().catch(err => { $("#main").innerHTML = `<div class="empty">Couldn’t load: ${esc(err.message)}</div>`; });
+</script>
+</body>
+</html>
