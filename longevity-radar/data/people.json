@@ -1,0 +1,1267 @@
+{
+"reviewed": "2026-12-03",
+"people": [
+{
+"name": "Bryan Johnson",
+"who": "Founder of Braintree (sold to PayPal), Kernel and Blueprint; 'Don't Die' self-experimenter",
+"as_of": "2026",
+"summary": "Publishes his full protocol on his own sites and updates it often. It centres on early sleep, a plant-based diet eaten early in the day, about 6 hours of exercise a week, a large supplement stack, several prescription drugs and heavy measurement. He has publicly dropped or changed items when his data did not support them.",
+"items": [
+{
+"category": "sleep",
+"item": "Early fixed bedtime",
+"detail": "In bed by 8:30 pm; 30-60 min wind-down",
+"status": "current",
+"confidence": "self-stated",
+"source_url": "https://blueprint.bryanjohnson.com/blogs/news/bryan-johnsons-evening-routine"
+},
+{
+"category": "sleep",
+"item": "Wake time and bright light",
+"detail": "Wakes ~5 am; 10,000 lux light for 6 min (post dated Apr 2026)",
+"status": "current",
+"confidence": "self-stated",
+"source_url": "https://blueprint.bryanjohnson.com/blogs/news/morning-routine"
+},
+{
+"category": "supplement",
+"item": "Melatonin",
+"detail": "300 mcg nightly",
+"status": "current",
+"confidence": "self-stated",
+"source_url": "https://blueprint.bryanjohnson.com/blogs/news/bryan-johnsons-evening-routine"
+},
+{
+"category": "diet",
+"item": "Plant-based meals, early eating window",
+"detail": "Vegetables, legumes, extra virgin olive oil, berries, nuts, seeds; final meal around noon (Fortune earlier reported 11 am)",
+"status": "current",
+"confidence": "self-stated",
+"source_url": "https://blueprint.bryanjohnson.com/blogs/news/bryan-johnsons-protocol"
+},
+{
+"category": "exercise",
+"item": "Strength, cardio and mobility",
+"detail": "About 6 hours/week: 3 strength sessions, 3 cardio sessions, plus flexibility/balance; at least 150 min zone 2 and 75 min high-intensity per week",
+"status": "current",
+"confidence": "self-stated",
+"source_url": "https://blueprint.bryanjohnson.com/blogs/news/exercise-and-fitness-protocol-for-longevity"
+},
+{
+"category": "therapy/device",
+"item": "Dry sauna",
+"detail": "200F (93C) for 20 min daily, with ice packs for fertility protection",
+"status": "current",
+"confidence": "self-stated",
+"source_url": "https://blueprint.bryanjohnson.com/blogs/news/morning-routine"
+},
+{
+"category": "therapy/device",
+"item": "Red / near-infrared light therapy",
+"detail": "6 min daily; also a red light cap",
+"status": "current",
+"confidence": "self-stated",
+"source_url": "https://blueprint.bryanjohnson.com/blogs/news/morning-routine"
+},
+{
+"category": "therapy/device",
+"item": "Hyperbaric oxygen therapy (HBOT)",
+"detail": "100% oxygen at 2 ATA, 60 sessions, 5 per week, 90 min each; whether the course is ongoing is not confirmed",
+"status": "unknown",
+"confidence": "self-stated",
+"source_url": "https://blueprint.bryanjohnson.com/blogs/news/bryan-johnsons-protocol"
+},
+{
+"category": "supplement",
+"item": "NMN",
+"detail": "500 mg (2026 morning routine); older protocol listed NR or NMN",
+"status": "current",
+"confidence": "self-stated",
+"source_url": "https://blueprint.bryanjohnson.com/blogs/news/morning-routine"
+},
+{
+"category": "supplement",
+"item": "Omega-3 (algae-based), ashwagandha + rhodiola, creatine, collagen peptides",
+"detail": "",
+"status": "current",
+"confidence": "self-stated",
+"source_url": "https://blueprint.bryanjohnson.com/collections/supplements"
+},
+{
+"category": "prescription drug",
+"item": "Empagliflozin (Jardiance)",
+"detail": "10 mg daily, as listed on protocol page dated Jan 2026",
+"status": "current",
+"confidence": "self-stated",
+"source_url": "https://blueprint.bryanjohnson.com/blogs/news/bryan-johnsons-protocol"
+},
+{
+"category": "prescription drug",
+"item": "Candesartan",
+"detail": "8 mg daily, as listed on protocol page dated Jan 2026",
+"status": "current",
+"confidence": "self-stated",
+"source_url": "https://blueprint.bryanjohnson.com/blogs/news/bryan-johnsons-protocol"
+},
+{
+"category": "prescription drug",
+"item": "Acarbose, tadalafil, levothyroxine, minoxidil, evolocumab (Repatha)",
+"detail": "Listed on his Rx/protocol page; doses not captured",
+"status": "current",
+"confidence": "self-stated",
+"source_url": "https://blueprint.bryanjohnson.com/blogs/news/bryan-johnsons-protocol"
+},
+{
+"category": "prescription drug",
+"item": "Metformin",
+"detail": "Paused around mid-2025 after 5+ years to test effects on exercise output; protocol page now lists 500 mg cycled 6 weeks on / 6 weeks off",
+"status": "current",
+"confidence": "self-stated",
+"source_url": "https://posts.bryanjohnson.com/tweets/i-paused-metformin-a-longevity-staple-in-my-proto/"
+},
+{
+"category": "prescription drug",
+"item": "Rapamycin",
+"detail": "Stopped 28 Sep 2024 after nearly 5 years (announced Nov 2024), citing infections, lipid and glucose changes, higher resting heart rate. Press reported the dose as 13 mg every two weeks",
+"status": "stopped",
+"confidence": "self-stated",
+"source_url": "https://blueprint.bryanjohnson.com/blogs/news/i-stopped-taking-rapamycin"
+},
+{
+"category": "therapy/device",
+"item": "Advanced therapies (mesenchymal stem cells, gene therapy, Cerebrolysin)",
+"detail": "Listed under advanced therapies on his protocol page; frequency not stated",
+"status": "unknown",
+"confidence": "self-stated",
+"source_url": "https://blueprint.bryanjohnson.com/blogs/news/bryan-johnsons-protocol"
+}
+],
+"investments": "Owns Blueprint (supplements/food) and Kernel",
+"sources": [
+{
+"title": "Bryan Johnson's Protocol (Blueprint)",
+"url": "https://blueprint.bryanjohnson.com/blogs/news/bryan-johnsons-protocol"
+},
+{
+"title": "My Morning Routine (2026)",
+"url": "https://blueprint.bryanjohnson.com/blogs/news/morning-routine"
+},
+{
+"title": "I stopped taking rapamycin",
+"url": "https://blueprint.bryanjohnson.com/blogs/news/i-stopped-taking-rapamycin"
+},
+{
+"title": "Gizmodo on the rapamycin decision",
+"url": "https://gizmodo.com/longevity-obsessed-tech-millionaire-discontinues-de-aging-drug-out-of-concerns-that-it-aged-him-2000549377"
+},
+{
+"title": "Fortune 2024 profile",
+"url": "https://dc.fortune.com/well/2024/02/17/bryan-johnson-blueprint-protocol-aim-death-optional/"
+}
+]
+},
+{
+"name": "Peter Diamandis",
+"who": "XPRIZE and Singularity University founder; physician-entrepreneur and investor",
+"as_of": "2024",
+"summary": "Publishes his 'Longevity Practices' on his own blog and in his Longevity Guidebook, developed with the Fountain Life medical team. The approach combines strict sugar avoidance, sleep targets, a stack of about 75 pills a day, several prescription drugs and frequent diagnostics. Most detailed posts date from 2022-2024, so individual doses may have changed.",
+"items": [
+{
+"category": "diet",
+"item": "No added sugar, low simple carbs",
+"detail": "Avoids sugar, simple carbs, processed starches and soda; avoids dairy and beef",
+"status": "current",
+"confidence": "self-stated",
+"source_url": "https://www.diamandis.com/blog/longevity-practices-3"
+},
+{
+"category": "diet",
+"item": "High protein target",
+"detail": "About 1 g protein per lb body weight (figures differ between posts)",
+"status": "current",
+"confidence": "self-stated",
+"source_url": "https://www.diamandis.com/blog/my-5-longevity-diet-recommendations"
+},
+{
+"category": "diet",
+"item": "Fasting-mimicking diet (ProLon)",
+"detail": "Twice per year",
+"status": "unknown",
+"confidence": "self-stated",
+"source_url": "https://www.diamandis.com/blog/longevity-practices-3"
+},
+{
+"category": "sleep",
+"item": "8 hours target",
+"detail": "7 h minimum; in bed by ~9:30 pm; Oura sleep score goal of 90+; blue-light-blocking glasses; no food 2 h before bed",
+"status": "current",
+"confidence": "self-stated",
+"source_url": "https://www.diamandis.com/blog/longevity-practices-2"
+},
+{
+"category": "supplement",
+"item": "About 75 pills a day",
+"detail": "Includes NMN, creatine, taurine 2,000 mg, CoQ10/PQQ 100/10 mg, DHEA with pregnenolone, glycine, astaxanthin, urolithin A (Mitopure), lion's mane, magnesium, B-complex",
+"status": "current",
+"confidence": "self-stated",
+"source_url": "https://www.diamandis.com/blog/why-i-take-75-pills-per-day"
+},
+{
+"category": "prescription drug",
+"item": "Rapamycin",
+"detail": "6 mg weekly on Sunday night; 3 months on, 1 month off",
+"status": "current",
+"confidence": "self-stated",
+"source_url": "https://www.diamandis.com/blog/why-i-take-75-pills-per-day"
+},
+{
+"category": "prescription drug",
+"item": "Metformin ER",
+"detail": "1 g in the evening after dinner",
+"status": "unknown",
+"confidence": "self-stated",
+"source_url": "https://www.diamandis.com/longevity-full-book"
+},
+{
+"category": "hormone",
+"item": "Testosterone optimisation",
+"detail": "2x per week, via his Fountain Life team",
+"status": "unknown",
+"confidence": "self-stated",
+"source_url": "https://www.diamandis.com/longevity-full-book"
+},
+{
+"category": "therapy/device",
+"item": "Therapeutic plasma exchange",
+"detail": "Monthly since Feb 2024, per LA Times reporting; he also wrote about TPE on his own blog",
+"status": "unknown",
+"confidence": "reported",
+"source_url": "https://thestar.com.my/news/focus/2024/07/14/living-forever-an-eternal-quest"
+},
+{
+"category": "testing",
+"item": "Fountain Life diagnostics",
+"detail": "Practices developed with the Fountain Life medical team",
+"status": "current",
+"confidence": "self-stated",
+"source_url": "https://www.diamandis.com/longevity-full-book"
+}
+],
+"investments": "Fountain Life (his practices are built with its medical team); publishes a 'Top 40 longevity companies' list. LA Times reported he spends about US$120,000 a year on longevity.",
+"sources": [
+{
+"title": "Why I Take 75 Pills Every Day",
+"url": "https://www.diamandis.com/blog/why-i-take-75-pills-per-day"
+},
+{
+"title": "Longevity Practices (full book page)",
+"url": "https://www.diamandis.com/longevity-full-book"
+},
+{
+"title": "My Longevity Practices Part 2: Sleep",
+"url": "https://www.diamandis.com/blog/longevity-practices-2"
+},
+{
+"title": "My Longevity Practices Part 3: Diet",
+"url": "https://www.diamandis.com/blog/longevity-practices-3"
+},
+{
+"title": "LA Times piece syndicated in The Star",
+"url": "https://thestar.com.my/news/focus/2024/07/14/living-forever-an-eternal-quest"
+},
+{
+"title": "TechCrunch 2025",
+"url": "https://techcrunch.com/2025/04/06/want-to-stay-young-peter-diamandis-says-survive-the-next-10-years"
+}
+]
+},
+{
+"name": "David Sinclair",
+"who": "Harvard genetics professor, author of Lifespan; co-founder of several biotech companies",
+"as_of": "2025",
+"summary": "Has described his personal stack in his book Lifespan and in interviews, centred on NMN and resveratrol each morning plus a mostly plant-based diet. His metformin use is well documented historically, but recent changes are only reported second-hand. Many '2026 Sinclair stack' lists online come from supplement sellers and are not reliable.",
+"items": [
+{
+"category": "supplement",
+"item": "NMN",
+"detail": "About 1 g every morning",
+"status": "current",
+"confidence": "self-stated",
+"source_url": "https://www.foundmyfitness.com/episodes/david-sinclair-personal-dosage-supplementation-habits"
+},
+{
+"category": "supplement",
+"item": "Resveratrol",
+"detail": "About 1 g every morning, mixed into yogurt",
+"status": "current",
+"confidence": "self-stated",
+"source_url": "https://www.foundmyfitness.com/episodes/david-sinclair-personal-dosage-supplementation-habits"
+},
+{
+"category": "diet",
+"item": "Mostly plant-based diet, less alcohol",
+"detail": "",
+"status": "current",
+"confidence": "reported",
+"source_url": "https://fortune.com/well/2023/07/06/harvard-genetics-professor-3-habits-reverse-biological-age-david-sinclair/"
+},
+{
+"category": "diet",
+"item": "Matcha tea",
+"detail": "1-2 per day",
+"status": "current",
+"confidence": "reported",
+"source_url": "https://fortune.com/well/2023/07/06/harvard-genetics-professor-3-habits-reverse-biological-age-david-sinclair/"
+},
+{
+"category": "prescription drug",
+"item": "Metformin",
+"detail": "Historically 800 mg-1 g in the evening, skipped on exercise days. 2025-26 secondary reports say he now cycles it with, or has largely switched to, berberine; not confirmed from a primary source",
+"status": "unknown",
+"confidence": "reported",
+"source_url": "https://www.nmn.com/news/longevity-protocol-for-harvards-david-sinclair-in-2026"
+},
+{
+"category": "supplement",
+"item": "Berberine",
+"detail": "Reported as alternating with or replacing metformin",
+"status": "unknown",
+"confidence": "reported",
+"source_url": "https://www.nmn.com/news/longevity-protocol-for-harvards-david-sinclair-in-2026"
+}
+],
+"investments": "Co-founder of Tally Health (biological age testing), per Fortune",
+"sources": [
+{
+"title": "FoundMyFitness: Sinclair's personal dosage and supplementation habits",
+"url": "https://www.foundmyfitness.com/episodes/david-sinclair-personal-dosage-supplementation-habits"
+},
+{
+"title": "Fortune 2023: three habits",
+"url": "https://fortune.com/well/2023/07/06/harvard-genetics-professor-3-habits-reverse-biological-age-david-sinclair/"
+},
+{
+"title": "Fortune 2023: Tally Health",
+"url": "https://fortune.com/well/2023/03/16/david-sinclair-tally-health-biological-age/"
+},
+{
+"title": "NMN.com 2026 protocol summary (secondary)",
+"url": "https://www.nmn.com/news/longevity-protocol-for-harvards-david-sinclair-in-2026"
+}
+]
+},
+{
+"name": "Peter Attia",
+"who": "Physician, host of The Drive podcast, author of Outlive; founder of Early Medical",
+"as_of": "2026",
+"summary": "Emphasises exercise (zone 2 and strength) over drugs and has publicly revised his positions several times. His Oct 2026 AMA #90 covers how his views on fasting, keto, metformin, rapamycin and whole-body MRI have changed. He does not publish one current list of everything he takes.",
+"items": [
+{
+"category": "exercise",
+"item": "Zone 2 aerobic training",
+"detail": "Described as a big component of his regimen",
+"status": "current",
+"confidence": "self-stated",
+"source_url": "https://peterattiamd.com/ep-300-exercise-nutrition-fasting-more/"
+},
+{
+"category": "exercise",
+"item": "Strength training, less dogmatic",
+"detail": "AMA #90 says he moved away from heavy squats and deadlifts and from forcing workouts",
+"status": "current",
+"confidence": "self-stated",
+"source_url": "https://peterattiamd.com/ama90/"
+},
+{
+"category": "prescription drug",
+"item": "Metformin",
+"detail": "Took it for about 9 years, first cutting to an evening-only dose, then stopping. The stop year looks like c. 2018-2019 from his site but I could not confirm it. AMA #90 (2026) restates that he no longer takes it for longevity",
+"status": "stopped",
+"confidence": "self-stated",
+"source_url": "https://peterattiamd.com/ama90/"
+},
+{
+"category": "prescription drug",
+"item": "Rapamycin",
+"detail": "His 2020 retrospective episode covers why he stopped metformin and started rapamycin. In 2026 he describes growing uncertainty; current use not confirmed",
+"status": "unknown",
+"confidence": "self-stated",
+"source_url": "https://peterattiamd.com/strong-convictions-loosely-held/"
+},
+{
+"category": "prescription drug",
+"item": "Ezetimibe (Zetia) and atorvastatin (Lipitor)",
+"detail": "Discussed as his own medications in AMA #3 (2018); current regimen not confirmed",
+"status": "unknown",
+"confidence": "self-stated",
+"source_url": "https://peterattiamd.com/ama03/"
+},
+{
+"category": "prescription drug",
+"item": "Low-dose aspirin",
+"detail": "Discussed in AMA #3 (2018); current status not confirmed",
+"status": "unknown",
+"confidence": "self-stated",
+"source_url": "https://peterattiamd.com/ama03/"
+},
+{
+"category": "diet",
+"item": "Extended fasting and ketogenic diet",
+"detail": "Formerly prominent in his practice; AMA #90 says his views have changed. Whether he has fully stopped was not visible",
+"status": "unknown",
+"confidence": "self-stated",
+"source_url": "https://peterattiamd.com/ama90/"
+}
+],
+"investments": "",
+"sources": [
+{
+"title": "#411 AMA #90: how Peter's views have changed (Oct 2026)",
+"url": "https://peterattiamd.com/ama90/"
+},
+{
+"title": "#300 special episode",
+"url": "https://peterattiamd.com/ep-300-exercise-nutrition-fasting-more/"
+},
+{
+"title": "Metformin and exercise",
+"url": "https://peterattiamd.com/metformin-and-exercise/"
+},
+{
+"title": "#103 Strong Convictions, Loosely Held",
+"url": "https://peterattiamd.com/strong-convictions-loosely-held/"
+},
+{
+"title": "AMA #3",
+"url": "https://peterattiamd.com/ama03/"
+}
+]
+},
+{
+"name": "Dave Asprey",
+"who": "Bulletproof founder, 'father of biohacking', podcaster and author",
+"as_of": "2026",
+"summary": "Describes a very large supplement stack and long-term testosterone use, and discusses drugs openly on his Human Upgrade podcast. In a recent solo episode he said he quit three popular longevity drugs and named four repurposed drugs he prefers. In a 2026 interview he said his top longevity lever is emotional (joy), not a supplement.",
+"items": [
+{
+"category": "supplement",
+"item": "Very large daily stack",
+"detail": "Episode description says 150 supplements daily; he is quoted as taking about 40 at night",
+"status": "current",
+"confidence": "reported",
+"source_url": "https://podcasts.apple.com/is/podcast/episode-453-dave-asprey-biohacking-secrets-testosterone/id1451897026?i=1000710066192"
+},
+{
+"category": "hormone",
+"item": "Testosterone",
+"detail": "Says he has followed testosterone optimisation since age 26",
+"status": "current",
+"confidence": "reported",
+"source_url": "https://podcasts.apple.com/is/podcast/episode-453-dave-asprey-biohacking-secrets-testosterone/id1451897026?i=1000710066192"
+},
+{
+"category": "prescription drug",
+"item": "Metformin",
+"detail": "Says he quit; argues it blunts muscle-building response to exercise (episode c. 2025-26)",
+"status": "stopped",
+"confidence": "self-stated",
+"source_url": "https://daveasprey.com/1434-solo-pharma-drugs-recommendations/"
+},
+{
+"category": "prescription drug",
+"item": "Rapamycin",
+"detail": "Says he quit, citing the 2025 PEARL trial (episode c. 2025-26)",
+"status": "stopped",
+"confidence": "self-stated",
+"source_url": "https://daveasprey.com/1434-solo-pharma-drugs-recommendations/"
+},
+{
+"category": "prescription drug",
+"item": "Statins",
+"detail": "Says he quit (episode c. 2025-26)",
+"status": "stopped",
+"confidence": "self-stated",
+"source_url": "https://daveasprey.com/1434-solo-pharma-drugs-recommendations/"
+},
+{
+"category": "prescription drug",
+"item": "Tadalafil, SGLT2 inhibitor, acarbose, low-dose naltrexone",
+"detail": "The episode is syndicated as '3 Longevity Drugs I QUIT (And the 4 I Take Instead)'; his own site titles it '4 repurposed ones worth considering'. Doses not stated",
+"status": "current",
+"confidence": "self-stated",
+"source_url": "https://hololifesummit.com/podcast/3-longevity-drugs-i-quit-and-the-4-i-take-instead-1529"
+},
+{
+"category": "therapy/device",
+"item": "Stem cell therapy",
+"detail": "Reported by a commercial competitor's blog only",
+"status": "unknown",
+"confidence": "reported",
+"source_url": "https://novoslabs.com/blog/supplements/dave-asprey-protocol-review-2025-vs-novos"
+}
+],
+"investments": "",
+"sources": [
+{
+"title": "Dave Asprey: The 3 'Longevity Drugs' That Fail the Data",
+"url": "https://daveasprey.com/1434-solo-pharma-drugs-recommendations/"
+},
+{
+"title": "Habits and Hustle ep. 453 (May 2025)",
+"url": "https://podcasts.apple.com/is/podcast/episode-453-dave-asprey-biohacking-secrets-testosterone/id1451897026?i=1000710066192"
+},
+{
+"title": "GB News: supplements he swears by",
+"url": "https://www.gbnews.com/health/supplements-live-longer-longevity"
+},
+{
+"title": "BroadwayWorld Aug 2026 interview summary",
+"url": "https://www.broadwayworld.com/article/Dave-Aspreys-Top-Longevity-Hack-Isnt-a-Supplement-He-Tells-Ben-Gleib-20260805"
+}
+]
+},
+{
+"name": "Mark Hyman",
+"who": "Functional medicine physician, author of Young Forever, podcaster; co-founder of Function Health",
+"as_of": "2026",
+"summary": "Describes his own routine on his podcast (notably 'My Personal Longevity Routine', 2023, and later Office Hours episodes). It centres on whole foods, a morning shake, strength training, sauna and a moderate supplement list. He says he has tried advanced therapies but does not recommend peptides for general use, and his accounts of cold plunging differ between episodes.",
+"items": [
+{
+"category": "exercise",
+"item": "Strength training",
+"detail": "3-4 times a week for about 30 min, with a protein shake; hot yoga when available",
+"status": "current",
+"confidence": "self-stated",
+"source_url": "https://drhyman.com/blogs/content/podcast-ep687/"
+},
+{
+"category": "diet",
+"item": "Overnight fast",
+"detail": "At least 14 hours between dinner and breakfast",
+"status": "current",
+"confidence": "self-stated",
+"source_url": "https://drhyman.com/blogs/content/podcast-ep687/"
+},
+{
+"category": "diet",
+"item": "Morning 'healthy aging shake'",
+"detail": "Plus green tea extract, turmeric, broccoli extract",
+"status": "current",
+"confidence": "reported",
+"source_url": "https://fortune.com/well/2023/07/22/longevity-expert-healthy-aging-shake-recipe/"
+},
+{
+"category": "therapy/device",
+"item": "Sauna",
+"detail": "A few days a week, about 5-20 min",
+"status": "current",
+"confidence": "self-stated",
+"source_url": "https://drhyman.com/blogs/content/my-7-step-winter-longevity-checklist-reduce-inflammation-support-your-immune-system-and-protect-your-mood"
+},
+{
+"category": "therapy/device",
+"item": "Cold plunge / cold shower",
+"detail": "One episode describes rounds of 15 min sauna and cold plunge; in another he says he probably doesn't cold plunge",
+"status": "unknown",
+"confidence": "self-stated",
+"source_url": "https://drhyman.com/blogs/content/podcast-ep687/"
+},
+{
+"category": "supplement",
+"item": "Vitamin D, fish oil, multivitamin",
+"detail": "",
+"status": "current",
+"confidence": "self-stated",
+"source_url": "https://drhyman.com/blogs/content/podcast-ep687/"
+},
+{
+"category": "supplement",
+"item": "B-complex",
+"detail": "For homocysteine, because of his genetics",
+"status": "current",
+"confidence": "self-stated",
+"source_url": "https://drhyman.com/blogs/content/podcast-ep687/"
+},
+{
+"category": "supplement",
+"item": "NMN",
+"detail": "About 900 mg a day (as of the 2023 episode)",
+"status": "unknown",
+"confidence": "self-stated",
+"source_url": "https://drhyman.com/blogs/content/podcast-ep687/"
+},
+{
+"category": "supplement",
+"item": "Magnesium at night; quercetin-containing products",
+"detail": "",
+"status": "current",
+"confidence": "self-stated",
+"source_url": "https://drhyman.com/blogs/content/podcast-ep687/"
+},
+{
+"category": "therapy/device",
+"item": "Peptides, exosomes, stem cells, plasmapheresis",
+"detail": "Says he has used these, and that peptides are not 'ready for prime time'. Frequency not stated",
+"status": "unknown",
+"confidence": "self-stated",
+"source_url": "https://drhyman.com/blogs/content/podcast-ep687/"
+}
+],
+"investments": "",
+"sources": [
+{
+"title": "My Personal Longevity Routine (ep. 687)",
+"url": "https://drhyman.com/blogs/content/podcast-ep687/"
+},
+{
+"title": "7 Winter Wellness Tips",
+"url": "https://drhyman.com/blogs/content/my-7-step-winter-longevity-checklist-reduce-inflammation-support-your-immune-system-and-protect-your-mood"
+},
+{
+"title": "Fortune 2023: healthy aging shake",
+"url": "https://fortune.com/well/2023/07/22/longevity-expert-healthy-aging-shake-recipe/"
+},
+{
+"title": "Fortune 2024: 5 foods",
+"url": "https://fortune.com/well/2024/02/13/5-foods-mark-hyman-longevity-expert-eats-biologically-young/"
+}
+]
+},
+{
+"name": "Tim Ferriss",
+"who": "Author (The 4-Hour Workweek), podcaster and early-stage tech investor",
+"as_of": "2026",
+"summary": "Shares a short, changing list of staples on his own blog and podcast. He leans on a low-carb or ketogenic diet, creatine and electrolytes. He discusses rapamycin with guests but I found no statement that he takes it.",
+"items": [
+{
+"category": "supplement",
+"item": "Creatine",
+"detail": "Typically 5 g/day per his 2024 blog post; in a later interview he said 10 g a day",
+"status": "current",
+"confidence": "self-stated",
+"source_url": "https://tim.blog/2024/09/13/my-favorite-software-supplements-apps-tools-and-more/"
+},
+{
+"category": "supplement",
+"item": "Electrolytes (LMNT)",
+"detail": "1-2 packs per day, partly because he is usually low-carb",
+"status": "current",
+"confidence": "self-stated",
+"source_url": "https://tim.blog/2024/09/13/my-favorite-software-supplements-apps-tools-and-more/"
+},
+{
+"category": "supplement",
+"item": "Magnesium threonate, whey protein isolate",
+"detail": "",
+"status": "current",
+"confidence": "self-stated",
+"source_url": "https://tim.blog/2024/09/13/my-favorite-software-supplements-apps-tools-and-more/"
+},
+{
+"category": "supplement",
+"item": "Urolithin A",
+"detail": "Mentioned as part of his routine in his 2026 gift guide",
+"status": "current",
+"confidence": "self-stated",
+"source_url": "https://tim.blog/2026/11/20/2026-holiday-gift-guide/"
+},
+{
+"category": "diet",
+"item": "Low-carb / ketogenic diet",
+"detail": "Cites plausible anti-cancer effects, all-cause mortality and mental acuity",
+"status": "current",
+"confidence": "self-stated",
+"source_url": "https://tim.blog/2025/07/26/dr-rhonda-patrick-transcript/"
+},
+{
+"category": "diet",
+"item": "Occasional multi-day fasts",
+"detail": "Third-party summary says about 3-7 days, or fasting-mimicking diets",
+"status": "unknown",
+"confidence": "reported",
+"source_url": "https://healthcarediscovery.ai/tim-ferriss-health-longevity-stack/"
+}
+],
+"investments": "",
+"sources": [
+{
+"title": "My Favorite Software, Supplements, Apps, Tools (2024)",
+"url": "https://tim.blog/2024/09/13/my-favorite-software-supplements-apps-tools-and-more/"
+},
+{
+"title": "Rhonda Patrick transcript (#819, 2025)",
+"url": "https://tim.blog/2025/07/26/dr-rhonda-patrick-transcript/"
+},
+{
+"title": "2026 Holiday Gift Guide",
+"url": "https://tim.blog/2026/11/20/2026-holiday-gift-guide/"
+}
+]
+},
+{
+"name": "Andrew Huberman",
+"who": "Stanford neuroscientist and host of the Huberman Lab podcast",
+"as_of": "2026",
+"summary": "Best known for behavioural protocols and a sleep supplement stack. In early 2026 he disclosed on his podcast that he has been on low-dose testosterone therapy since age 45, which drew criticism given his earlier supplement advice. Reported doses conflict between sources.",
+"items": [
+{
+"category": "hormone",
+"item": "Testosterone replacement (low dose)",
+"detail": "Disclosed on his podcast in a Dorian Yates interview; says he started at 45. Doses reported range from about 15-20 mg every other day to about 125 mg/week",
+"status": "current",
+"confidence": "reported",
+"source_url": "https://www.yahoo.com/entertainment/celebrity/articles/fans-furious-andrew-huberman-just-114500209.html"
+},
+{
+"category": "supplement",
+"item": "Sleep stack: magnesium threonate (or bisglycinate), apigenin, theanine",
+"detail": "Apigenin 50 mg; theanine 100-400 mg; magnesium 30-60 min before bed. He says he sometimes skips them",
+"status": "current",
+"confidence": "reported",
+"source_url": "https://ai.hubermanlab.com/s/uchrfqis"
+},
+{
+"category": "supplement",
+"item": "Tongkat ali and Fadogia agrestis",
+"detail": "Long associated with his stack; some lists show them paused since TRT",
+"status": "unknown",
+"confidence": "reported",
+"source_url": "https://fastlifehacks.com/andrew-huberman-supplements-list/"
+}
+],
+"investments": "",
+"sources": [
+{
+"title": "Yahoo/Futurism: Fans Furious at What Andrew Huberman Just Admitted (Feb 2026)",
+"url": "https://www.yahoo.com/entertainment/celebrity/articles/fans-furious-andrew-huberman-just-114500209.html"
+},
+{
+"title": "Futurism: Huberman TRT",
+"url": "https://futurism.com/health-medicine/andrew-huberman-trt.md"
+},
+{
+"title": "Huberman Lab AI: sleep supplements",
+"url": "https://ai.hubermanlab.com/s/uchrfqis"
+}
+]
+},
+{
+"name": "Sam Altman",
+"who": "OpenAI CEO; investor",
+"as_of": "2023",
+"summary": "Has said little about a personal protocol beyond one 2023 MIT Technology Review interview. His main longevity involvement is as an investor in Retro Biosciences.",
+"items": [
+{
+"category": "prescription drug",
+"item": "Metformin",
+"detail": "",
+"status": "unknown",
+"confidence": "reported",
+"source_url": "https://fortune.com/2023/03/08/sam-altman-openai-chatgpt-life-extension-aging-startup/"
+},
+{
+"category": "other",
+"item": "Basics: eat healthy, exercise, sleep enough",
+"detail": "Described as 'trying to eat healthy, exercise, and sleep enough'",
+"status": "unknown",
+"confidence": "reported",
+"source_url": "https://www.technologyreview.com/2023/03/08/1069523/sam-altman-investment-180-million-retro-biosciences-longevity-death/amp/"
+}
+],
+"investments": "Retro Biosciences: US$180M, reported as coming entirely from Altman in 2021; reported in Jan 2025 to be joining its US$1B Series A",
+"sources": [
+{
+"title": "MIT Technology Review 2023",
+"url": "https://www.technologyreview.com/2023/03/08/1069523/sam-altman-investment-180-million-retro-biosciences-longevity-death/amp/"
+},
+{
+"title": "Fortune 2023",
+"url": "https://fortune.com/2023/03/08/sam-altman-openai-chatgpt-life-extension-aging-startup/"
+},
+{
+"title": "Fortune Jan 2025",
+"url": "https://fortune.com/2025/01/24/sam-altman-ai-biotech-1-billion-funding-extend-human-lifespan/"
+}
+]
+},
+{
+"name": "Peter Thiel",
+"who": "PayPal and Palantir co-founder; venture investor (Founders Fund)",
+"as_of": "2023",
+"summary": "His statements about personal practices are old (a 2014 Bloomberg TV interview) apart from confirming cryonics arrangements in 2023. Nothing found shows what he currently takes. His wider involvement is funding anti-aging research.",
+"items": [
+{
+"category": "hormone",
+"item": "Human growth hormone",
+"detail": "Said in Dec 2014 that he took it daily, to maintain muscle mass",
+"status": "unknown",
+"confidence": "self-stated",
+"source_url": "https://www.bloomberg.com/news/articles/2014-12-18/investor-peter-thiel-planning-to-live-120-years"
+},
+{
+"category": "diet",
+"item": "Paleo-like diet, minimal sugar",
+"detail": "Called avoiding sugar 'the one nutritional rule' (2014)",
+"status": "unknown",
+"confidence": "self-stated",
+"source_url": "https://www.bloomberg.com/news/articles/2014-12-18/investor-peter-thiel-planning-to-live-120-years"
+},
+{
+"category": "prescription drug",
+"item": "Metformin",
+"detail": "Second-hand reporting only",
+"status": "unknown",
+"confidence": "reported",
+"source_url": "https://sg.news.yahoo.com/billionaire-peter-thiel-invested-millions-001013155.html"
+},
+{
+"category": "other",
+"item": "Cryonics (Alcor)",
+"detail": "Confirmed in 2023 that he is signed up; says the technology is 'still not working that well'",
+"status": "current",
+"confidence": "self-stated",
+"source_url": "https://www.fortune.com/2023/05/04/peter-thiel-cryonics-cryogenically-frozen-death-anti-aging-health"
+}
+],
+"investments": "Reported to have put millions into Aubrey de Grey's anti-aging research",
+"sources": [
+{
+"title": "Bloomberg 2014: Thiel planning to live 120 years",
+"url": "https://www.bloomberg.com/news/articles/2014-12-18/investor-peter-thiel-planning-to-live-120-years"
+},
+{
+"title": "Fortune 2023: cryonics",
+"url": "https://www.fortune.com/2023/05/04/peter-thiel-cryonics-cryogenically-frozen-death-anti-aging-health"
+},
+{
+"title": "Business Insider via Yahoo 2023",
+"url": "https://sg.news.yahoo.com/billionaire-peter-thiel-invested-millions-001013155.html"
+},
+{
+"title": "GeekWire 2014",
+"url": "https://www.geekwire.com/2014/peter-thiel-plans-live-120-little-help-friend-hgh/"
+}
+]
+},
+{
+"name": "Jack Dorsey",
+"who": "Co-founder of Twitter and Block (Square)",
+"as_of": "2019",
+"summary": "Described a spartan routine on a 2019 Ben Greenfield podcast, then clarified that press coverage overstated parts of it. Nothing more recent was found, so treat this as a 2019 snapshot.",
+"items": [
+{
+"category": "diet",
+"item": "One meal a day (dinner)",
+"detail": "Later clarified: 'I eat seven meals every week, just dinner'; protein with salad or vegetables",
+"status": "unknown",
+"confidence": "self-stated",
+"source_url": "https://uk.news.yahoo.com/twitter-ceo-jack-dorsey-clarifies-151452447.html"
+},
+{
+"category": "diet",
+"item": "Weekend fasting",
+"detail": "Reported from the 2019 podcast; his later 'seven meals every week' remark suggests it was not routine",
+"status": "unknown",
+"confidence": "reported",
+"source_url": "https://www.rollingstone.com/culture/culture-features/jack-dorsey-diet-intermittent-fasting-820185"
+},
+{
+"category": "therapy/device",
+"item": "Sauna and ice bath cycles",
+"detail": "About 15 min barrel sauna then about 3 min cold, repeated; later said he does not do it every day",
+"status": "unknown",
+"confidence": "self-stated",
+"source_url": "https://uk.news.yahoo.com/twitter-ceo-jack-dorsey-clarifies-151452447.html"
+},
+{
+"category": "other",
+"item": "Meditation",
+"detail": "Aims for an hour morning and evening",
+"status": "unknown",
+"confidence": "reported",
+"source_url": "https://www.yahoo.com/news/eating-just-1-meal-day-050334033.html"
+},
+{
+"category": "exercise",
+"item": "Walking to work",
+"detail": "About 5 miles",
+"status": "unknown",
+"confidence": "reported",
+"source_url": "https://www.yahoo.com/news/eating-just-1-meal-day-050334033.html"
+}
+],
+"investments": "",
+"sources": [
+{
+"title": "Yahoo: Dorsey clarifies his routines",
+"url": "https://uk.news.yahoo.com/twitter-ceo-jack-dorsey-clarifies-151452447.html"
+},
+{
+"title": "Rolling Stone 2019",
+"url": "https://www.rollingstone.com/culture/culture-features/jack-dorsey-diet-intermittent-fasting-820185"
+},
+{
+"title": "Quartz 2019",
+"url": "https://qz.com/quartzy/1590703/jack-dorseys-health-routine-has-twitter-worried"
+}
+]
+},
+{
+"name": "Tony Robbins",
+"who": "Motivational speaker, author and investor; co-author of Life Force with Peter Diamandis",
+"as_of": "2024",
+"summary": "Describes a routine built on hot/cold exposure and recovery technology. He credits stem cell treatment for a shoulder injury with sparking his interest in regenerative medicine. Most accounts are from 2019-2024 press and his own site.",
+"items": [
+{
+"category": "therapy/device",
+"item": "Morning cold plunge",
+"detail": "57F pool every morning",
+"status": "current",
+"confidence": "self-stated",
+"source_url": "https://www.tonyrobbins.com/blog/the-power-of-cold-water"
+},
+{
+"category": "therapy/device",
+"item": "Sauna before the plunge",
+"detail": "About 5 min in a very hot dry sauna after a workout, then cold plunge",
+"status": "current",
+"confidence": "reported",
+"source_url": "https://finance.yahoo.com/news/tony-robbins-swears-starting-day-181657541.html"
+},
+{
+"category": "therapy/device",
+"item": "Whole-body cryotherapy",
+"detail": "A few times a week for 3 min",
+"status": "unknown",
+"confidence": "reported",
+"source_url": "https://www.cnbc.com/2019/04/05/health-and-wellness-treatments-tony-robbins-uses-for-high-energy.html"
+},
+{
+"category": "therapy/device",
+"item": "Hyperbaric oxygen",
+"detail": "Said 'I also do hyperbaric oxygen'",
+"status": "unknown",
+"confidence": "self-stated",
+"source_url": "https://www.foundmyfitness.com/episodes/robbins-diamandis"
+},
+{
+"category": "therapy/device",
+"item": "Stem cell therapy",
+"detail": "For a torn rotator cuff; clinic-affiliated sources say it was in Panama",
+"status": "unknown",
+"confidence": "self-stated",
+"source_url": "https://www.foundmyfitness.com/episodes/robbins-diamandis"
+},
+{
+"category": "therapy/device",
+"item": "PEMF (pulsed electromagnetic field)",
+"detail": "",
+"status": "unknown",
+"confidence": "self-stated",
+"source_url": "https://www.foundmyfitness.com/episodes/robbins-diamandis"
+},
+{
+"category": "other",
+"item": "'Priming' breathing/meditation",
+"detail": "About 10-20 min each morning",
+"status": "current",
+"confidence": "self-stated",
+"source_url": "https://www.tonyrobbins.com/blog/whats-your-morning-ritual"
+}
+],
+"investments": "",
+"sources": [
+{
+"title": "FoundMyFitness #71: Diamandis and Robbins",
+"url": "https://www.foundmyfitness.com/episodes/robbins-diamandis"
+},
+{
+"title": "CNBC 2019: 3 biohacks",
+"url": "https://www.cnbc.com/2019/04/05/health-and-wellness-treatments-tony-robbins-uses-for-high-energy.html"
+},
+{
+"title": "Yahoo Finance / Business Insider",
+"url": "https://finance.yahoo.com/news/tony-robbins-swears-starting-day-181657541.html"
+},
+{
+"title": "tonyrobbins.com: the power of cold water",
+"url": "https://www.tonyrobbins.com/blog/the-power-of-cold-water"
+}
+]
+},
+{
+"name": "Ray Kurzweil",
+"who": "Inventor, futurist, Google AI researcher; author of The Singularity Is Nearer",
+"as_of": "2015",
+"summary": "Has for decades described a very large supplement regimen aimed at staying healthy until medical technology catches up. His stated pill count has fallen over time. I could not find a verifiable 2024-2026 figure, so this entry is dated.",
+"items": [
+{
+"category": "supplement",
+"item": "High-volume daily supplements",
+"detail": "About 250/day (2005), about 150/day (2011-2012), about 100/day by 2015; said more bioavailable forms let him cut the count",
+"status": "unknown",
+"confidence": "self-stated",
+"source_url": "https://www.entrepreneur.com/article/245074"
+},
+{
+"category": "supplement",
+"item": "150 pills a day",
+"detail": "PBS NewsHour, 2012",
+"status": "unknown",
+"confidence": "self-stated",
+"source_url": "https://www.pbs.org/newshour/show/ray-kurweil-s-immortality-cocktail"
+},
+{
+"category": "testing",
+"item": "Regular tracking of health measures",
+"detail": "About 50 measures monitored (2005 account)",
+"status": "unknown",
+"confidence": "reported",
+"source_url": "https://www.lifeextension.com/magazine/2005/9/report_kurzweil"
+}
+],
+"investments": "",
+"sources": [
+{
+"title": "Entrepreneur 2015 (citing the Financial Times)",
+"url": "https://www.entrepreneur.com/article/245074"
+},
+{
+"title": "PBS NewsHour 2012",
+"url": "https://www.pbs.org/newshour/show/ray-kurweil-s-immortality-cocktail"
+},
+{
+"title": "Life Extension Magazine 2005",
+"url": "https://www.lifeextension.com/magazine/2005/9/report_kurzweil"
+}
+]
+},
+{
+"name": "Joe Rogan",
+"who": "Podcaster (The Joe Rogan Experience), comedian, UFC commentator",
+"as_of": "2025",
+"summary": "Has spoken on his podcast for over a decade about using testosterone replacement, and regularly describes sauna plus cold plunge. Most detailed write-ups are fitness blogs, so only the best-attributed items are included.",
+"items": [
+{
+"category": "hormone",
+"item": "Testosterone replacement therapy",
+"detail": "Quoted: 'I take testosterone replacement'; described a weekly shot in 2013-2014",
+"status": "current",
+"confidence": "reported",
+"source_url": "https://www.wbur.org/onpoint/2025/02/19/testosterone-therapy-hormone-men-influencer"
+},
+{
+"category": "hormone",
+"item": "Human growth hormone",
+"detail": "Secondary sources only; doses conflict",
+"status": "unknown",
+"confidence": "reported",
+"source_url": "https://www.bjjee.com/articles/joe-rogan-explains-his-trt-growth-hormone-vitamin-fueled-lifestyle/"
+},
+{
+"category": "therapy/device",
+"item": "Sauna followed by cold plunge",
+"detail": "Quoted describing 20 min in a hot sauna then 2 min cold; does it after cardio",
+"status": "current",
+"confidence": "reported",
+"source_url": "https://essentiallysports.com/ufc-mma-news-i-do-it-right-after-cardio-55-year-old-ripped-joe-rogan-finally-reveals-the-secret-routine-for-his-fitness-the-joe-rogan-experience"
+}
+],
+"investments": "",
+"sources": [
+{
+"title": "WBUR On Point 2025: The truth about testosterone therapy",
+"url": "https://www.wbur.org/onpoint/2025/02/19/testosterone-therapy-hormone-men-influencer"
+},
+{
+"title": "BJJEE: Rogan explains TRT and growth hormone",
+"url": "https://www.bjjee.com/articles/joe-rogan-explains-his-trt-growth-hormone-vitamin-fueled-lifestyle/"
+}
+]
+},
+{
+"name": "Jeff Bezos",
+"who": "Amazon founder",
+"as_of": "2022",
+"summary": "No sourced personal longevity protocol was found. His involvement is as a reported investor; the stake has not been officially confirmed.",
+"items": [],
+"investments": "Reported investor in Altos Labs (cell rejuvenation), alongside Yuri Milner; Altos announced US$3B in funding in early 2022",
+"sources": [
+{
+"title": "MIT Technology Review 2021: Altos Labs",
+"url": "https://www.technologyreview.com/2021/09/04/1034364/altos-labs-silicon-valleys-jeff-bezos-milner-bet-living-forever/"
+},
+{
+"title": "CBS News: Bezos and Altos Labs",
+"url": "https://www.cbsnews.com/news/jeff-bezos-altos-labs-startup-trying-to-extend-human-life-reprogramming-stem-cells/"
+}
+]
+},
+{
+"name": "Larry Ellison",
+"who": "Oracle co-founder",
+"as_of": "2016",
+"summary": "No sourced personal longevity protocol was found. His involvement is philanthropic funding of aging research, which his foundation stopped accepting new applications for in 2013.",
+"items": [],
+"investments": "Ellison Medical Foundation: nearly US$430M in grants since 1997, mostly to aging research; closed to new aging applications in 2013. Later gave US$200M to USC for a medical institute",
+"sources": [
+{
+"title": "Wikipedia: Ellison Medical Foundation",
+"url": "https://en.wikipedia.org/wiki/Ellison_Medical_Foundation"
+},
+{
+"title": "VentureBeat 2013: foundation cuts anti-aging funding",
+"url": "https://venturebeat.com/2013/12/19/larry-ellisons-foundation-cuts-funding-for-anti-aging-research/"
+},
+{
+"title": "Philanthropy Roundtable: Ellison fights aging, then cancer",
+"url": "https://www.philanthropyroundtable.org/almanac/ellison-fights-aging-then-cancer/"
+}
+]
+},
+{
+"name": "Sergey Brin",
+"who": "Google co-founder",
+"as_of": "2023",
+"summary": "No sourced personal longevity protocol was found. His involvement is through Alphabet's Calico, and his interest is reported to be driven partly by a genetic predisposition to Parkinson's disease.",
+"items": [],
+"investments": "Calico (launched by Google in 2013 under Larry Page, with Brin's support)",
+"sources": [
+{
+"title": "Yahoo: tech billionaires trying to hack longevity",
+"url": "https://ca.news.yahoo.com/tech-billionaires-trying-hack-longevity-161807003.html"
+},
+{
+"title": "VnExpress: billionaires vs. time",
+"url": "https://e.vnexpress.net/news/tech/personalities/billionaires-vs-time-the-tech-moguls-pouring-fortunes-into-longevity-research-4955045.html"
+}
+]
+}
+],
+"threads": [
+{
+"practice": "Metformin (ever used; several have since stopped or changed)",
+"people": [
+"Bryan Johnson (now cycled)",
+"Peter Diamandis",
+"David Sinclair (reported changing)",
+"Peter Attia (stopped)",
+"Dave Asprey (stopped)",
+"Sam Altman (reported)",
+"Peter Thiel (reported)"
+]
+},
+{
+"practice": "Rapamycin (ever used)",
+"people": [
+"Bryan Johnson (stopped 2024)",
+"Peter Diamandis (current)",
+"Peter Attia (status unknown)",
+"Dave Asprey (stopped)"
+]
+},
+{
+"practice": "NAD precursors (NMN/NR)",
+"people": [
+"Bryan Johnson",
+"Peter Diamandis",
+"David Sinclair",
+"Mark Hyman"
+]
+},
+{
+"practice": "Sauna / heat exposure",
+"people": [
+"Bryan Johnson",
+"Mark Hyman",
+"Jack Dorsey",
+"Tony Robbins",
+"Joe Rogan"
+]
+},
+{
+"practice": "Cold plunge / ice bath",
+"people": [
+"Jack Dorsey",
+"Tony Robbins",
+"Joe Rogan",
+"Mark Hyman (inconsistent)"
+]
+},
+{
+"practice": "Testosterone therapy",
+"people": [
+"Peter Diamandis",
+"Dave Asprey",
+"Andrew Huberman",
+"Joe Rogan"
+]
+},
+{
+"practice": "Fasting or restricted eating window",
+"people": [
+"Bryan Johnson",
+"Peter Diamandis",
+"Mark Hyman",
+"Jack Dorsey",
+"Tim Ferriss (reported)"
+]
+},
+{
+"practice": "Magnesium",
+"people": [
+"Peter Diamandis",
+"Mark Hyman",
+"Tim Ferriss",
+"Andrew Huberman"
+]
+},
+{
+"practice": "Creatine",
+"people": [
+"Bryan Johnson",
+"Peter Diamandis",
+"Tim Ferriss"
+]
+},
+{
+"practice": "Structured strength and/or zone 2 training",
+"people": [
+"Bryan Johnson",
+"Peter Attia",
+"Mark Hyman"
+]
+},
+{
+"practice": "Stem cell therapy",
+"people": [
+"Tony Robbins",
+"Mark Hyman",
+"Bryan Johnson (listed)",
+"Dave Asprey (reported)"
+]
+},
+{
+"practice": "Low-sugar / low-carb diet",
+"people": [
+"Peter Diamandis",
+"Peter Thiel",
+"Tim Ferriss"
+]
+},
+{
+"practice": "Hyperbaric oxygen",
+"people": [
+"Bryan Johnson",
+"Tony Robbins"
+]
+},
+{
+"practice": "Plasma exchange",
+"people": [
+"Peter Diamandis",
+"Mark Hyman"
+]
+}
+]
+}

@@ -1,0 +1,38 @@
+name: Longevity Radar snapshot
+
+on:
+  schedule:
+    - cron: "41 4 * * 1"     # Mondays 04:41 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: longevity-radar-snapshot
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: longevity-radar
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Rebuild offline snapshot from Europe PMC
+        run: python tools/build_snapshot.py
+
+      - name: Commit snapshot
+        run: |
+          git config user.name "longevity-radar[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/snapshot.json
+          git diff --cached --quiet || git commit -m "Longevity Radar snapshot $(date -u +%F)"
+          git pull --rebase
+          git push
