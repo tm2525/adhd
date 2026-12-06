@@ -1,0 +1,1266 @@
+{
+"reviewed": "2026-12-03",
+"items": [
+{
+"name": "Aerobic exercise / cardiorespiratory fitness (VO2max)",
+"category": "lifestyle",
+"evidence_grade": "A",
+"direction": "benefit",
+"bottom_line": "Higher aerobic fitness and regular physical activity are among the strongest and most consistent predictors of lower all-cause mortality, and a 2025 phase 3 RCT showed exercise improves survival after colon cancer.",
+"evidence_summary": "Cleveland Clinic cohort (Mandsager 2018; n=122,007 treadmill tests, median 8.4 y): mortality fell stepwise with fitness, elite vs low adjusted HR 0.20, no upper limit of benefit. This is observational (reverse causation and confounding possible). RCT support on hard outcomes: CHALLENGE (n=889, resected colon cancer) structured exercise gave disease-free survival HR 0.72 and overall survival HR 0.63 at median 7.9 y.",
+"typical_protocol": "Guidelines and cohorts: 150-300 min/week moderate or 75-150 min/week vigorous activity. CHALLENGE: 3-year coached programme targeting an extra ~10 MET-h/week (roughly 3-4 brisk 45-60 min walks).",
+"risks": "Musculoskeletal injury (18.5% vs 11.5% in CHALLENGE); rare cardiac events during vigorous exertion in people with undiagnosed heart disease.",
+"latest": "June 2025: CHALLENGE trial (NEJM) gave the first phase 3 randomized evidence that structured exercise improves survival in a cancer population.",
+"key_refs": [
+{
+"title": "Association of Cardiorespiratory Fitness With Long-term Mortality Among Adults Undergoing Exercise Treadmill Testing",
+"journal_year": "JAMA Netw Open 2018",
+"url": "https://pubmed.ncbi.nlm.nih.gov/30646252/"
+},
+{
+"title": "Structured Exercise after Adjuvant Chemotherapy for Colon Cancer (CHALLENGE)",
+"journal_year": "N Engl J Med 2025",
+"url": "https://pubmed.ncbi.nlm.nih.gov/40450658/"
+}
+]
+},
+{
+"name": "Resistance training / muscle strength",
+"category": "lifestyle",
+"evidence_grade": "A",
+"direction": "benefit",
+"bottom_line": "Muscle-strengthening activity is consistently linked to 10-17% lower mortality and RCTs show it improves strength and physical function in older adults.",
+"evidence_summary": "Meta-analysis of 16 prospective cohorts (Momma 2022): muscle-strengthening activity associated with 10-17% lower all-cause mortality, CVD, total cancer and diabetes, with maximal benefit around 30-60 min/week and a J-shaped curve (benefit at higher volumes unclear). Combining with aerobic activity gave the lowest risk. Mortality evidence is observational; RCT evidence is for strength, function and falls rather than death.",
+"typical_protocol": "About 2 sessions/week covering major muscle groups; cohort optimum ~30-60 min/week.",
+"risks": "Injury with poor technique or excessive load; transient blood-pressure rise with heavy lifting.",
+"latest": "",
+"key_refs": [
+{
+"title": "Muscle-strengthening activities are associated with lower risk and mortality in major non-communicable diseases: systematic review and meta-analysis of cohort studies",
+"journal_year": "Br J Sports Med 2022",
+"url": "https://pubmed.ncbi.nlm.nih.gov/35228201/"
+}
+]
+},
+{
+"name": "Sleep duration and regularity",
+"category": "lifestyle",
+"evidence_grade": "B",
+"direction": "benefit",
+"bottom_line": "Regular sleep timing and roughly 7-8 hours are associated with lower mortality, but the evidence is observational and causality is unproven.",
+"evidence_summary": "UK Biobank accelerometer cohort (Windred 2024; n=60,977, 1,859 deaths): the four more regular Sleep Regularity Index quintiles had 20-48% lower all-cause mortality than the least regular, and regularity predicted mortality better than duration. Short and long sleep both associate with higher mortality (U-shape), and long sleep likely partly reflects illness. No RCT has shown that changing sleep reduces hard outcomes.",
+"typical_protocol": "Observational optimum ~7-8 h/night with consistent bed and wake times; no trial-defined protocol.",
+"risks": "Minimal; sleep-tracking anxiety (orthosomnia) and sedative-hypnotic harms if drugs are used to chase targets.",
+"latest": "",
+"key_refs": [
+{
+"title": "Sleep regularity is a stronger predictor of mortality risk than sleep duration: a prospective cohort study",
+"journal_year": "Sleep 2024",
+"url": "https://pubmed.ncbi.nlm.nih.gov/37738616/"
+}
+]
+},
+{
+"name": "Mediterranean-style diet",
+"category": "lifestyle",
+"evidence_grade": "A",
+"direction": "benefit",
+"bottom_line": "A Mediterranean diet reduced major cardiovascular events by about 30% in a large randomized trial of high-risk adults.",
+"evidence_summary": "PREDIMED (n=7,447, Spain, median 4.8 y): HR for MI/stroke/CV death 0.69 with extra-virgin olive oil and 0.72 with nuts versus low-fat advice. The 2013 paper was retracted and republished in 2018 after randomization irregularities at some sites; results held in sensitivity analyses. Absolute event rates were low (3.4-4.4%) and total mortality was not significantly reduced. Large cohorts are concordant.",
+"typical_protocol": "PREDIMED: Mediterranean diet plus ~1 litre/week extra-virgin olive oil per household or 30 g/day mixed nuts; no calorie restriction.",
+"risks": "Essentially none; calorie density of oil and nuts if weight control is a goal.",
+"latest": "",
+"key_refs": [
+{
+"title": "Primary Prevention of Cardiovascular Disease with a Mediterranean Diet Supplemented with Extra-Virgin Olive Oil or Nuts",
+"journal_year": "N Engl J Med 2018",
+"url": "https://pubmed.ncbi.nlm.nih.gov/29897866/"
+}
+]
+},
+{
+"name": "Caloric restriction (CALERIE)",
+"category": "lifestyle",
+"evidence_grade": "B",
+"direction": "benefit",
+"bottom_line": "Two years of moderate caloric restriction in non-obese adults improved cardiometabolic markers and slightly slowed one epigenetic pace-of-aging measure, with no data on lifespan or disease.",
+"evidence_summary": "CALERIE phase 2 randomized 220 non-obese adults to a 25% restriction target (achieved roughly 12%) or ad libitum diet for 2 years. A post hoc analysis found slower DunedinPACE but no significant change in PhenoAge or GrimAge; effect sizes were small. Lifespan extension is established in rodents and mixed in primates; human hard-outcome data do not exist.",
+"typical_protocol": "CALERIE: 25% calorie reduction target for 24 months with intensive dietitian support (average achieved ~12%).",
+"risks": "Loss of lean mass and bone density, cold intolerance, reduced libido; risk of under-nutrition or disordered eating, especially in older or lean people.",
+"latest": "",
+"key_refs": [
+{
+"title": "Effect of long-term caloric restriction on DNA methylation measures of biological aging in healthy adults from the CALERIE trial",
+"journal_year": "Nat Aging 2023",
+"url": "https://pubmed.ncbi.nlm.nih.gov/37118425/"
+}
+]
+},
+{
+"name": "Intermittent fasting / time-restricted eating",
+"category": "lifestyle",
+"evidence_grade": "B",
+"direction": "mixed",
+"bottom_line": "Time-restricted eating produces modest weight loss mainly by reducing calories and has not been shown to outperform ordinary calorie restriction or to affect longevity.",
+"evidence_summary": "A 12-month RCT in 139 adults with obesity (Liu, NEJM 2022) found 8-hour eating plus calorie restriction no better than calorie restriction alone (-8.0 vs -6.3 kg, P=0.11) for weight, fat or metabolic risk factors. A 2024 meta-analysis of 26 trials versus unrestricted diets found about 1.6 kg weight loss and small lipid/insulin improvements. No human data on mortality or age-related disease.",
+"typical_protocol": "Trials typically used 8-10 hour daily eating windows (e.g. 08:00-16:00) for 8 weeks to 12 months; alternate-day and 5:2 regimens also studied.",
+"risks": "Lean-mass loss if protein is inadequate; unsuitable for people with eating disorders, pregnancy, or on glucose-lowering drugs without supervision.",
+"latest": "",
+"key_refs": [
+{
+"title": "Calorie Restriction with or without Time-Restricted Eating in Weight Loss",
+"journal_year": "N Engl J Med 2022",
+"url": "https://pubmed.ncbi.nlm.nih.gov/35443107/"
+},
+{
+"title": "The Effect of Time-Restricted Eating on Cardiometabolic Risk Factors: A Systematic Review and Meta-Analysis",
+"journal_year": "Nutrients 2024",
+"url": "https://pubmed.ncbi.nlm.nih.gov/39519533/"
+}
+]
+},
+{
+"name": "Protein intake in older adults",
+"category": "lifestyle",
+"evidence_grade": "B",
+"direction": "benefit",
+"bottom_line": "Protein intakes above the RDA (about 1.0-1.2 g/kg/day, up to ~1.6 g/kg/day with resistance training) help preserve muscle in older adults, with no hard-outcome trials.",
+"evidence_summary": "Meta-analysis of 49 RCTs (n=1,863; Morton 2018): protein supplementation added modestly to resistance-training gains in strength and fat-free mass (+0.30 kg), with no further gain above ~1.6 g/kg/day and smaller effects with increasing age. The PROT-AGE expert consensus recommends at least 1.0-1.2 g/kg/day for adults over 65. Evidence is for muscle surrogates; effects on falls, disability or mortality are unproven.",
+"typical_protocol": "PROT-AGE: 1.0-1.2 g/kg/day; 1.2-1.5 g/kg/day with illness or exercise. Trials: supplements bringing total intake to ~1.6 g/kg/day alongside resistance training.",
+"risks": "Generally safe; people with advanced chronic kidney disease (eGFR below 30, not on dialysis) may need to limit protein.",
+"latest": "",
+"key_refs": [
+{
+"title": "A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults",
+"journal_year": "Br J Sports Med 2018",
+"url": "https://pubmed.ncbi.nlm.nih.gov/28698222/"
+},
+{
+"title": "Evidence-based recommendations for optimal dietary protein intake in older people: a position paper from the PROT-AGE Study Group",
+"journal_year": "J Am Med Dir Assoc 2013",
+"url": "https://pubmed.ncbi.nlm.nih.gov/23867520/"
+}
+]
+},
+{
+"name": "Sauna bathing",
+"category": "lifestyle",
+"evidence_grade": "B",
+"direction": "benefit",
+"bottom_line": "Frequent Finnish sauna use is associated with markedly lower cardiovascular and all-cause mortality in one well-known cohort, but this is observational and largely from a single population.",
+"evidence_summary": "Kuopio cohort (Laukkanen 2015; n=2,315 Finnish men, median 20.7 y): sauna 4-7 times/week versus once/week had sudden cardiac death HR 0.37, with similar dose-response for fatal CHD, CVD and all-cause mortality (crude deaths 30.8% vs 49.1%). Confounding by health and socioeconomic status is likely, and results may not generalise beyond Finnish men. Small trials show short-term blood-pressure and vascular effects only.",
+"typical_protocol": "Cohort exposure: traditional dry Finnish sauna (~80 C), 2-7 sessions/week, about 11-20+ minutes per session.",
+"risks": "Hypotension, dehydration and fainting, especially with alcohol; caution in unstable heart disease and pregnancy.",
+"latest": "",
+"key_refs": [
+{
+"title": "Association between sauna bathing and fatal cardiovascular and all-cause mortality events",
+"journal_year": "JAMA Intern Med 2015",
+"url": "https://pubmed.ncbi.nlm.nih.gov/25705824/"
+}
+]
+},
+{
+"name": "Cold exposure (cold-water immersion, cold showers)",
+"category": "lifestyle",
+"evidence_grade": "C",
+"direction": "unknown",
+"bottom_line": "Cold-water immersion has small, short-lived effects on stress and wellbeing in a handful of trials and no evidence for longevity.",
+"evidence_summary": "A 2025 systematic review and meta-analysis (11 studies, n=3,177) found an acute rise in inflammation markers, reduced stress only at 12 hours, no immediate immune effect, and narrative signals for sleep and quality of life; one cold-shower trial reported 29% fewer sickness-absence days. Trials are few, small and heterogeneous, and none measures disease or mortality.",
+"typical_protocol": "Studies used water at 7-15 C for 30 seconds to 2 hours; the cold-shower trial used 30-90 seconds at the end of a daily shower.",
+"risks": "Cold shock, arrhythmia and drowning risk in open water; may blunt strength-training adaptations if used right after resistance exercise.",
+"latest": "January 2025: first meta-analysis in healthy adults (PLoS One) concluded effects are time-dependent and the evidence base is weak.",
+"key_refs": [
+{
+"title": "Effects of cold-water immersion on health and wellbeing: A systematic review and meta-analysis",
+"journal_year": "PLoS One 2025",
+"url": "https://pubmed.ncbi.nlm.nih.gov/39879231/"
+}
+]
+},
+{
+"name": "Alcohol reduction",
+"category": "lifestyle",
+"evidence_grade": "B",
+"direction": "benefit",
+"bottom_line": "Bias-corrected analyses show no mortality benefit from light drinking and clearly higher risk at heavier intake, so drinking less is the safer direction.",
+"evidence_summary": "Meta-analysis of 107 cohorts (4.8 million participants; Zhao 2023): after adjusting for former-drinker and abstainer biases, low-volume drinking (1.3-24 g/day) was not significantly protective (RR 0.93, P=0.07), and risk rose significantly at 45+ g/day (RR 1.19) and 65+ g/day (RR 1.35), with harm starting at lower levels in women. Evidence is observational; no long-term RCT of alcohol reduction on mortality exists.",
+"typical_protocol": "No trial protocol; the data imply less is better, with clear excess risk above roughly 3 standard drinks/day (lower for women).",
+"risks": "None from reduction, except that dependent drinkers need medically supervised withdrawal.",
+"latest": "",
+"key_refs": [
+{
+"title": "Association Between Daily Alcohol Intake and Risk of All-Cause Mortality: A Systematic Review and Meta-analyses",
+"journal_year": "JAMA Netw Open 2023",
+"url": "https://pubmed.ncbi.nlm.nih.gov/37000449/"
+}
+]
+},
+{
+"name": "Smoking cessation",
+"category": "lifestyle",
+"evidence_grade": "A",
+"direction": "benefit",
+"bottom_line": "Stopping smoking is the single largest modifiable gain in life expectancy, recovering up to about 10 years if done before age 40.",
+"evidence_summary": "US National Health Interview Survey cohort (Jha 2013; about 202,000 adults): current smokers had roughly 3-fold mortality and lost more than 10 years of life versus never-smokers. Quitting at ages 25-34, 35-44 and 45-54 gained about 10, 9 and 6 years; quitting before 40 removed about 90% of the excess risk. Evidence is observational but extremely consistent, dose-dependent and causal by all standard criteria.",
+"typical_protocol": "Cessation trials use behavioural support plus varenicline, combination nicotine replacement or bupropion.",
+"risks": "Temporary withdrawal symptoms and modest weight gain.",
+"latest": "",
+"key_refs": [
+{
+"title": "21st-century hazards of smoking and benefits of cessation in the United States",
+"journal_year": "N Engl J Med 2013",
+"url": "https://pubmed.ncbi.nlm.nih.gov/23343063/"
+}
+]
+},
+{
+"name": "Social connection",
+"category": "lifestyle",
+"evidence_grade": "B",
+"direction": "benefit",
+"bottom_line": "Strong social relationships are associated with about 50% greater odds of survival, an effect size comparable to major risk factors, but intervention trials on mortality are lacking.",
+"evidence_summary": "Meta-analysis of 148 prospective studies (n=308,849; Holt-Lunstad 2010): OR for survival 1.50 with stronger social relationships, rising to 1.91 for complex measures of social integration, consistent across age, sex and cause of death. Reverse causation (illness reducing social contact) and residual confounding cannot be excluded, and no RCT shows that increasing social contact extends life.",
+"typical_protocol": "No standard protocol; exposures were marital status, network size, social integration and perceived support.",
+"risks": "None meaningful.",
+"latest": "",
+"key_refs": [
+{
+"title": "Social relationships and mortality risk: a meta-analytic review",
+"journal_year": "PLoS Med 2010",
+"url": "https://pubmed.ncbi.nlm.nih.gov/20668659/"
+}
+]
+},
+{
+"name": "Blood-pressure control (SPRINT)",
+"category": "lifestyle",
+"evidence_grade": "A",
+"direction": "benefit",
+"bottom_line": "In higher-risk adults, treating systolic blood pressure to below 120 rather than below 140 mmHg cut cardiovascular events by about 27% and deaths by about 25%.",
+"evidence_summary": "SPRINT (n=9,361, age 50+, high CV risk, no diabetes or prior stroke; median 3.33 y): primary outcome HR 0.73 and all-cause mortality HR 0.75 with intensive treatment. The SPRINT MIND substudy reported less mild cognitive impairment. Serious hypotension, syncope, electrolyte abnormalities and acute kidney injury were more frequent; blood pressure was measured by unattended automated devices, which read lower than typical office readings.",
+"typical_protocol": "SPRINT: target systolic below 120 mmHg, averaging about 3 antihypertensive drugs (chlorthalidone, amlodipine, ACE inhibitor/ARB most used), alongside diet and exercise advice.",
+"risks": "Hypotension, syncope, electrolyte disturbance and acute kidney injury; caution in frail older adults.",
+"latest": "",
+"key_refs": [
+{
+"title": "Final Report of a Trial of Intensive versus Standard Blood-Pressure Control",
+"journal_year": "N Engl J Med 2021",
+"url": "https://pubmed.ncbi.nlm.nih.gov/34010531/"
+}
+]
+},
+{
+"name": "Lipid lowering (statins / LDL-C / ApoB)",
+"category": "drug",
+"evidence_grade": "A",
+"direction": "benefit",
+"bottom_line": "Each 1 mmol/L reduction in LDL cholesterol with statins lowers major vascular events by about 22% and all-cause mortality by about 10%.",
+"evidence_summary": "CTT individual-participant meta-analysis (26 RCTs, about 170,000 participants): rate ratio 0.78 for major vascular events and 0.90 for all-cause mortality per 1.0 mmol/L LDL reduction, with no lower threshold and no excess cancer or non-vascular death. Ezetimibe and PCSK9-inhibitor outcome trials and Mendelian randomization support the same causal, cumulative-exposure relationship. Absolute benefit depends on baseline risk; evidence for very early treatment of low-risk young adults is extrapolated.",
+"typical_protocol": "Trials: moderate- to high-intensity statins (e.g. atorvastatin 10-80 mg, rosuvastatin 10-20 mg daily), adding ezetimibe or PCSK9 inhibitors to reach targets.",
+"risks": "Muscle symptoms (mostly not drug-caused in blinded trials), small increase in new-onset diabetes, rare myopathy.",
+"latest": "",
+"key_refs": [
+{
+"title": "Efficacy and safety of more intensive lowering of LDL cholesterol: a meta-analysis of data from 170,000 participants in 26 randomised trials",
+"journal_year": "Lancet 2010",
+"url": "https://pubmed.ncbi.nlm.nih.gov/21067804/"
+}
+]
+},
+{
+"name": "Vaccination (zoster, influenza, pneumococcal, RSV, COVID-19)",
+"category": "lifestyle",
+"evidence_grade": "A",
+"direction": "benefit",
+"bottom_line": "Adult vaccines have RCT-proven protection against their target infections, and natural experiments suggest shingles vaccination may also lower dementia risk, though that signal is debated.",
+"evidence_summary": "Grade A applies to prevention of the target diseases. For dementia, the Welsh regression-discontinuity study (Nature 2025) estimated a 3.5 percentage-point (about 20% relative) reduction in new dementia diagnoses over 7 years with live zoster vaccine, with replications in Australia and Ontario (2.0 points over 5.5 y). A US cohort linked the recombinant vaccine to 17% more diagnosis-free time versus the live vaccine. A 2026 critique (Kivimaki et al.) argues the implied vaccine effects outside Wales are implausibly large (over 100%) and that national dementia incidence did not fall. No RCT with a dementia endpoint exists.",
+"typical_protocol": "Natural experiments: single-dose live zoster vaccine (Zostavax) around age 70-79. Current practice uses 2-dose recombinant vaccine (Shingrix).",
+"risks": "Injection-site and short systemic reactions; rare Guillain-Barre syndrome reported with recombinant zoster and RSV vaccines.",
+"latest": "Late 2025 to 2026: Cell paper extended the Welsh findings to mild cognitive impairment and dementia deaths, Lancet Neurology published the Canadian natural experiment, and a 2026 quantification paper challenged the plausibility of the effect sizes.",
+"key_refs": [
+{
+"title": "A natural experiment on the effect of herpes zoster vaccination on dementia",
+"journal_year": "Nature 2025",
+"url": "https://pubmed.ncbi.nlm.nih.gov/40175543/"
+},
+{
+"title": "Herpes zoster vaccination and incident dementia in Canada: an analysis of natural experiments",
+"journal_year": "Lancet Neurol 2026",
+"url": "https://pubmed.ncbi.nlm.nih.gov/41579903/"
+},
+{
+"title": "The recombinant shingles vaccine is associated with lower risk of dementia",
+"journal_year": "Nat Med 2024",
+"url": "https://pubmed.ncbi.nlm.nih.gov/39053634/"
+},
+{
+"title": "Natural experiments of herpes zoster vaccination: Quantifying the implied vaccine effectiveness against dementia",
+"journal_year": "Brain Behav Immun 2026",
+"url": "https://pubmed.ncbi.nlm.nih.gov/42754179/"
+}
+]
+},
+{
+"name": "Multidomain lifestyle intervention (US POINTER / FINGER model)",
+"category": "lifestyle",
+"evidence_grade": "B",
+"direction": "benefit",
+"bottom_line": "A structured programme combining exercise, diet, cognitive training and risk-factor monitoring produced a small but significant cognitive advantage over self-guided advice in at-risk older adults.",
+"evidence_summary": "US POINTER (n=2,111, age 60-79, sedentary with risk factors; 2 years): global cognition improved in both arms, with the structured arm gaining 0.029 SD/year more (P=0.008). The 2026 imaging ancillary study (n=983) found no effect on amyloid, tau, hippocampal volume or white-matter lesions. The outcome is a cognitive test score, not dementia incidence, and both arms improved (practice effects).",
+"typical_protocol": "Structured arm: 38 facilitated team meetings over 2 years, aerobic exercise 4 days/week plus resistance and flexibility work, MIND diet, computerised cognitive training 3 times/week, regular health-metric review.",
+"risks": "Minimal; adverse events were fewer in the structured arm.",
+"latest": "July 2025: primary results in JAMA; 2026: imaging substudy in JAMA Neurology showed no change in brain biomarker trajectories.",
+"key_refs": [
+{
+"title": "Structured vs Self-Guided Multidomain Lifestyle Interventions for Global Cognitive Function: The US POINTER Randomized Clinical Trial",
+"journal_year": "JAMA 2025",
+"url": "https://pubmed.ncbi.nlm.nih.gov/40720610/"
+},
+{
+"title": "Brain Imaging Biomarkers and Cognitive Outcomes in a Multidomain Lifestyle Intervention: The POINTER Imaging Ancillary Study",
+"journal_year": "JAMA Neurol 2026",
+"url": "https://pubmed.ncbi.nlm.nih.gov/42008251/"
+}
+]
+},
+{
+"name": "Hearing-loss treatment (hearing aids)",
+"category": "lifestyle",
+"evidence_grade": "B",
+"direction": "mixed",
+"bottom_line": "Treating hearing loss did not slow cognitive decline overall in the one large RCT, but appeared to help a higher-risk subgroup.",
+"evidence_summary": "ACHIEVE (n=977, age 70-84 with untreated hearing loss; 3 years): no difference in global cognitive change in the primary analysis (difference 0.002 SD, P=0.96). A prespecified sensitivity analysis found a significant interaction, with benefit in the older, higher-risk ARIC-recruited participants and none in healthy volunteers. Observational studies link hearing loss to dementia; causality remains unsettled.",
+"typical_protocol": "ACHIEVE: audiologist-delivered counselling plus fitted hearing aids with follow-up every 6 months.",
+"risks": "Negligible; cost and device upkeep.",
+"latest": "",
+"key_refs": [
+{
+"title": "Hearing intervention versus health education control to reduce cognitive decline in older adults with hearing loss in the USA (ACHIEVE)",
+"journal_year": "Lancet 2023",
+"url": "https://pubmed.ncbi.nlm.nih.gov/37478886/"
+}
+]
+},
+{
+"name": "Rapamycin / sirolimus (and everolimus)",
+"category": "drug",
+"evidence_grade": "C",
+"direction": "unknown",
+"bottom_line": "The most reproducible lifespan-extending drug in mice has so far shown only small, inconsistent effects in small human trials, and one 2026 trial suggests it may blunt exercise gains.",
+"evidence_summary": "PEARL (48 weeks, 5 or 10 mg/week compounded rapamycin vs placebo): no change in the primary outcome of visceral fat; lean mass and pain improved only in women on 10 mg, in subgroup analyses of a small, commercially funded trial whose compounded product had about one-third the bioavailability of commercial sirolimus. A phase 2a trial of low-dose everolimus plus BEZ235 (n=264 older adults) reduced self-reported infections and improved influenza vaccine response; a later phase 3 of the related agent was reported not to meet its primary endpoint (not verified here). RAPA-EX-01 (n=40, age 65-85, 6 mg/week for 13 weeks) favoured placebo for chair-stand gains (significant per protocol) with more adverse events.",
+"typical_protocol": "Trials: sirolimus 5-10 mg (compounded) or 6 mg (commercial) once weekly for 13-48 weeks; everolimus 0.5 mg daily or 5 mg weekly for 6 weeks.",
+"risks": "Mouth ulcers, lipid and glucose elevations, impaired wound healing and infection risk; one possibly drug-related pneumonia in RAPA-EX-01. Long-term safety in healthy people is unknown.",
+"latest": "2026: RAPA-EX-01 RCT (J Cachexia Sarcopenia Muscle) found weekly sirolimus did not enhance and may have attenuated exercise adaptation in older adults; PEARL was published April 2025.",
+"key_refs": [
+{
+"title": "Influence of rapamycin on safety and healthspan metrics after one year: PEARL trial results",
+"journal_year": "Aging (Albany NY) 2025",
+"url": "https://pubmed.ncbi.nlm.nih.gov/40188830/"
+},
+{
+"title": "Exercise and Weekly Sirolimus (Rapamycin) in Older Adults: RAPA-EX-01 Randomised, Double-Blind, Placebo-Controlled Trial",
+"journal_year": "J Cachexia Sarcopenia Muscle 2026",
+"url": "https://pubmed.ncbi.nlm.nih.gov/41985884/"
+},
+{
+"title": "TORC1 inhibition enhances immune function and reduces infections in the elderly",
+"journal_year": "Sci Transl Med 2018",
+"url": "https://pubmed.ncbi.nlm.nih.gov/29997249/"
+},
+{
+"title": "Bench to bedside: is rapamycin headed for the docTOR?",
+"journal_year": "GeroScience 2026",
+"url": "https://pubmed.ncbi.nlm.nih.gov/42126807/"
+}
+]
+},
+{
+"name": "Metformin",
+"category": "drug",
+"evidence_grade": "C",
+"direction": "no_benefit",
+"bottom_line": "Metformin prevents diabetes in high-risk people but did not reduce mortality or cardiovascular events over 21 years of randomized follow-up, and the definitive aging trial (TAME) has not reported.",
+"evidence_summary": "Diabetes Prevention Program / Outcomes Study (n=3,234 with impaired glucose tolerance, median 21 y): metformin versus placebo HR 0.99 for all-cause mortality, 1.04 for cancer death and 1.03 for major cardiovascular events. Earlier observational claims that diabetics on metformin outlive non-diabetics have not held up in later analyses. Metformin did not extend lifespan in the NIA Interventions Testing Program mice, and small trials suggest it can blunt exercise adaptations.",
+"typical_protocol": "DPP: 850 mg twice daily. TAME design: 1,500 mg/day for about 6 years in roughly 3,000 non-diabetic adults aged 65-79.",
+"risks": "Gastrointestinal upset, vitamin B12 deficiency with long-term use; rare lactic acidosis in renal impairment.",
+"latest": "As of late 2026 no reliable source confirms that TAME is fully funded or enrolling; its status is unverified and no results exist.",
+"key_refs": [
+{
+"title": "Effect of Metformin and Lifestyle Interventions on Mortality in the Diabetes Prevention Program and Diabetes Prevention Program Outcomes Study",
+"journal_year": "Diabetes Care 2021",
+"url": "https://pubmed.ncbi.nlm.nih.gov/34697033/"
+},
+{
+"title": "Effects of Long-term Metformin and Lifestyle Interventions on Cardiovascular Events in the Diabetes Prevention Program and Its Outcome Study",
+"journal_year": "Circulation 2022",
+"url": "https://pubmed.ncbi.nlm.nih.gov/35603600/"
+}
+]
+},
+{
+"name": "SGLT2 inhibitors",
+"category": "drug",
+"evidence_grade": "A",
+"direction": "benefit",
+"bottom_line": "SGLT2 inhibitors reduce kidney failure, heart-failure hospitalisation and cardiovascular death in people with diabetes, heart failure or kidney disease, with no outcome data in healthy people.",
+"evidence_summary": "Collaborative meta-analysis of 13 large placebo-controlled trials (n=90,409, 17% without diabetes): kidney disease progression RR 0.63, cardiovascular death or heart-failure hospitalisation RR 0.77, cardiovascular death RR 0.86, with similar effects with and without diabetes. Grade A applies only to these disease populations. Canagliflozin extended lifespan in male mice in the NIA Interventions Testing Program; human aging evidence is limited to biomarkers.",
+"typical_protocol": "Outcome trials: empagliflozin 10 mg, dapagliflozin 10 mg or canagliflozin 100 mg once daily.",
+"risks": "Genital fungal infections, volume depletion, rare euglycaemic ketoacidosis.",
+"latest": "2025: a 26-week RCT of henagliflozin in 150 people with type 2 diabetes (Cell Reports Medicine) reported longer leukocyte telomere length versus placebo, a surrogate finding only.",
+"key_refs": [
+{
+"title": "Impact of diabetes on the effects of sodium glucose co-transporter-2 inhibitors on kidney outcomes: collaborative meta-analysis of large placebo-controlled trials",
+"journal_year": "Lancet 2022",
+"url": "https://pubmed.ncbi.nlm.nih.gov/36351458/"
+},
+{
+"title": "Effect of henagliflozin on aging biomarkers in patients with type 2 diabetes: A multicenter, randomized, double-blind, placebo-controlled study",
+"journal_year": "Cell Rep Med 2025",
+"url": "https://pubmed.ncbi.nlm.nih.gov/40912255/"
+}
+]
+},
+{
+"name": "GLP-1 receptor agonists (semaglutide and related)",
+"category": "drug",
+"evidence_grade": "A",
+"direction": "benefit",
+"bottom_line": "Semaglutide cuts cardiovascular events by about 20% in people with obesity and established cardiovascular disease, but failed to slow Alzheimer's disease and is untested for longevity in healthy lean adults.",
+"evidence_summary": "SELECT (n=17,604, BMI 27+ with cardiovascular disease, no diabetes; mean 39.8 months): MACE HR 0.80; discontinuation for adverse events 16.6% vs 8.2%. Grade A applies to obesity/diabetes with cardiometabolic disease. evoke and evoke+ (n=3,808 early Alzheimer's disease, oral semaglutide 14 mg, 104 weeks) showed no effect on CDR-SB (differences -0.08 and 0.10), contradicting observational dementia signals. A post hoc analysis of a small RCT in HIV lipohypertrophy (preprint, n=84) reported slower epigenetic clocks.",
+"typical_protocol": "SELECT: semaglutide 2.4 mg subcutaneously once weekly. evoke: oral semaglutide up to 14 mg daily.",
+"risks": "Nausea, vomiting, gallbladder disease, pancreatitis signal; loss of lean mass with rapid weight loss and weight regain on stopping.",
+"latest": "November 2025 topline, published in Lancet 2026: evoke and evoke+ found oral semaglutide did not slow early Alzheimer's disease, and both trials were discontinued.",
+"key_refs": [
+{
+"title": "Semaglutide and Cardiovascular Outcomes in Obesity without Diabetes (SELECT)",
+"journal_year": "N Engl J Med 2023",
+"url": "https://pubmed.ncbi.nlm.nih.gov/37952131/"
+},
+{
+"title": "Efficacy and safety of oral semaglutide 14 mg in early-stage symptomatic Alzheimer's disease (evoke and evoke+)",
+"journal_year": "Lancet 2026",
+"url": "https://pubmed.ncbi.nlm.nih.gov/41865758/"
+},
+{
+"title": "Semaglutide Slows Epigenetic Aging in People with HIV-associated lipohypertrophy (preprint)",
+"journal_year": "medRxiv 2025",
+"url": "https://pubmed.ncbi.nlm.nih.gov/40791720/"
+}
+]
+},
+{
+"name": "Acarbose",
+"category": "drug",
+"evidence_grade": "C",
+"direction": "unknown",
+"bottom_line": "Acarbose extends lifespan in mice, especially males, but the one large human outcome trial showed less diabetes without fewer cardiovascular events.",
+"evidence_summary": "NIA Interventions Testing Program: acarbose increased median lifespan in male mice and 90th-percentile lifespan in both sexes, even when started at 16 months. In humans, the ACE trial (6,522 Chinese patients with coronary disease and impaired glucose tolerance) reduced incident diabetes but, per the primary report (not retrieved here), did not reduce major cardiovascular events. No human aging-endpoint trial has reported.",
+"typical_protocol": "ACE: 50 mg three times daily with meals. Mice: 1,000 ppm in diet.",
+"risks": "Flatulence, bloating and diarrhoea are common; rare liver enzyme elevation.",
+"latest": "",
+"key_refs": [
+{
+"title": "Longer lifespan in male mice treated with a weakly estrogenic agonist, an antioxidant, an alpha-glucosidase inhibitor or a Nrf2-inducer",
+"journal_year": "Aging Cell 2016",
+"url": "https://pubmed.ncbi.nlm.nih.gov/27312235/"
+},
+{
+"title": "Comparison of medical resources and costs among patients with coronary heart disease and impaired glucose tolerance in the Acarbose Cardiovascular Evaluation trial",
+"journal_year": "J Diabetes 2024",
+"url": "https://pubmed.ncbi.nlm.nih.gov/37915263/"
+}
+]
+},
+{
+"name": "17-alpha-estradiol",
+"category": "drug",
+"evidence_grade": "D",
+"direction": "unknown",
+"bottom_line": "17-alpha-estradiol robustly extends lifespan in male mice only and has no human efficacy data for aging.",
+"evidence_summary": "In the NIA Interventions Testing Program, 17-alpha-estradiol extended median and maximal lifespan in male but not female genetically heterogeneous mice, with a larger effect at a threefold higher dose. The mechanism and the reason for male specificity are unresolved. No peer-reviewed human trial on aging outcomes was found.",
+"typical_protocol": "Mice: 4.8-14.4 ppm in diet. No established human protocol (topical formulations exist for hair loss in some countries).",
+"risks": "Unknown systemically in humans; possible feminising or hormonal effects at higher exposure.",
+"latest": "",
+"key_refs": [
+{
+"title": "Longer lifespan in male mice treated with a weakly estrogenic agonist, an antioxidant, an alpha-glucosidase inhibitor or a Nrf2-inducer",
+"journal_year": "Aging Cell 2016",
+"url": "https://pubmed.ncbi.nlm.nih.gov/27312235/"
+}
+]
+},
+{
+"name": "Senolytics (dasatinib + quercetin, fisetin)",
+"category": "drug",
+"evidence_grade": "C",
+"direction": "unknown",
+"bottom_line": "Senolytics clear senescent cells and improve health in old mice, but the first properly controlled human trial missed its primary endpoint and fisetin has no completed efficacy trial.",
+"evidence_summary": "Phase 2 RCT of intermittent dasatinib plus quercetin in 60 postmenopausal women (Farr, Nature Medicine 2024): no difference in the bone-resorption marker CTx at 20 weeks; a transient rise in the bone-formation marker P1NP and exploratory benefit in women with the highest senescent-cell burden. Earlier human studies were small and open-label. Fisetin evidence in humans is limited to ongoing or protocol-stage trials (e.g. sepsis, inflammation markers). A 2026 review of clock studies listed senolytics as showing no detectable effect on next-generation epigenetic clocks.",
+"typical_protocol": "Farr trial: dasatinib 100 mg plus quercetin 1,000 mg on 3 consecutive days every 28 days for 5 cycles. Fisetin trials: about 20 mg/kg/day for 1-2 days, or 100 mg/day.",
+"risks": "Dasatinib is a chemotherapy drug with risks of cytopenias, fluid retention, QT prolongation and drug interactions; long-term intermittent safety is unknown.",
+"latest": "2025: follow-up biomarker work (Aging Cell) proposed T-cell p16 variant 5 and plasma SASP panels to select likely responders for future trials.",
+"key_refs": [
+{
+"title": "Effects of intermittent senolytic therapy on bone metabolism in postmenopausal women: a phase 2 randomized controlled trial",
+"journal_year": "Nat Med 2024",
+"url": "https://pubmed.ncbi.nlm.nih.gov/38956196/"
+},
+{
+"title": "Characterization of Human Senescent Cell Biomarkers for Clinical Trials",
+"journal_year": "Aging Cell 2025",
+"url": "https://pubmed.ncbi.nlm.nih.gov/39823170/"
+},
+{
+"title": "Low-Dose Fisetin Supplementation and Its Association With Chronic Inflammation in Middle-Aged and Older Adults: Study Protocol",
+"journal_year": "Basic Clin Pharmacol Toxicol 2026",
+"url": "https://pubmed.ncbi.nlm.nih.gov/42633989/"
+}
+]
+},
+{
+"name": "Low-dose naltrexone",
+"category": "drug",
+"evidence_grade": "D",
+"direction": "unknown",
+"bottom_line": "There is no credible human evidence that low-dose naltrexone affects aging; its only trial evidence is for chronic pain conditions and is mixed.",
+"evidence_summary": "A 2025 meta-analysis of five small RCTs in fibromyalgia reported reduced pain (SMD -0.61) with more vivid dreams; a larger 2024 Danish trial is reported to have found no significant pain benefit (not retrieved here). No trials address longevity, healthspan or aging biomarkers, although it appears in commercial longevity bundles (an ongoing AgelessRx combination pilot includes it).",
+"typical_protocol": "Pain trials: 1.5-6 mg (usually 4.5 mg) nightly.",
+"risks": "Vivid dreams, insomnia, headache; blocks opioid analgesics and can precipitate withdrawal in opioid users.",
+"latest": "",
+"key_refs": [
+{
+"title": "Efficacy and safety of low-dose naltrexone (LDN) in fibromyalgia: a systematic review and meta-analysis",
+"journal_year": "Ann Med Surg (Lond) 2025",
+"url": "https://pubmed.ncbi.nlm.nih.gov/40337423/"
+}
+]
+},
+{
+"name": "Testosterone therapy (TRAVERSE)",
+"category": "drug",
+"evidence_grade": "C",
+"direction": "mixed",
+"bottom_line": "In men with confirmed hypogonadism testosterone was cardiovascularly non-inferior to placebo, but there is no evidence it extends life and some harms were more frequent.",
+"evidence_summary": "TRAVERSE (n=5,246 hypogonadal men aged 45-80 with or at high risk of cardiovascular disease; mean treatment 22 months): MACE HR 0.96 (non-inferior). Atrial fibrillation, acute kidney injury and pulmonary embolism were more frequent with testosterone, and a substudy is reported to have found more fractures. Benefits in trials are modest improvements in sexual function, anaemia and mood; the grade reflects absence of longevity benefit, and data do not apply to men with normal testosterone.",
+"typical_protocol": "TRAVERSE: 1.62% transdermal gel daily titrated to serum testosterone 350-750 ng/dL in men with two fasting levels below 300 ng/dL.",
+"risks": "Erythrocytosis, atrial fibrillation, pulmonary embolism, acute kidney injury, infertility and testicular suppression.",
+"latest": "",
+"key_refs": [
+{
+"title": "Cardiovascular Safety of Testosterone-Replacement Therapy (TRAVERSE)",
+"journal_year": "N Engl J Med 2023",
+"url": "https://pubmed.ncbi.nlm.nih.gov/37326322/"
+},
+{
+"title": "Testosterone replacement therapy and cardiovascular safety in older men: lessons from TRAVERSE and beyond",
+"journal_year": "J Endocrinol Invest 2026",
+"url": "https://pubmed.ncbi.nlm.nih.gov/42364061/"
+}
+]
+},
+{
+"name": "Menopausal hormone therapy",
+"category": "drug",
+"evidence_grade": "B",
+"direction": "mixed",
+"bottom_line": "Hormone therapy effectively treats menopausal symptoms and is reasonably safe when started before 60, but randomized trials do not support using it to prevent heart disease, dementia or other chronic disease.",
+"evidence_summary": "Women's Health Initiative trials (n=68,132 in clinical trials, up to 20 years follow-up): oral conjugated estrogens with or without medroxyprogesterone did not prevent cardiovascular disease, dementia or other chronic diseases; adverse effects were lower when started in early menopause. A 2026 systematic review of 17 RCTs in women under 60 or near menopause found no proven benefit for cardiovascular disease, cancer, depression or cognition. WHI tested older oral formulations in mostly older women; transdermal estradiol lacks comparable outcome trials.",
+"typical_protocol": "WHI: conjugated equine estrogens 0.625 mg/day with or without medroxyprogesterone 2.5 mg/day. Current practice often uses transdermal estradiol with micronised progesterone.",
+"risks": "Venous thromboembolism and stroke (mainly oral), breast cancer with combined estrogen-progestin, gallbladder disease.",
+"latest": "November 2025: the US FDA announced removal of most boxed warnings from menopausal hormone products (from background knowledge, not re-verified in this search).",
+"key_refs": [
+{
+"title": "The Women's Health Initiative Randomized Trials and Clinical Practice: A Review",
+"journal_year": "JAMA 2024",
+"url": "https://pubmed.ncbi.nlm.nih.gov/38691368/"
+},
+{
+"title": "The effects of menopausal hormone therapy on cardiovascular disease, cancer, cognition and depression in younger women: A systematic review",
+"journal_year": "JRSM Open 2026",
+"url": "https://pubmed.ncbi.nlm.nih.gov/42382186/"
+}
+]
+},
+{
+"name": "Bisphosphonates (zoledronate mortality signal)",
+"category": "drug",
+"evidence_grade": "B",
+"direction": "mixed",
+"bottom_line": "Zoledronate clearly prevents fractures and one trial after hip fracture showed 28% fewer deaths, but a mortality benefit has not been consistently replicated.",
+"evidence_summary": "HORIZON Recurrent Fracture Trial (n=2,127 after hip fracture, median 1.9 y): clinical fractures reduced 35% and all-cause deaths 28% (9.6% vs 13.3%). A later 6-year trial in about 2,000 older women with osteopenia (Reid, NEJM 2018; not retrieved here) reduced fractures with a non-significant trend to fewer deaths, and pooled meta-analyses have not confirmed a mortality reduction. Fracture prevention is grade A; the longevity signal is hypothesis-level.",
+"typical_protocol": "HORIZON: zoledronic acid 5 mg intravenously once yearly; the osteopenia trial used 5 mg every 18 months.",
+"risks": "Acute flu-like reaction after infusion, renal toxicity; rare osteonecrosis of the jaw and atypical femoral fracture with long use.",
+"latest": "",
+"key_refs": [
+{
+"title": "Zoledronic acid and clinical fractures and mortality after hip fracture",
+"journal_year": "N Engl J Med 2007",
+"url": "https://pubmed.ncbi.nlm.nih.gov/17878149/"
+}
+]
+},
+{
+"name": "Low-dose aspirin for primary prevention (ASPREE)",
+"category": "drug",
+"evidence_grade": "A",
+"direction": "no_benefit",
+"bottom_line": "In healthy adults aged 70 and over, daily aspirin did not extend disability-free survival and was associated with higher all-cause mortality and more bleeding.",
+"evidence_summary": "ASPREE (n=19,114, median 4.7 y, 100 mg enteric-coated aspirin vs placebo): no benefit on disability-free survival; all-cause mortality HR 1.14 (95% CI 1.01-1.29), driven by cancer deaths (HR 1.31), plus more major haemorrhage. The grade reflects strong evidence against routine use in healthy older adults; aspirin remains indicated for secondary prevention after cardiovascular events.",
+"typical_protocol": "ASPREE: 100 mg enteric-coated aspirin daily.",
+"risks": "Major gastrointestinal and intracranial bleeding; possible excess cancer mortality in older adults.",
+"latest": "",
+"key_refs": [
+{
+"title": "Effect of Aspirin on All-Cause Mortality in the Healthy Elderly (ASPREE)",
+"journal_year": "N Engl J Med 2018",
+"url": "https://pubmed.ncbi.nlm.nih.gov/30221595/"
+}
+]
+},
+{
+"name": "Omega-3 fatty acids (fish oil)",
+"category": "supplement",
+"evidence_grade": "B",
+"direction": "mixed",
+"bottom_line": "Standard-dose omega-3 did not reduce major cardiovascular events or mortality in a 25,871-person trial, though it slightly slowed epigenetic clocks in another.",
+"evidence_summary": "VITAL (n=25,871, 1 g/day, median 5.3 y): major cardiovascular events HR 0.92 (not significant), all-cause death HR 1.02, with a secondary reduction in myocardial infarction (HR 0.72). DO-HEALTH post hoc analysis (n=777, 3 years): 1 g/day slowed PhenoAge, GrimAge2 and DunedinPACE by a standardized 0.16-0.32 units (about 3-4 months). High-dose prescription EPA lowered events in a high-triglyceride population in one trial but not in another; NIA mouse testing found no lifespan effect of fish oil.",
+"typical_protocol": "VITAL and DO-HEALTH: 1 g/day marine omega-3 (about 840 mg EPA+DHA in VITAL).",
+"risks": "Dose-related increase in atrial fibrillation; mild bleeding tendency and gastrointestinal upset.",
+"latest": "February 2025: DO-HEALTH epigenetic-clock analysis (Nature Aging) reported a small slowing of biological aging with omega-3, additive with vitamin D and exercise on PhenoAge.",
+"key_refs": [
+{
+"title": "Marine n-3 Fatty Acids and Prevention of Cardiovascular Disease and Cancer (VITAL)",
+"journal_year": "N Engl J Med 2019",
+"url": "https://pubmed.ncbi.nlm.nih.gov/30415637/"
+},
+{
+"title": "Individual and additive effects of vitamin D, omega-3 and exercise on DNA methylation clocks of biological aging in older adults from the DO-HEALTH trial",
+"journal_year": "Nat Aging 2025",
+"url": "https://pubmed.ncbi.nlm.nih.gov/39900648/"
+}
+]
+},
+{
+"name": "Vitamin D",
+"category": "supplement",
+"evidence_grade": "A",
+"direction": "no_benefit",
+"bottom_line": "In generally replete adults, vitamin D supplements did not reduce cancer, cardiovascular disease or death in large trials; benefit is limited to correcting deficiency.",
+"evidence_summary": "VITAL (n=25,871, 2,000 IU/day, median 5.3 y): invasive cancer HR 0.96, major cardiovascular events HR 0.97, all-cause death HR 0.99. A VITAL substudy (n=1,031) found 140 bp less leukocyte telomere attrition over 4 years, and DO-HEALTH found vitamin D contributed only to an additive PhenoAge effect; both are small surrogate findings. The grade reflects strong null evidence on hard outcomes.",
+"typical_protocol": "VITAL and DO-HEALTH: cholecalciferol 2,000 IU/day.",
+"risks": "Hypercalcaemia and kidney stones at high doses; large intermittent bolus doses have increased falls in some trials.",
+"latest": "May 2025: VITAL telomere substudy (Am J Clin Nutr) reported reduced telomere shortening with vitamin D3, of uncertain clinical meaning.",
+"key_refs": [
+{
+"title": "Vitamin D Supplements and Prevention of Cancer and Cardiovascular Disease (VITAL)",
+"journal_year": "N Engl J Med 2019",
+"url": "https://pubmed.ncbi.nlm.nih.gov/30415629/"
+},
+{
+"title": "Vitamin D3 and marine omega-3 fatty acids supplementation and leukocyte telomere length: 4-year findings from VITAL",
+"journal_year": "Am J Clin Nutr 2025",
+"url": "https://pubmed.ncbi.nlm.nih.gov/40409468/"
+}
+]
+},
+{
+"name": "Creatine",
+"category": "supplement",
+"evidence_grade": "B",
+"direction": "benefit",
+"bottom_line": "Creatine modestly increases lean mass and strength in older adults when combined with resistance training; there are no longevity data.",
+"evidence_summary": "Meta-analyses of RCTs in older adults (Forbes 2021) show creatine plus resistance training increases lean tissue mass and strength more than training alone, with strength effects clearest when a loading phase or more than 5 g/day was used. Trials are small and short, with surrogate outcomes. Evidence for cognition and bone is inconsistent, and benefit without training is doubtful.",
+"typical_protocol": "Trials: 3-5 g/day creatine monohydrate, sometimes after loading at about 20 g/day for 5-7 days, alongside resistance training.",
+"risks": "Water-weight gain and gastrointestinal upset; raises serum creatinine without harming kidney function in healthy people.",
+"latest": "",
+"key_refs": [
+{
+"title": "Meta-Analysis Examining the Importance of Creatine Ingestion Strategies on Lean Tissue Mass and Strength in Older Adults",
+"journal_year": "Nutrients 2021",
+"url": "https://pubmed.ncbi.nlm.nih.gov/34199420/"
+}
+]
+},
+{
+"name": "NAD+ precursors (NMN, NR)",
+"category": "supplement",
+"evidence_grade": "C",
+"direction": "unknown",
+"bottom_line": "NMN and NR reliably raise blood NAD+ but human trials show small, inconsistent functional effects and no proven effect on aging.",
+"evidence_summary": "A 60-day RCT of NMN (n=80, 300-900 mg/day) raised blood NAD and improved 6-minute walk distance versus placebo, by per-protocol analysis with a non-validated biological-age calculator. The NICE trial (n=90 with peripheral artery disease) found NR improved 6-minute walk by 17.6 m at 6 months, with no added benefit from resveratrol. Other NR trials in healthy adults are largely null for metabolic outcomes, and a 2026 review found no detectable effect of NR on next-generation epigenetic clocks.",
+"typical_protocol": "Trials: NMN 250-900 mg/day for 4-12 weeks; NR 500-1,000 mg/day for up to 6 months.",
+"risks": "Well tolerated short term (flushing, nausea); long-term safety, including theoretical effects on tumour growth, is unstudied.",
+"latest": "",
+"key_refs": [
+{
+"title": "The efficacy and safety of beta-nicotinamide mononucleotide (NMN) supplementation in healthy middle-aged adults: a randomized, multicenter, double-blind, placebo-controlled, dose-dependent clinical trial",
+"journal_year": "GeroScience 2023",
+"url": "https://pubmed.ncbi.nlm.nih.gov/36482258/"
+},
+{
+"title": "Nicotinamide riboside for peripheral artery disease: the NICE randomized clinical trial",
+"journal_year": "Nat Commun 2024",
+"url": "https://pubmed.ncbi.nlm.nih.gov/38871717/"
+},
+{
+"title": "Turning back time: a comprehensive list of interventions that decrease next-generation epigenetic aging clocks in humans",
+"journal_year": "Front Genet 2026",
+"url": "https://pubmed.ncbi.nlm.nih.gov/42294499/"
+}
+]
+},
+{
+"name": "Taurine",
+"category": "supplement",
+"evidence_grade": "D",
+"direction": "unknown",
+"bottom_line": "Taurine extended lifespan in mice in one high-profile study, but later human data dispute that taurine falls with age and no human aging trial exists.",
+"evidence_summary": "A 2023 Science paper reported that taurine declines with age and that supplementation extended lifespan in mice and improved health in monkeys. A 2025 Science paper from NIH (Baltimore Longitudinal Study of Aging, monkeys and mice) found circulating taurine stayed stable or rose with age and was an unreliable aging biomarker. A 2025 study of 137 men aged 20-93 found no association of taurine with age, muscle or mitochondrial function. No RCT has tested taurine against aging outcomes in humans.",
+"typical_protocol": "Mice: 500-1,000 mg/kg/day. Human trials for other indications have used about 1-6 g/day; no aging protocol established.",
+"risks": "Appears safe at up to about 3 g/day in short trials; long-term high-dose data are lacking.",
+"latest": "June 2025: NIH-led Science paper concluded taurine is unlikely to be a good biomarker of aging; October 2025 Aging Cell study found no age-related decline in men.",
+"key_refs": [
+{
+"title": "Taurine deficiency as a driver of aging",
+"journal_year": "Science 2023",
+"url": "https://pubmed.ncbi.nlm.nih.gov/37289866/"
+},
+{
+"title": "NIH researchers conclude that taurine is unlikely to be a good aging biomarker (news release on the 2025 Science paper)",
+"journal_year": "NIH 2025",
+"url": "https://www.nih.gov/news-events/news-releases/nih-researchers-conclude-taurine-unlikely-be-good-aging-biomarker"
+},
+{
+"title": "Experimental Evidence Against Taurine Deficiency as a Driver of Aging in Humans",
+"journal_year": "Aging Cell 2025",
+"url": "https://pubmed.ncbi.nlm.nih.gov/41061678/"
+}
+]
+},
+{
+"name": "Urolithin A",
+"category": "supplement",
+"evidence_grade": "C",
+"direction": "unknown",
+"bottom_line": "Urolithin A improved some muscle and immune measures in small company-sponsored trials but missed the primary endpoints of its two main muscle trials.",
+"evidence_summary": "In middle-aged adults (4 months, 500 or 1,000 mg/day) hamstring strength rose about 12% but the primary endpoint of peak power was not met. In adults aged 65-90 (n=66, 1,000 mg/day) the primary endpoints of 6-minute walk and ATP production were not different, though muscle endurance improved. A 2025 trial (n=50, 4 weeks) showed a small increase in naive-like CD8 T cells. All trials were sponsor-linked, small and short.",
+"typical_protocol": "Trials: 500-1,000 mg/day for 4 weeks to 4 months.",
+"risks": "No safety signal in short trials; long-term data absent.",
+"latest": "Late 2025: Nature Aging RCT reported modest shifts in immune-cell composition and metabolism after 4 weeks of 1,000 mg/day.",
+"key_refs": [
+{
+"title": "Urolithin A improves muscle strength, exercise performance, and biomarkers of mitochondrial health in a randomized trial in middle-aged adults",
+"journal_year": "Cell Rep Med 2022",
+"url": "https://pubmed.ncbi.nlm.nih.gov/35584623/"
+},
+{
+"title": "Effect of Urolithin A Supplementation on Muscle Endurance and Mitochondrial Health in Older Adults: A Randomized Clinical Trial",
+"journal_year": "JAMA Netw Open 2022",
+"url": "https://pubmed.ncbi.nlm.nih.gov/35050355/"
+},
+{
+"title": "Effect of the mitophagy inducer urolithin A on age-related immune decline: a randomized, placebo-controlled trial",
+"journal_year": "Nat Aging 2025",
+"url": "https://pubmed.ncbi.nlm.nih.gov/41174221/"
+}
+]
+},
+{
+"name": "Spermidine",
+"category": "supplement",
+"evidence_grade": "C",
+"direction": "no_benefit",
+"bottom_line": "The largest randomized trial of spermidine found no effect on memory or biomarkers in older adults.",
+"evidence_summary": "SmartAge (n=100, age 60-90 with subjective cognitive decline, 12 months): 0.9 mg/day spermidine from wheat-germ extract did not change mnemonic discrimination (difference -0.03, P=0.47) or secondary outcomes. Observational cohorts link higher dietary spermidine to lower mortality, and animal studies show autophagy-related lifespan effects. The trial dose was very low relative to dietary intake.",
+"typical_protocol": "SmartAge: 0.9 mg/day spermidine (wheat-germ extract) for 12 months.",
+"risks": "No safety signal at trial doses.",
+"latest": "",
+"key_refs": [
+{
+"title": "Effects of Spermidine Supplementation on Cognition and Biomarkers in Older Adults With Subjective Cognitive Decline: A Randomized Clinical Trial",
+"journal_year": "JAMA Netw Open 2022",
+"url": "https://pubmed.ncbi.nlm.nih.gov/35616942/"
+}
+]
+},
+{
+"name": "GlyNAC (glycine + N-acetylcysteine)",
+"category": "supplement",
+"evidence_grade": "C",
+"direction": "unknown",
+"bottom_line": "One very small randomized trial reported broad improvements in oxidative stress and physical function with GlyNAC, which needs independent replication.",
+"evidence_summary": "A 16-week RCT (Kumar 2023) randomized 24 older adults (12 per arm) to GlyNAC or alanine placebo and reported improved glutathione, oxidative stress, mitochondrial function, inflammation, gait speed, strength and 6-minute walk. The sample is tiny, from a single group, with many outcomes. Glycine alone produced a small lifespan increase in both sexes in NIA mouse testing.",
+"typical_protocol": "Trial: about 100 mg/kg/day each of glycine and N-acetylcysteine for 16 weeks (roughly 7 g of each daily for a 70 kg adult).",
+"risks": "Gastrointestinal upset and sulphur odour with N-acetylcysteine; long-term high-dose safety unstudied.",
+"latest": "",
+"key_refs": [
+{
+"title": "Supplementing Glycine and N-Acetylcysteine (GlyNAC) in Older Adults Improves Glutathione Deficiency, Oxidative Stress, Mitochondrial Dysfunction, Inflammation, Physical Function, and Aging Hallmarks: A Randomized Clinical Trial",
+"journal_year": "J Gerontol A Biol Sci Med Sci 2023",
+"url": "https://pubmed.ncbi.nlm.nih.gov/35975308/"
+}
+]
+},
+{
+"name": "Alpha-ketoglutarate (Ca-AKG)",
+"category": "supplement",
+"evidence_grade": "D",
+"direction": "unknown",
+"bottom_line": "Alpha-ketoglutarate has no published controlled human efficacy data for aging, and the NIA mouse programme found no lifespan benefit.",
+"evidence_summary": "The ABLE trial (n=120 adults aged 40-60 with accelerated epigenetic age; 1 g/day sustained-release Ca-AKG for 6 months) has published its protocol and feasibility papers, but no efficacy results were found as of late 2026. The widely cited human epigenetic-age claim comes from an uncontrolled, company-linked retrospective study. In the 2026 Interventions Testing Program report, AKG did not increase lifespan in genetically heterogeneous mice, in contrast to an earlier single-lab study.",
+"typical_protocol": "ABLE: 1 g/day sustained-release calcium alpha-ketoglutarate for 6 months.",
+"risks": "No signal reported; added calcium load.",
+"latest": "2026: NIA Interventions Testing Program reported that alpha-ketoglutarate did not extend lifespan in UM-HET3 mice; ABLE efficacy results remain unverified/unpublished.",
+"key_refs": [
+{
+"title": "Astaxanthin, meclizine, mitoglitazone, pioglitazone, alpha-ketoglutarate, mifepristone, methotrexate, and atorvastatin-telmisartan do not increase lifespan in UM-HET3 mice",
+"journal_year": "GeroScience 2026",
+"url": "https://pubmed.ncbi.nlm.nih.gov/41843349/"
+},
+{
+"title": "Alpha-ketoglutarate supplementation and BiologicaL agE in middle-aged adults (ABLE)-intervention study protocol",
+"journal_year": "GeroScience 2023",
+"url": "https://pubmed.ncbi.nlm.nih.gov/37217632/"
+}
+]
+},
+{
+"name": "Magnesium",
+"category": "supplement",
+"evidence_grade": "B",
+"direction": "benefit",
+"bottom_line": "Magnesium supplements lower blood pressure by about 2 mmHg on average, with no trial evidence for effects on mortality or aging.",
+"evidence_summary": "Meta-analysis of 34 double-blind RCTs (n=2,028): a median 368 mg/day for 3 months reduced systolic pressure by 2.0 mmHg and diastolic by 1.8 mmHg. Cohort studies associate higher magnesium intake with lower cardiometabolic risk, but confounding by diet quality is likely. Benefit is probably concentrated in people with low intake.",
+"typical_protocol": "Trials: about 300-400 mg/day elemental magnesium for 1-3 months.",
+"risks": "Diarrhoea (oxide and citrate forms); hypermagnesaemia in kidney disease.",
+"latest": "",
+"key_refs": [
+{
+"title": "Effects of Magnesium Supplementation on Blood Pressure: A Meta-Analysis of Randomized Double-Blind Placebo-Controlled Trials",
+"journal_year": "Hypertension 2016",
+"url": "https://pubmed.ncbi.nlm.nih.gov/27402922/"
+}
+]
+},
+{
+"name": "Daily multivitamin (COSMOS)",
+"category": "supplement",
+"evidence_grade": "B",
+"direction": "mixed",
+"bottom_line": "A daily multivitamin gave small cognitive and epigenetic-clock benefits in COSMOS substudies but has not been shown to reduce mortality.",
+"evidence_summary": "Meta-analysis of three COSMOS cognitive substudies (about 5,200 non-overlapping participants aged 60+): multivitamin improved global cognition by 0.07 SD and episodic memory by 0.06 SD over 2-3 years, described as about 2 years of cognitive aging. A 2026 COSMOS ancillary study (n=958) found slightly slower PCGrimAge and PCPhenoAge. In three US cohorts (n=390,124, up to 27 years) multivitamin use was not associated with lower mortality (HR 1.04).",
+"typical_protocol": "COSMOS: one Centrum Silver tablet daily.",
+"risks": "Minimal at standard doses; avoid high-dose beta-carotene or vitamin A in smokers.",
+"latest": "2026: COSMOS epigenetic-clock analysis (Nature Medicine) showed a small slowing of two second-generation clocks with multivitamin and no effect of cocoa extract.",
+"key_refs": [
+{
+"title": "Effect of multivitamin-mineral supplementation versus placebo on cognitive function: COSMOS-Clinic and meta-analysis of 3 cognitive studies within COSMOS",
+"journal_year": "Am J Clin Nutr 2024",
+"url": "https://pubmed.ncbi.nlm.nih.gov/38244989/"
+},
+{
+"title": "Effects of daily multivitamin-multimineral and cocoa extract supplementation on epigenetic aging clocks in the COSMOS randomized clinical trial",
+"journal_year": "Nat Med 2026",
+"url": "https://pubmed.ncbi.nlm.nih.gov/41803341/"
+},
+{
+"title": "Multivitamin Use and Mortality Risk in 3 Prospective US Cohorts",
+"journal_year": "JAMA Netw Open 2024",
+"url": "https://pubmed.ncbi.nlm.nih.gov/38922615/"
+}
+]
+},
+{
+"name": "Resveratrol",
+"category": "supplement",
+"evidence_grade": "C",
+"direction": "no_benefit",
+"bottom_line": "Resveratrol did not extend lifespan in rigorous mouse testing and human trials have not shown meaningful clinical benefit.",
+"evidence_summary": "The NIA Interventions Testing Program found no lifespan effect of resveratrol in genetically heterogeneous mice. In the NICE trial in peripheral artery disease, adding resveratrol to nicotinamide riboside gave no extra walking benefit. Human trials on metabolic markers are small and inconsistent, and oral bioavailability is poor.",
+"typical_protocol": "Human trials: about 125-1,000 mg/day for weeks to 6 months.",
+"risks": "Gastrointestinal upset at high doses; possible drug interactions via CYP enzymes.",
+"latest": "",
+"key_refs": [
+{
+"title": "Evaluation of resveratrol, green tea extract, curcumin, oxaloacetic acid, and medium-chain triglyceride oil on life span of genetically heterogeneous mice",
+"journal_year": "J Gerontol A Biol Sci Med Sci 2013",
+"url": "https://pubmed.ncbi.nlm.nih.gov/22451473/"
+},
+{
+"title": "Nicotinamide riboside for peripheral artery disease: the NICE randomized clinical trial",
+"journal_year": "Nat Commun 2024",
+"url": "https://pubmed.ncbi.nlm.nih.gov/38871717/"
+}
+]
+},
+{
+"name": "Collagen peptides",
+"category": "supplement",
+"evidence_grade": "C",
+"direction": "mixed",
+"bottom_line": "Trials of oral collagen for skin aging conflict, and a 2026 re-analysis found the supportive meta-analyses unreliable; there is no longevity evidence.",
+"evidence_summary": "Earlier meta-analyses reported improved skin hydration and elasticity, largely from small industry-funded trials. A 2026 technical re-analysis (Grimes and Mahto) found misreported primary data and inappropriate pooling of outcome measures in those meta-analyses, and a dose-adjusted meta-regression showed no evidence of benefit. Evidence for joints and bone is similarly limited.",
+"typical_protocol": "Trials: 2.5-10 g/day hydrolysed collagen for 8-24 weeks.",
+"risks": "Minimal; product quality and contamination vary.",
+"latest": "2026: a re-analysis in J Cosmet Dermatol concluded existing collagen skin-aging meta-analyses are unreliable.",
+"key_refs": [
+{
+"title": "Hydrolyzed Collagen for Skin Aging Meta-Analyses Are Unreliable",
+"journal_year": "J Cosmet Dermatol 2026",
+"url": "https://pubmed.ncbi.nlm.nih.gov/43047302/"
+}
+]
+},
+{
+"name": "Astaxanthin",
+"category": "supplement",
+"evidence_grade": "D",
+"direction": "unknown",
+"bottom_line": "Astaxanthin extended lifespan in male mice in one NIA cohort but failed at different doses in a follow-up, and has no human aging-outcome data.",
+"evidence_summary": "An earlier Interventions Testing Program cohort reported lifespan extension in male mice. The 2026 ITP report found no benefit at other doses or later start ages, with a pooled signal of reduced lifespan in females that disappeared after excluding one site with unusually long-lived controls. Human trials are small and limited to oxidative-stress or skin surrogates.",
+"typical_protocol": "Human supplement trials typically use 4-12 mg/day; no aging protocol established.",
+"risks": "No major signal at usual doses; long-term data lacking.",
+"latest": "2026: NIA Interventions Testing Program reported astaxanthin did not increase lifespan at new doses or start ages.",
+"key_refs": [
+{
+"title": "Astaxanthin, meclizine, mitoglitazone, pioglitazone, alpha-ketoglutarate, mifepristone, methotrexate, and atorvastatin-telmisartan do not increase lifespan in UM-HET3 mice",
+"journal_year": "GeroScience 2026",
+"url": "https://pubmed.ncbi.nlm.nih.gov/41843349/"
+}
+]
+},
+{
+"name": "Low-dose lithium",
+"category": "supplement",
+"evidence_grade": "C",
+"direction": "unknown",
+"bottom_line": "A 2025 Nature study linked brain lithium depletion to Alzheimer's pathology and reversed it in mice with lithium orotate, but human evidence is observational or small and no prevention trial has reported.",
+"evidence_summary": "Aron et al. (Nature 2025) found lithium was the only metal reduced in brains of people with mild cognitive impairment, that dietary depletion accelerated amyloid, tau and cognitive decline in mice, and that low-dose lithium orotate prevented these changes. A 2026 commentary questions whether orotate differs from other salts once absorbed. A 2026 preprint target-trial emulation in older bipolar patients found lower progression to advanced dementia with lithium (risk ratio 0.87). Earlier small trials in mild cognitive impairment were mixed.",
+"typical_protocol": "Mouse dosing was far below psychiatric doses. Over-the-counter lithium orotate is commonly sold as 1-5 mg elemental lithium; no validated human protocol.",
+"risks": "Narrow therapeutic index at pharmacological doses (kidney, thyroid, tremor); supplements are unregulated and long-term low-dose safety in older adults is unstudied.",
+"latest": "August 2025: Nature paper on lithium deficiency and Alzheimer's onset; 2026 brought a critical commentary on the orotate claim and a supportive observational preprint.",
+"key_refs": [
+{
+"title": "Lithium deficiency and the onset of Alzheimer's disease",
+"journal_year": "Nature 2025",
+"url": "https://pubmed.ncbi.nlm.nih.gov/40770094/"
+},
+{
+"title": "Lithium orotate: distinct compound or simply Li+ after administration?",
+"journal_year": "Br J Psychiatry 2026",
+"url": "https://pubmed.ncbi.nlm.nih.gov/42312809/"
+},
+{
+"title": "Lithium therapy and delayed progression of Alzheimer's disease and related dementias in patients with bipolar disorder and mild neurocognitive disorders (preprint)",
+"journal_year": "medRxiv 2026",
+"url": "https://pubmed.ncbi.nlm.nih.gov/41646718/"
+}
+]
+},
+{
+"name": "Curcumin",
+"category": "supplement",
+"evidence_grade": "C",
+"direction": "unknown",
+"bottom_line": "Curcumin lowers inflammatory blood markers in pooled small trials but has no effect on lifespan in mice and no proven clinical benefit for aging.",
+"evidence_summary": "An umbrella meta-analysis reported reductions in CRP, IL-6 and TNF-alpha, based on heterogeneous, mostly small trials in diseased populations with likely publication bias. The NIA Interventions Testing Program found no lifespan effect in mice. Poor oral bioavailability complicates interpretation of formulations.",
+"typical_protocol": "Trials: roughly 500-2,000 mg/day curcuminoids, often with piperine or enhanced-absorption formulations, for 4-12 weeks.",
+"risks": "Rare but documented liver injury, particularly with enhanced-bioavailability products; gastrointestinal upset and anticoagulant interactions.",
+"latest": "",
+"key_refs": [
+{
+"title": "Profiling Inflammatory Biomarkers following Curcumin Supplementation: An Umbrella Meta-Analysis of Randomized Clinical Trials",
+"journal_year": "Evid Based Complement Alternat Med 2023",
+"url": "https://pubmed.ncbi.nlm.nih.gov/36700039/"
+},
+{
+"title": "Evaluation of resveratrol, green tea extract, curcumin, oxaloacetic acid, and medium-chain triglyceride oil on life span of genetically heterogeneous mice",
+"journal_year": "J Gerontol A Biol Sci Med Sci 2013",
+"url": "https://pubmed.ncbi.nlm.nih.gov/22451473/"
+}
+]
+},
+{
+"name": "Therapeutic plasma exchange",
+"category": "procedure",
+"evidence_grade": "C",
+"direction": "unknown",
+"bottom_line": "One small trial found plasma exchange lowered epigenetic-clock ages in healthy older adults, but the finding is preliminary, clinically unvalidated and not consistent across studies.",
+"evidence_summary": "A single-blind placebo-controlled trial (n=42 adults over 50; Aging Cell 2025) reported that 15 epigenetic clocks improved versus placebo, most with biweekly plasma exchange plus intravenous immunoglobulin; allocation was by entry date rather than true randomization and arms were very small. A 2026 review of clock interventions lists plasmapheresis among interventions that accelerated epigenetic aging in other data. No functional or disease outcomes in healthy people exist.",
+"typical_protocol": "Trial arms: plasma exchange with albumin replacement twice weekly per monthly cycle with or without IVIG, or once monthly, over several months.",
+"risks": "Hypotension, citrate reactions, venous access complications, infection and loss of immunoglobulins and clotting factors; costly.",
+"latest": "May 2025: first multi-omics controlled trial published in Aging Cell; a 2026 GeroScience review urged caution about premature clinical use of plasma-based rejuvenation.",
+"key_refs": [
+{
+"title": "Multi-Omics Analysis Reveals Biomarkers That Contribute to Biological Age Rejuvenation in Response to Single-Blinded Randomized Placebo-Controlled Therapeutic Plasma Exchange",
+"journal_year": "Aging Cell 2025",
+"url": "https://pubmed.ncbi.nlm.nih.gov/40424097/"
+},
+{
+"title": "Plasma-based strategies for systemic rejuvenation: critical perspectives on clinical translation",
+"journal_year": "GeroScience 2026",
+"url": "https://pubmed.ncbi.nlm.nih.gov/41721191/"
+}
+]
+},
+{
+"name": "Hyperbaric oxygen therapy",
+"category": "procedure",
+"evidence_grade": "C",
+"direction": "unknown",
+"bottom_line": "Claims that hyperbaric oxygen reverses aging rest on small, mostly uncontrolled studies of blood-cell telomeres from one research group.",
+"evidence_summary": "A prospective single-arm study of 35 adults aged 64+ given 60 daily sessions reported over 20% longer telomeres in blood immune cells and fewer senescent T cells. There was no control group, telomere assays are noisy, and changes may reflect shifts in cell populations. Related small trials from the same group report cognitive and perfusion improvements; independent replication and hard outcomes are lacking.",
+"typical_protocol": "Study: 60 daily sessions over about 3 months, 100% oxygen at 2 atmospheres absolute for 90 minutes with 5-minute air breaks every 20 minutes.",
+"risks": "Ear and sinus barotrauma, temporary myopia, rare oxygen-toxicity seizures; fire risk in poorly regulated facilities.",
+"latest": "",
+"key_refs": [
+{
+"title": "Hyperbaric oxygen therapy increases telomere length and decreases immunosenescence in isolated blood cells: a prospective trial",
+"journal_year": "Aging (Albany NY) 2020",
+"url": "https://pubmed.ncbi.nlm.nih.gov/33206062/"
+}
+]
+},
+{
+"name": "Young plasma / parabiosis-derived therapies",
+"category": "procedure",
+"evidence_grade": "C",
+"direction": "unknown",
+"bottom_line": "Young-plasma infusions were safe in a tiny Alzheimer's trial but have shown no proven benefit in humans.",
+"evidence_summary": "The PLASMA trial (n=18 with mild-moderate Alzheimer's disease; 4 weekly units of plasma from donors aged 18-30) met safety and feasibility aims with no demonstrated cognitive benefit. Mouse parabiosis and plasma-transfer studies motivate the field. A 2026 review concluded clinical translation remains uncertain and argued for mechanism-specific factors rather than whole-plasma products.",
+"typical_protocol": "PLASMA: 1 unit (about 250 mL) of young fresh frozen plasma weekly for 4 weeks.",
+"risks": "Allergic reactions, transfusion-related lung injury, circulatory overload and infection risk; US regulators have warned consumers against commercial young-plasma infusions.",
+"latest": "2026: critical review in GeroScience of plasma-based rejuvenation strategies.",
+"key_refs": [
+{
+"title": "Safety, Tolerability, and Feasibility of Young Plasma Infusion in the Plasma for Alzheimer Symptom Amelioration Study: A Randomized Clinical Trial",
+"journal_year": "JAMA Neurol 2019",
+"url": "https://pubmed.ncbi.nlm.nih.gov/30383097/"
+},
+{
+"title": "Plasma-based strategies for systemic rejuvenation: critical perspectives on clinical translation",
+"journal_year": "GeroScience 2026",
+"url": "https://pubmed.ncbi.nlm.nih.gov/41721191/"
+}
+]
+},
+{
+"name": "Partial epigenetic reprogramming (OSK / Yamanaka factors)",
+"category": "procedure",
+"evidence_grade": "D",
+"direction": "unknown",
+"bottom_line": "Partial reprogramming rejuvenates tissues in mice and entered its first human safety trial, in the eye, in 2026; there are no human efficacy data.",
+"evidence_summary": "Animal studies show reprogramming with Oct4, Sox2 and Klf4 can restore vision after optic-nerve injury and, in one company study, extended remaining lifespan of very old male mice by 109% with AAV-delivered inducible OSK. Tumour formation and loss of cell identity are the central safety concerns. Human testing is limited to a phase 1 trial in optic neuropathies.",
+"typical_protocol": "ER-100 phase 1 (NCT07290244): intravitreal AAV carrying inducible OSK in one eye, activated by oral doxycycline for about 8 weeks, in up to 18 patients with glaucoma or NAION.",
+"risks": "Theoretical teratoma and cancer risk, immune reactions to viral vectors, irreversible gene delivery.",
+"latest": "January 2026: FDA cleared the IND for Life Biosciences' ER-100, the first partial-reprogramming therapy to reach human trials; first participant dosing was reported in June 2026 (single source).",
+"key_refs": [
+{
+"title": "Gene Therapy-Mediated Partial Reprogramming Extends Lifespan and Reverses Age-Related Changes in Aged Mice",
+"journal_year": "Cell Reprogram 2024",
+"url": "https://pubmed.ncbi.nlm.nih.gov/38381405/"
+},
+{
+"title": "Life Biosciences Announces FDA Clearance of IND Application for ER-100 in Optic Neuropathies (press release)",
+"journal_year": "BioSpace 2026",
+"url": "https://www.biospace.com/press-releases/life-biosciences-announces-fda-clearance-of-ind-application-for-er-100-in-optic-neuropathies"
+}
+]
+},
+{
+"name": "Gene therapy (follistatin, klotho)",
+"category": "procedure",
+"evidence_grade": "D",
+"direction": "unknown",
+"bottom_line": "Follistatin and klotho gene therapies extend lifespan or muscle mass in mice, but no credible controlled human data exist and offshore offerings are unregulated.",
+"evidence_summary": "AAV9 delivery of secreted klotho increased mouse lifespan by about 20% with better muscle, bone and neurogenesis markers (Molecular Therapy 2025). Follistatin delivery increases lean mass in mice by inhibiting myostatin. Human follistatin plasmid therapy sold through medical-tourism clinics has no peer-reviewed controlled evidence that could be verified.",
+"typical_protocol": "Mice: single systemic or intracerebroventricular AAV9 injection. No validated human protocol.",
+"risks": "Vector immune reactions, liver toxicity, uncontrolled or irreversible expression, unknown cancer risk; no regulatory oversight in offshore clinics.",
+"latest": "2025: mouse study in Molecular Therapy reported about 20% lifespan extension with secreted-klotho gene therapy.",
+"key_refs": [
+{
+"title": "Long-term effects of s-KL treatment in wild-type mice: Enhancing longevity, physical well-being, and neurological resilience",
+"journal_year": "Mol Ther 2025",
+"url": "https://pubmed.ncbi.nlm.nih.gov/39988871/"
+},
+{
+"title": "Increasing lean muscle mass in mice via nanoparticle-mediated hepatic delivery of follistatin mRNA",
+"journal_year": "Theranostics 2018",
+"url": "https://pubmed.ncbi.nlm.nih.gov/30555546/"
+}
+]
+},
+{
+"name": "Stem-cell and exosome infusions",
+"category": "procedure",
+"evidence_grade": "C",
+"direction": "unknown",
+"bottom_line": "One phase 2b trial of a manufactured mesenchymal cell product improved walking distance in frail older adults, while commercial stem-cell and exosome infusions remain unproven.",
+"evidence_summary": "A randomized phase 2b dose-ranging trial of laromestrocel (Lomecel-B) in 148 frail adults aged 70-85 reported a 6-minute-walk gain versus placebo of 41 m at 6 months (P=0.06, the prespecified primary time point per the protocol) and 63 m at 9 months (P=0.008), with dose-dependent effects. This is one sponsor-run trial of a specific regulated product and does not validate clinic offerings. No controlled human evidence supports exosome infusions for aging.",
+"typical_protocol": "Trial: single intravenous infusion of 25-200 million allogeneic bone-marrow mesenchymal cells.",
+"risks": "Infusion reactions and contamination or infection; serious harms, including sepsis and blindness, have been reported from unregulated stem-cell and exosome products.",
+"latest": "Early 2026: phase 2b laromestrocel frailty results published in Cell Stem Cell.",
+"key_refs": [
+{
+"title": "Randomized phase 2b dose-escalation trial of stem cell therapy with laromestrocel for aging frailty",
+"journal_year": "Cell Stem Cell 2026",
+"url": "https://pubmed.ncbi.nlm.nih.gov/41747733/"
+},
+{
+"title": "The Design and Rationale of a Phase 2b Trial to Evaluate the Safety and Efficacy of Lomecel-B in Older Adults with Frailty",
+"journal_year": "J Frailty Aging 2022",
+"url": "https://pubmed.ncbi.nlm.nih.gov/35441200/"
+}
+]
+},
+{
+"name": "Red-light therapy / photobiomodulation",
+"category": "procedure",
+"evidence_grade": "C",
+"direction": "unknown",
+"bottom_line": "Photobiomodulation shows small, inconsistent benefits for cognition and sleep in small trials with non-standardised protocols and no evidence on aging outcomes.",
+"evidence_summary": "A 2024 systematic review of 37 animal and human studies of the aging brain reported improvements in some cognitive tests, with highly variable wavelengths, doses and schedules. A 2026 meta-analysis of 5 RCTs (n=240) found a 1.25-point improvement in the Pittsburgh Sleep Quality Index with wide confidence intervals. Skin and hair indications have somewhat better support; whole-body panels marketed for longevity are untested.",
+"typical_protocol": "Studies commonly used 800-1,064 nm near-infrared or 630-670 nm red light, with widely varying intensity and session frequency.",
+"risks": "Low; eye exposure and skin burns with high-powered devices.",
+"latest": "2026: first meta-analysis of photobiomodulation for sleep quality showed a small, imprecise benefit.",
+"key_refs": [
+{
+"title": "Photobiomodulation in the aging brain: a systematic review from animal models to humans",
+"journal_year": "GeroScience 2024",
+"url": "https://pubmed.ncbi.nlm.nih.gov/38861125/"
+},
+{
+"title": "Photobiomodulation and sleep quality: systematic review and meta-analysis",
+"journal_year": "Lasers Med Sci 2026",
+"url": "https://pubmed.ncbi.nlm.nih.gov/42322437/"
+}
+]
+},
+{
+"name": "Whole-body MRI screening",
+"category": "testing",
+"evidence_grade": "C",
+"direction": "unknown",
+"bottom_line": "Whole-body MRI in asymptomatic people finds many incidental abnormalities, most not serious, and no study shows it reduces deaths.",
+"evidence_summary": "A meta-analysis of 12 studies (n=5,373) found critical or indeterminate incidental findings in about 32% of asymptomatic people, with a pooled false-positive proportion of 16% and no long-term verification of negatives. A BMJ meta-analysis (n=27,643) found potentially serious findings in 3.9% on brain-and-body MRI, of which only about 20% had serious final diagnoses. No randomized or outcome data exist.",
+"typical_protocol": "Single non-contrast 1.5T or 3T whole-body scan, typically marketed annually.",
+"risks": "False positives leading to biopsies, further imaging, anxiety and cost; false reassurance.",
+"latest": "",
+"key_refs": [
+{
+"title": "Whole-body MRI for preventive health screening: A systematic review of the literature",
+"journal_year": "J Magn Reson Imaging 2019",
+"url": "https://pubmed.ncbi.nlm.nih.gov/30932247/"
+},
+{
+"title": "Potentially serious incidental findings on brain and body magnetic resonance imaging of apparently asymptomatic adults: systematic review and meta-analysis",
+"journal_year": "BMJ 2018",
+"url": "https://pubmed.ncbi.nlm.nih.gov/30467245/"
+}
+]
+},
+{
+"name": "Multi-cancer early detection blood tests (Galleri)",
+"category": "testing",
+"evidence_grade": "B",
+"direction": "no_benefit",
+"bottom_line": "The only randomized trial of a multi-cancer blood test did not meet its primary endpoint of reducing late-stage cancer diagnoses.",
+"evidence_summary": "NHS-Galleri randomized 142,250 adults aged 50-77 to three annual rounds of testing or usual care; the authors state the primary endpoint (reduction in stage III/IV cancer incidence) was not met. Test performance was specificity about 99.5%, positive predictive value 46-58%, and episode sensitivity only 27-37% for all cancers (48-63% for 12 prespecified types). No mortality data are available.",
+"typical_protocol": "Trial: annual blood draw for cell-free DNA methylation testing for 3 years, with positive results referred along the predicted cancer-signal-origin pathway.",
+"risks": "False reassurance from low sensitivity, false positives prompting invasive work-up, cost and overdiagnosis.",
+"latest": "2026 (month unverified): NHS-Galleri reported its primary endpoint was not met; secondary performance data were published in Nature Medicine.",
+"key_refs": [
+{
+"title": "Performance of a multi-cancer early detection test in the randomized controlled NHS-Galleri trial",
+"journal_year": "Nat Med 2026",
+"url": "https://pubmed.ncbi.nlm.nih.gov/42773209/"
+},
+{
+"title": "The National Health Service-Galleri multicancer screening trial: explanation and justification of unique and important design issues",
+"journal_year": "J Natl Cancer Inst 2026",
+"url": "https://pubmed.ncbi.nlm.nih.gov/40795803/"
+}
+]
+},
+{
+"name": "Epigenetic-clock (biological age) testing",
+"category": "testing",
+"evidence_grade": "C",
+"direction": "unknown",
+"bottom_line": "Epigenetic clocks predict mortality at population level but are too noisy and unvalidated to guide individual decisions or prove that an intervention works.",
+"evidence_summary": "Technical noise can shift results by up to 9 years between replicates for older clocks; principal-component versions cut this to about 1.5 years. A 2026 study of 18 clocks found good technical reproducibility but only low-to-moderate short-term biological stability (meals, stress, immune-cell shifts). Trials that moved clocks (CALERIE, DO-HEALTH, COSMOS) showed effects of a few months, and no study shows that changing a clock changes health outcomes.",
+"typical_protocol": "Blood or saliva DNA methylation array scored with algorithms such as GrimAge, PhenoAge or DunedinPACE.",
+"risks": "Misleading results, anxiety and unnecessary supplement or treatment spending; no direct physical risk.",
+"latest": "2026: Aging Cell study showed biological (not just technical) unreliability of clocks; a 2026 review catalogued 41 human intervention studies with next-generation clocks.",
+"key_refs": [
+{
+"title": "Biological Versus Technical Reliability of Epigenetic Clocks and Implications for Disease Prognosis and Intervention Response",
+"journal_year": "Aging Cell 2026",
+"url": "https://pubmed.ncbi.nlm.nih.gov/42525215/"
+},
+{
+"title": "A computational solution for bolstering reliability of epigenetic clocks: Implications for clinical trials and longitudinal tracking",
+"journal_year": "Nat Aging 2022",
+"url": "https://pubmed.ncbi.nlm.nih.gov/36277076/"
+},
+{
+"title": "Turning back time: a comprehensive list of interventions that decrease next-generation epigenetic aging clocks in humans",
+"journal_year": "Front Genet 2026",
+"url": "https://pubmed.ncbi.nlm.nih.gov/42294499/"
+}
+]
+},
+{
+"name": "Continuous glucose monitoring in people without diabetes",
+"category": "testing",
+"evidence_grade": "C",
+"direction": "unknown",
+"bottom_line": "Glucose monitors in non-diabetic adults may nudge some dietary choices but have no demonstrated health benefit.",
+"evidence_summary": "A 2026 systematic review (12 studies) found that visible glucose feedback may modestly reduce carbohydrate intake and glycaemic load when paired with structured education (low-certainty evidence), with no clear effect on physical activity and insufficient evidence on psychosocial benefit or harm. No trial shows effects on diabetes incidence, cardiovascular events or mortality, and normal glucose variability in healthy people is poorly defined.",
+"typical_protocol": "Studies: 10-14 day sensor wear, usually within a diet-education programme lasting about 8 weeks.",
+"risks": "Unnecessary food restriction and anxiety, sensor inaccuracy and skin irritation, cost.",
+"latest": "2026: systematic review concluded durable or stand-alone benefit in adults without diabetes is not established.",
+"key_refs": [
+{
+"title": "Behavioral and Psychosocial Effects of Participant-Visible Continuous Glucose Monitoring in Adults Without Diabetes: A Systematic Review",
+"journal_year": "Medicina (Kaunas) 2026",
+"url": "https://pubmed.ncbi.nlm.nih.gov/42796420/"
+}
+]
+},
+{
+"name": "NIA Interventions Testing Program candidates (epicatechin, halofuginone, mitoglitazone and others)",
+"category": "drug",
+"evidence_grade": "D",
+"direction": "unknown",
+"bottom_line": "The NIA mouse programme keeps finding modest, mostly male-only lifespan extensions and many null results, none of which has human aging evidence.",
+"evidence_summary": "The 2021 cohort report found epicatechin (about 5%), halofuginone (about 9%) and mitoglitazone (about 9%) increased median lifespan in male mice only. The 2026 report tested eleven compounds or regimens and found none extended lifespan; pioglitazone and late-start mitoglitazone shortened female lifespan. A 2025 re-analysis of 42 ITP compounds found most act only in limited age windows and just 8 reduce late-life mortality. A 2026 overview counts 14 agents or combinations with significant lifespan extension, rapamycin being the strongest in both sexes.",
+"typical_protocol": "Mouse studies only: compounds mixed into chow from 7 months of age or later in genetically heterogeneous UM-HET3 mice at three sites.",
+"risks": "Not applicable to humans; several tested drugs shortened lifespan in female mice.",
+"latest": "2026: ITP reported eleven negative results including astaxanthin, alpha-ketoglutarate, meclizine and atorvastatin-telmisartan (GeroScience).",
+"key_refs": [
+{
+"title": "Extension of lifespan by epicatechin, halofuginone and mitoglitazone in male but not female genetically heterogeneous mice",
+"journal_year": "GeroScience 2026",
+"url": "https://pubmed.ncbi.nlm.nih.gov/40973907/"
+},
+{
+"title": "Astaxanthin, meclizine, mitoglitazone, pioglitazone, alpha-ketoglutarate, mifepristone, methotrexate, and atorvastatin-telmisartan do not increase lifespan in UM-HET3 mice",
+"journal_year": "GeroScience 2026",
+"url": "https://pubmed.ncbi.nlm.nih.gov/41843349/"
+},
+{
+"title": "Deciphering the timing and impact of life-extending interventions: temporal efficacy profiler distinguishes early, midlife, and senescence phase efficacies",
+"journal_year": "Nat Commun 2025",
+"url": "https://pubmed.ncbi.nlm.nih.gov/41258280/"
+},
+{
+"title": "Aging rate indicators and the search for anti-aging drugs",
+"journal_year": "Front Sci 2026",
+"url": "https://pubmed.ncbi.nlm.nih.gov/42872291/"
+}
+]
+}
+]
+}
