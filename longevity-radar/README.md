@@ -1,11 +1,13 @@
 # Longevity Radar
 
-A phone-friendly web app with four tabs:
+A phone-friendly web app with five tabs:
 
 - **Latest:** live feed of new peer-reviewed journal articles on longevity and peptides, newest first.
 - **Evidence:** 57 longevity interventions (lifestyle, drugs, supplements, procedures, tests), each graded A–D on peer-reviewed human evidence, with key trials, risks, latest developments and references.
 - **Peptides:** 36 peptides and related compounds graded for the use people take them for, with US regulatory status and a 2023–2026 timeline of FDA compounding changes.
-- **Who does what:** the longevity protocols that 17 well-known wealthy people have described publicly. Every item links to its source, is marked current, stopped or unknown, and says whether the person stated it or an outlet reported it. A "shared practices" panel links each common practice to its evidence grade.
+- **People:** the longevity protocols that 17 well-known wealthy people have described publicly. Every item links to its source, is marked current, stopped or unknown, and says whether the person stated it or an outlet reported it. A "shared practices" panel links each common practice to its evidence grade.
+
+- **Stocks:** 62 companies (38 public, plus private, acquired and wound-down ones) whose products appear in the app, each linked to the evidence for those products. Peptide and evidence cards show related tickers. Not investment advice: it maps who makes what and says nothing about valuation. Researched 6 Dec 2026; tickers and deal status change.
 
 No build step and no dependencies. Plain HTML/JS, with data in `data/`.
 

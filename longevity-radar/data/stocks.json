@@ -1,0 +1,887 @@
+{
+"reviewed": "2026-12-06",
+"companies": [
+{
+"name": "Novo Nordisk",
+"ticker": "NVO",
+"exchange": "NYSE (ADR); primary NOVO B, Nasdaq Copenhagen",
+"status": "public",
+"country": "Denmark",
+"segment": "GLP-1 & obesity",
+"products": "Wegovy/Ozempic/Rybelsus (semaglutide, approved); Wegovy pill (oral semaglutide 25 mg, FDA-approved Dec 2025); Wegovy HD 7.2 mg (FDA-approved Mar 2026); CagriSema (cagrilintide + semaglutide, NDA filed Dec 2025, FDA decision guided for Q4 2026)",
+"links": [
+"Semaglutide",
+"Cagrilintide (CagriSema)",
+"GLP-1 receptor agonists (semaglutide and related)"
+],
+"note": "Maker of semaglutide. FDA approved the Wegovy pill on 22 Dec 2025 and Wegovy HD (7.2 mg) on 19 Mar 2026. CagriSema was filed 18 Dec 2025; no FDA decision had been reported in sources checked as of early Dec 2026.",
+"source_url": "https://www.biospace.com/press-releases/novo-nordisk-files-for-fda-approval-of-cagrisema-the-first-once-weekly-combination-of-glp-1-and-amylin-analogues-for-weight-management"
+},
+{
+"name": "Eli Lilly",
+"ticker": "LLY",
+"exchange": "NYSE",
+"status": "public",
+"country": "USA",
+"segment": "GLP-1 & obesity",
+"products": "Mounjaro/Zepbound (tirzepatide, approved); Foundayo (orforglipron, oral non-peptide GLP-1, FDA-approved for obesity 1 Apr 2026); retatrutide (GIP/GLP-1/glucagon triple agonist, Phase 3 TRIUMPH readouts 2026; US BLA planned Q1 2027)",
+"links": [
+"Tirzepatide",
+"Retatrutide",
+"Orforglipron (NON-PEPTIDE comparator)",
+"GLP-1 receptor agonists (semaglutide and related)"
+],
+"note": "FDA approved Foundayo on 1 Apr 2026 under the national priority voucher pilot. Retatrutide Phase 3 results came out through 2026 (TRIUMPH-1 reported up to 28.3% weight loss at 80 weeks; in TRIUMPH-3 the MACE hazard ratio was not significant). Lilly says the US filing is planned for Q1 2027.",
+"source_url": "https://investor.lilly.com/news-releases/news-release-details/fda-approves-lillys-foundayotm-orforglipron-only-glp-1-pill"
+},
+{
+"name": "Pfizer",
+"ticker": "PFE",
+"exchange": "NYSE",
+"status": "public",
+"country": "USA",
+"segment": "Big pharma (other longevity drugs)",
+"products": "Metsera pipeline: MET-097i (injectable GLP-1, weekly/monthly, entering Phase 3) and MET-233i (amylin); Rapamune (sirolimus); Premarin (conjugated estrogens); vaccines Prevnar 20, Abrysvo (RSV), Comirnaty (COVID-19)",
+"links": [
+"Rapamycin / sirolimus (and everolimus)",
+"Menopausal hormone therapy",
+"Vaccination (zoster, influenza, pneumococcal, RSV, COVID-19)",
+"GLP-1 receptor agonists (semaglutide and related)"
+],
+"note": "Completed its acquisition of Metsera on 13 Nov 2025, after a bidding contest with Novo Nordisk. Pfizer stopped developing its own oral GLP-1, danuglipron, in Apr 2025 after a possible drug-induced liver injury in one participant.",
+"source_url": "https://www.pfizer.com/news/press-release/press-release-detail/pfizer-completes-acquisition-metsera"
+},
+{
+"name": "Metsera",
+"ticker": "MTSR",
+"exchange": "Nasdaq (former listing)",
+"status": "acquired",
+"acquirer_ticker": "PFE",
+"country": "USA",
+"segment": "GLP-1 & obesity",
+"products": "MET-097i (ultra-long-acting injectable GLP-1); MET-233i (monthly amylin analog); combination",
+"links": [
+"GLP-1 receptor agonists (semaglutide and related)"
+],
+"note": "Acquired by Pfizer on 13 Nov 2025 for $65.60/share in cash plus a CVR worth up to $20.65/share. It is no longer traded separately.",
+"source_url": "https://www.pfizer.com/news/press-release/press-release-detail/pfizer-completes-acquisition-metsera"
+},
+{
+"name": "Amgen",
+"ticker": "AMGN",
+"exchange": "Nasdaq",
+"status": "public",
+"country": "USA",
+"segment": "GLP-1 & obesity",
+"products": "MariTide (maridebart cafraglutide, monthly GLP-1 agonist/GIPR antagonist antibody-peptide; Phase 3 MARITIME program enrolling); Repatha (evolocumab, PCSK9, approved)",
+"links": [
+"GLP-1 receptor agonists (semaglutide and related)",
+"Lipid lowering (statins / LDL-C / ApoB)"
+],
+"note": "In Phase 2, MariTide showed up to about 20% weight loss (presented at ADA, Jun 2025). As of 2026 the Phase 3 MARITIME trials (obesity, type 2 diabetes, sleep apnea, cardiovascular) are enrolling, and no Phase 3 topline data have been reported.",
+"source_url": "https://www.amgen.com/newsroom/press-releases/2025/06/results-from-amgens-phase-2-obesity-study-of-monthly-maritide-presented-at-the-american-diabetes-association-85th-scientific-sessions"
+},
+{
+"name": "Roche",
+"ticker": "ROG",
+"exchange": "SIX Swiss Exchange (ROG; also RO bearer); US OTC ADR RHHBY",
+"status": "public",
+"country": "Switzerland",
+"segment": "GLP-1 & obesity",
+"products": "Enicepatide (CT-388, weekly GLP-1/GIP, Phase 3 ENITH-1/-2); petrelintide (amylin analog, co-developed with Zealand, Phase 3 ZUPREME-3/4/5 starting); CT-996 (oral GLP-1)",
+"links": [
+"GLP-1 receptor agonists (semaglutide and related)"
+],
+"note": "Roche reported 22.5% placebo-adjusted weight loss at 48 weeks for enicepatide (Phase 2, Jan 2026), and Phase 3 trials were under way by Sep 2026. It partnered with Zealand on petrelintide in Mar 2025.",
+"source_url": "https://www.roche.com/media/releases/med-cor-2026-09-22"
+},
+{
+"name": "AstraZeneca",
+"ticker": "AZN",
+"exchange": "US listing AZN; primary London Stock Exchange (AZN)",
+"status": "public",
+"country": "UK",
+"segment": "Big pharma (other longevity drugs)",
+"products": "Farxiga/Forxiga (dapagliflozin, SGLT2, approved); Crestor (rosuvastatin); elecoglipron (oral small-molecule GLP-1, licensed from Eccogene; moved to Phase 3 EMBOLD/ELUMINATE in 2026)",
+"links": [
+"SGLT2 inhibitors",
+"Lipid lowering (statins / LDL-C / ApoB)",
+"GLP-1 receptor agonists (semaglutide and related)"
+],
+"note": "Maker of dapagliflozin. In 2026 AstraZeneca moved elecoglipron into Phase 3 after the Phase 2b VISTA trial (11.8% weight loss at 36 weeks).",
+"source_url": "https://www.astrazeneca.com/media-centre/press-releases/2026/elecoglipron-an-oral-small-molecule-glp-1-ra-moves-to-phase-iii-programme.html"
+},
+{
+"name": "Zealand Pharma",
+"ticker": "ZEAL",
+"exchange": "Nasdaq Copenhagen",
+"status": "public",
+"country": "Denmark",
+"segment": "GLP-1 & obesity",
+"products": "Petrelintide (long-acting amylin analog, partnered with Roche; ZUPREME-1 Phase 2 up to 10.7% weight loss, Mar 2026; ZUPREME-2 in T2D up to 9.2% at 28 weeks, Oct 2026; Phase 3 starting); survodutide (originated by Zealand, licensed to Boehringer Ingelheim, Phase 3); dapiglutide",
+"links": [
+"GLP-1 receptor agonists (semaglutide and related)"
+],
+"note": "Petrelintide's Phase 2 weight loss in Mar 2026 came in below some expectations, though tolerability was described as placebo-like. Survodutide's SYNCHRONIZE Phase 3 data came out in Jun and Oct 2026 through its partner Boehringer Ingelheim.",
+"source_url": "https://www.roche.com/media/releases/med-cor-2026-03-05"
+},
+{
+"name": "Structure Therapeutics",
+"ticker": "GPCR",
+"exchange": "Nasdaq (ADS)",
+"status": "public",
+"country": "USA / China",
+"segment": "GLP-1 & obesity",
+"products": "Aleniglipron (oral small-molecule GLP-1 agonist; Phase 2b ACCESS 11.3% placebo-adjusted weight loss at 36 weeks, Dec 2025; Phase 3 planned to start Q3 2026)",
+"links": [
+"GLP-1 receptor agonists (semaglutide and related)"
+],
+"note": "An oral non-peptide GLP-1 that competes in the same class as orforglipron. The Phase 2b data were published in Nature Medicine in 2026.",
+"source_url": "https://www.nasdaq.com/press-release/structure-therapeutics-reports-positive-topline-data-access-program-its-once-daily"
+},
+{
+"name": "Viking Therapeutics",
+"ticker": "VKTX",
+"exchange": "Nasdaq",
+"status": "public",
+"country": "USA",
+"segment": "GLP-1 & obesity",
+"products": "VK2735 (dual GLP-1/GIP agonist): subcutaneous Phase 3 VANQUISH-1 (enrollment completed Nov 2025) and VANQUISH-2 (enrollment completed Mar 2026), both 78 weeks; oral VK2735 Phase 3 planned",
+"links": [
+"GLP-1 receptor agonists (semaglutide and related)"
+],
+"note": "Both Phase 3 trials are fully enrolled. I found no VANQUISH topline efficacy results as of early Dec 2026.",
+"source_url": "https://www.nasdaq.com/press-release/viking-therapeutics-announces-completion-enrollment-phase-3-vanquish-1-trial-vk2735"
+},
+{
+"name": "Altimmune",
+"ticker": "ALT",
+"exchange": "Nasdaq",
+"status": "public",
+"country": "USA",
+"segment": "GLP-1 & obesity",
+"products": "Pemvidutide (GLP-1/glucagon dual agonist; MASH Phase 3 PERFORMA planned to start 2H 2026; Breakthrough Therapy designation)",
+"links": [
+"GLP-1 receptor agonists (semaglutide and related)"
+],
+"note": "Altimmune has shifted its main focus from obesity to MASH, following 48-week Phase 2b IMPACT data. It guides to Phase 3 52-week data in 2029.",
+"source_url": "https://www.nasdaq.com/articles/altimmunes-phase-iii-mash-study-puts-2029-data-investor-focus"
+},
+{
+"name": "Terns Pharmaceuticals",
+"ticker": "TERN",
+"exchange": "Nasdaq",
+"status": "public",
+"country": "USA",
+"segment": "GLP-1 & obesity",
+"products": "TERN-601 (oral small-molecule GLP-1; discontinued Oct 2025); now focused on TERN-701 (CML, oncology)",
+"links": [
+"GLP-1 receptor agonists (semaglutide and related)"
+],
+"note": "Terns shelved its obesity program in Oct 2025. In Phase 2, TERN-601 reached at most 4.6% placebo-adjusted weight loss and showed liver signals. Its relevance to obesity is now historical.",
+"source_url": "https://www.fiercebiotech.com/biotech/terns-mothballs-obesity-program-after-phase-2-data-fall-short"
+},
+{
+"name": "Boehringer Ingelheim",
+"ticker": "",
+"exchange": "Not listed (family-owned)",
+"status": "private",
+"country": "Germany",
+"segment": "Big pharma (other longevity drugs)",
+"products": "Jardiance (empagliflozin, SGLT2, with Lilly); survodutide (GLP-1/glucagon dual agonist, licensed from Zealand; Phase 3 SYNCHRONIZE-1 and -2 reported 2026)",
+"links": [
+"SGLT2 inhibitors",
+"GLP-1 receptor agonists (semaglutide and related)"
+],
+"note": "Not investable. SYNCHRONIZE-2 reported up to 13.1% weight loss at 76 weeks (Oct 2026). An earlier report pointed to a 2027 filing.",
+"source_url": "https://www.ajmc.com/view/dual-agonist-survodutide-delivers-up-to-13-1-weight-loss-in-t2d"
+},
+{
+"name": "Rhythm Pharmaceuticals",
+"ticker": "RYTM",
+"exchange": "Nasdaq",
+"status": "public",
+"country": "USA",
+"segment": "Approved peptides",
+"products": "Imcivree (setmelanotide, MC4R agonist peptide; acquired hypothalamic obesity indication FDA-approved 19 Mar 2026)",
+"links": [],
+"note": "An approved melanocortin peptide for rare obesity. It is pharmacologically related to, but distinct from, Melanotan II and bremelanotide, so no app item is linked.",
+"source_url": "https://ir.rhythmtx.com/news-releases/news-release-details/rhythm-pharmaceuticals-announces-fda-approval-imcivreer-1"
+},
+{
+"name": "Palatin Technologies",
+"ticker": "PTNT",
+"exchange": "OTCQB (delisted from NYSE American, May 2025)",
+"status": "public",
+"country": "USA",
+"segment": "Approved peptides",
+"products": "Originator of Vyleesi (bremelanotide), which was sold to Cosette Pharmaceuticals (private) in Dec 2023/Jan 2024; now preclinical MC4R agonists for rare obesity; seeking a partner for bremelanotide + GLP-1 co-administration",
+"links": [
+"PT-141 / Bremelanotide"
+],
+"note": "Palatin no longer owns Vyleesi. NYSE American suspended trading in May 2025, and the stock moved to OTC under PTNT. It is a micro-cap.",
+"source_url": "https://ir.theice.com/press/news-details/2025/NYSE-American-to-Commence-Delisting-Proceedings-Against-Palatin-Technologies-Inc--PTN/default.aspx"
+},
+{
+"name": "Clinuvel Pharmaceuticals",
+"ticker": "CUV",
+"exchange": "ASX; US OTC ADR CLVLY",
+"status": "public",
+"country": "Australia",
+"segment": "Approved peptides",
+"products": "Scenesse (afamelanotide implant, alpha-MSH analog; approved for EPP in US/EU, Canada Jul 2026); vitiligo program (CUV105 topline expected Dec 2026)",
+"links": [],
+"note": "Maker of the only approved alpha-MSH analog (afamelanotide, sometimes associated with 'Melanotan I'). It is not Melanotan II, so no app item is linked. Health Canada approved Scenesse in Jul 2026.",
+"source_url": "https://www.clinuvel.com/2026/07/scenesse-approved-for-epp-in-canada-20260713/"
+},
+{
+"name": "Theratechnologies",
+"ticker": "THTX",
+"exchange": "Formerly Nasdaq/TSX",
+"status": "acquired",
+"acquirer_ticker": "",
+"country": "Canada",
+"segment": "Approved peptides",
+"products": "Egrifta SV / Egrifta WR (tesamorelin, GHRH analog; approved for HIV-associated abdominal fat; Egrifta WR launched Sep 2025)",
+"links": [
+"Tesamorelin"
+],
+"note": "Acquired on 25 Sep 2025 by CB Biotechnology, an affiliate of the private company Future Pak, for $3.01/share plus a CVR. There is no listed acquirer.",
+"source_url": "https://www.streetinsider.com/Basic+Content/Theratechnologies+Announces+Completion+of+Acquisition+by+Future+Pak/25377294.html"
+},
+{
+"name": "Lumos Pharma",
+"ticker": "LUMO",
+"exchange": "Formerly Nasdaq",
+"status": "acquired",
+"acquirer_ticker": "",
+"country": "USA",
+"segment": "Approved peptides",
+"products": "LUM-201 (oral ibutamoren, GH secretagogue; Phase 2 in pediatric GH deficiency, FDA-aligned Phase 3 design)",
+"links": [
+"MK-677 / Ibutamoren (NON-PEPTIDE)"
+],
+"note": "Taken private by Double Point Ventures (private) on 12 Dec 2024 for $4.25/share plus a CVR. This is the main clinical-stage ibutamoren program.",
+"source_url": "https://www.barchart.com/story/news/30033026/lumos-pharma-completes-successful-tender-offer-and-merger-with-double-point-ventures"
+},
+{
+"name": "SciClone Pharmaceuticals",
+"ticker": "6600",
+"exchange": "Formerly HKEX (delisted Jul 2024)",
+"status": "acquired",
+"acquirer_ticker": "",
+"country": "China / USA",
+"segment": "Approved peptides",
+"products": "Zadaxin (thymalfasin = thymosin alpha-1; approved in China and other markets)",
+"links": [
+"Thymosin alpha-1"
+],
+"note": "Taken private in Jul 2024 by GL Capital (via Silver Pegasus) for HK$18.8/share. It is no longer investable.",
+"source_url": "https://www.slaughterandmay.com/recent-work/usd1-13billion-privatisation-from-hkse-of-sciclone-pharmaceuticals/"
+},
+{
+"name": "Stealth BioTherapeutics",
+"ticker": "",
+"exchange": "Not listed (taken private Nov 2022; former Nasdaq: MITO)",
+"status": "private",
+"country": "USA",
+"segment": "Private longevity",
+"products": "Forzinity (elamipretide/SS-31; FDA accelerated approval for Barth syndrome, 19 Sep 2025); dry AMD Phase 3 ReNEW",
+"links": [
+"SS-31 / Elamipretide"
+],
+"note": "Not investable. Backed by Morningside Ventures, which took it private in 2022. Forzinity is the first approved mitochondria-targeted peptide, and its accelerated approval requires a confirmatory trial.",
+"source_url": "https://www.fda.gov/news-events/press-announcements/fda-grants-accelerated-approval-first-treatment-barth-syndrome"
+},
+{
+"name": "CohBar",
+"ticker": "CWBR",
+"exchange": "Formerly Nasdaq; merged into TuHURA Biosciences (Nasdaq: HURA)",
+"status": "acquired",
+"acquirer_ticker": "HURA",
+"country": "USA",
+"segment": "Geroscience biotech",
+"products": "Formerly developed mitochondria-derived peptide analogs (MOTS-c, humanin families); the successor, TuHURA, is an immuno-oncology company",
+"links": [
+"MOTS-c",
+"Humanin"
+],
+"note": "In May 2023, CohBar agreed to a reverse merger with Morphogenesis to form TuHURA Biosciences, which is focused on oncology. The MOTS-c/humanin work is no longer the company's focus. I did not confirm the exact closing date.",
+"source_url": "https://www.fiercebiotech.com/biotech/two-small-biotechs-morph-work-oncology-together"
+},
+{
+"name": "BioAge Labs",
+"ticker": "BIOA",
+"exchange": "Nasdaq",
+"status": "public",
+"country": "USA",
+"segment": "Geroscience biotech",
+"products": "BGE-102 (oral brain-penetrant NLRP3 inhibitor; Phase 2 cardiovascular-risk and DME proof-of-concept trials planned 2026); APJ agonist programs (first IND targeted by end of 2026); azelaprag discontinued Jan 2025",
+"links": [],
+"note": "A biotech built on human aging cohorts. In Jan 2025 it dropped azelaprag (apelin/APJ agonist given with GLP-1s) after liver-enzyme signals, and it raised $132M in Feb 2026.",
+"source_url": "https://www.barchart.com/story/news/1801764/bioage-labs-reports-first-quarter-2026-financial-results-and-provides-business-updates"
+},
+{
+"name": "Insilico Medicine",
+"ticker": "3696",
+"exchange": "HKEX Main Board (listed 30 Dec 2025)",
+"status": "public",
+"country": "Hong Kong / USA",
+"segment": "Geroscience biotech",
+"products": "Rentosertib (AI-discovered TNIK inhibitor for IPF; Phase 3 started in China Jul 2026); AI aging-research platform",
+"links": [],
+"note": "An AI-driven drug discovery company with an explicit aging-biology program. Its Dec 2025 Hong Kong IPO raised about HK$2.28B.",
+"source_url": "https://www.nasdaq.com/articles/insilico-medicine-debuts-hkex-first-ai-driven-biotech-under-chapter-805"
+},
+{
+"name": "Unity Biotechnology",
+"ticker": "UBX",
+"exchange": "Delisted from Nasdaq Aug 2025 (later OTC: UNBX)",
+"status": "delisted/wound down",
+"country": "USA",
+"segment": "Geroscience biotech",
+"products": "Former senolytic programs (UBX0101, UBX1325/foselutoclax); all development ceased",
+"links": [
+"Senolytics (dasatinib + quercetin, fisetin)"
+],
+"note": "The best-known public senolytics company has wound down. Stockholders approved dissolution on 18 Sep 2025, a certificate of dissolution was filed on 26 Sep 2025, and the proxy said it expected no distribution to shareholders.",
+"source_url": "https://www.sec.gov/Archives/edgar/data/1463361/000095017025091210/ubx-20250627.htm"
+},
+{
+"name": "Longeveron",
+"ticker": "LGVN",
+"exchange": "Nasdaq",
+"status": "public",
+"country": "USA",
+"segment": "Geroscience biotech",
+"products": "Laromestrocel (allogeneic mesenchymal stem cell infusion): Phase 2b aging frailty (published Cell Stem Cell, Feb 2026); HLHS pivotal ELPIS II (readout guided for Aug/Sep 2026); Alzheimer's",
+"links": [
+"Stem-cell and exosome infusions"
+],
+"note": "One of the few listed companies with a randomized trial of stem-cell infusion for age-related frailty. I could not confirm whether the ELPIS II results have been released. It is a micro-cap with financing risk.",
+"source_url": "https://www.barchart.com/story/news/418654/longeveron-results-of-phase-2b-clinical-trial-demonstrating-stem-cell-therapy-improved-condition-of-patients-with-age-related-frailty-published-in-cell-stem-cell"
+},
+{
+"name": "Klotho Neurosciences",
+"ticker": "KLTO",
+"exchange": "Nasdaq Capital Market (status uncertain)",
+"status": "public",
+"country": "USA",
+"segment": "Geroscience biotech",
+"products": "KLTO-101 / KLTO-202 (AAV secreted-klotho gene therapies for Alzheimer's/ALS; preclinical; Orphan Drug designation for ALS)",
+"links": [
+"Klotho",
+"Gene therapy (follistatin, klotho)"
+],
+"note": "The only listed pure-play klotho company. It is a sub-$1 micro-cap, and one data source flagged the symbol as inactive, so its listing status should be re-checked.",
+"source_url": "https://www.nasdaq.com/press-release/klotho-neurosciences-provides-shareholder-update-highlighting-recent-milestones-it"
+},
+{
+"name": "Niagen Bioscience (formerly ChromaDex)",
+"ticker": "NAGE",
+"exchange": "Nasdaq (was CDXC)",
+"status": "public",
+"country": "USA",
+"segment": "Supplements & NAD",
+"products": "Niagen (patented nicotinamide riboside ingredient); Tru Niagen consumer supplement; IV/injectable Niagen NR",
+"links": [
+"NAD+ precursors (NMN, NR)"
+],
+"note": "Changed its name from ChromaDex and its ticker from CDXC to NAGE on 19 Mar 2025. It is the main listed NR supplier.",
+"source_url": "https://www.businesswire.com/news/home/20250313578692/en/ChromaDex-Corp.-Announces-Name-Change-to-Niagen-Bioscience-Inc.-and-New-Ticker-Symbol-NAGE-Effective-March-19-2025"
+},
+{
+"name": "Haleon",
+"ticker": "HLN",
+"exchange": "NYSE (ADR); primary London Stock Exchange (HLN)",
+"status": "public",
+"country": "UK",
+"segment": "Supplements & NAD",
+"products": "Centrum / Centrum Silver multivitamins (the multivitamin tested in the COSMOS trials, originally supplied when the brand was Pfizer Consumer)",
+"links": [
+"Daily multivitamin (COSMOS)"
+],
+"note": "Owner of Centrum. Pooled COSMOS cognitive substudies suggest about 2 years less cognitive aging. Haleon's marketing cites a larger figure from a single substudy.",
+"source_url": "https://www.nasdaq.com/press-release/centrum-silver-is-now-clinically-shown-to-support-cognitive-health-in-older-adults"
+},
+{
+"name": "Amarin",
+"ticker": "AMRN",
+"exchange": "Nasdaq (ADS)",
+"status": "public",
+"country": "Ireland / USA",
+"segment": "Supplements & NAD",
+"products": "Vascepa/Vazkepa (icosapent ethyl, prescription EPA omega-3; REDUCE-IT); EU rights licensed to Recordati",
+"links": [
+"Omega-3 fatty acids (fish oil)",
+"Lipid lowering (statins / LDL-C / ApoB)"
+],
+"note": "Maker of the prescription omega-3 with a cardiovascular-outcome label. Revenue is declining under generic competition, and the board approved a 1-for-20 ADS reverse split.",
+"source_url": "https://www.amarincorp.com/news-and-media/amarin-reports-fourth-quarter-and-full-year-2025-financial"
+},
+{
+"name": "Nestlé",
+"ticker": "NESN",
+"exchange": "SIX Swiss Exchange; US OTC ADR NSRGY",
+"status": "public",
+"country": "Switzerland",
+"segment": "Supplements & NAD",
+"products": "Nestlé Health Science: equity stake in Amazentis/Timeline with rights to Urolithin A (Mitopure) in foods/supplements; Vital Proteins collagen peptides",
+"links": [
+"Urolithin A",
+"Collagen peptides",
+"Collagen peptides (oral)"
+],
+"note": "Gives listed-company exposure to urolithin A (through its stake in Amazentis since 2019) and to collagen supplements. These are a small part of a very large food company.",
+"source_url": "https://www.nestlehealthscience.com/newsroom/press-releases/nhs-amazentis-partnership"
+},
+{
+"name": "GRAIL",
+"ticker": "GRAL",
+"exchange": "Nasdaq",
+"status": "public",
+"country": "USA",
+"segment": "Diagnostics & testing",
+"products": "Galleri multi-cancer early detection blood test (sold as LDT; PMA submitted 29 Jan 2026; FDA advisory panel voted in favor on 23 Sep 2026)",
+"links": [
+"Multi-cancer early detection blood tests (Galleri)"
+],
+"note": "Spun out of Illumina in Jun 2024. The FDA panel voted 7-2 that benefits outweigh risks, but only 6-4 on effectiveness. No final FDA decision had been reported in sources checked as of early Dec 2026.",
+"source_url": "https://grail.com/press-releases/fda-advisory-committee-votes-in-favor-of-approval-of-grails-galleri-multi-cancer-early-detection-test/"
+},
+{
+"name": "Abbott Laboratories",
+"ticker": "ABT",
+"exchange": "NYSE",
+"status": "public",
+"country": "USA",
+"segment": "Diagnostics & testing",
+"products": "Lingo (OTC CGM biosensor for non-insulin users, US launch Sep 2024; Android Dec 2025); FreeStyle Libre; Cologuard and other Exact Sciences cancer-screening tests (acquired Mar 2026)",
+"links": [
+"Continuous glucose monitoring in people without diabetes"
+],
+"note": "Completed its acquisition of Exact Sciences on 23 Mar 2026 (reported value about $21-23B). Lingo is its consumer CGM for people without diabetes.",
+"source_url": "https://www.nasdaq.com/press-release/abbott-completes-acquisition-exact-sciences-2026-03-23"
+},
+{
+"name": "Exact Sciences",
+"ticker": "EXAS",
+"exchange": "Formerly Nasdaq (last traded 20 Mar 2026)",
+"status": "acquired",
+"acquirer_ticker": "ABT",
+"country": "USA",
+"segment": "Diagnostics & testing",
+"products": "Cologuard (stool DNA colorectal screening); Oncotype DX; cancer screening pipeline",
+"links": [],
+"note": "Acquired by Abbott on 23 Mar 2026 and now a wholly owned subsidiary.",
+"source_url": "https://www.nasdaq.com/press-release/abbott-completes-acquisition-exact-sciences-2026-03-23"
+},
+{
+"name": "Dexcom",
+"ticker": "DXCM",
+"exchange": "Nasdaq",
+"status": "public",
+"country": "USA",
+"segment": "Diagnostics & testing",
+"products": "Stelo (first FDA-cleared OTC CGM, Mar 2024, adults not on insulin incl. people without diabetes; extended to children aged 2 and older in Jun 2026); G7",
+"links": [
+"Continuous glucose monitoring in people without diabetes"
+],
+"note": "In Jun 2026 the FDA cleared Stelo as the first OTC CGM for children, including children without diabetes.",
+"source_url": "https://fda.gov/news-events/press-announcements/fda-clears-first-over-counter-continuous-glucose-monitor-children"
+},
+{
+"name": "Guardant Health",
+"ticker": "GH",
+"exchange": "Nasdaq",
+"status": "public",
+"country": "USA",
+"segment": "Diagnostics & testing",
+"products": "Shield (FDA-approved blood test for colorectal cancer screening); Shield MCD multi-cancer detection (LDT, Breakthrough Device designation; selected for NCI Vanguard study; Asia launch with Manulife Apr 2026)",
+"links": [
+"Multi-cancer early detection blood tests (Galleri)"
+],
+"note": "A Galleri competitor in multi-cancer blood screening. Shield MCD is not FDA-approved. The app's 'Galleri' item is linked as the closest category.",
+"source_url": "https://www.marketscreener.com/news/guardant-health-and-manulife-launch-shield-multi-cancer-detection-test-in-hong-kong-singapore-and-t-ce7e5edad089f12c"
+},
+{
+"name": "Hims & Hers Health",
+"ticker": "HIMS",
+"exchange": "NYSE",
+"status": "public",
+"country": "USA",
+"segment": "Telehealth & compounding",
+"products": "Weight-loss telehealth: branded Wegovy (injection and pill) and Ozempic via Novo Nordisk collaboration (Mar 2026); compounded semaglutide now limited and no longer advertised; working with Lilly",
+"links": [
+"Semaglutide",
+"GLP-1 receptor agonists (semaglutide and related)"
+],
+"note": "In Mar 2026 Hims settled its dispute with Novo, which dropped its Feb 2026 lawsuit, and moved away from mass-marketed compounded GLP-1s after the FDA cited it in Feb 2026. Q3 2026 revenue was $890M, with a net loss.",
+"source_url": "https://www.fiercehealthcare.com/finance/hims-hers-reports-8904m-q3-revenue-tightens-2026-outlook"
+},
+{
+"name": "WW International (WeightWatchers)",
+"ticker": "WW",
+"exchange": "Nasdaq (relisted Jul 2025)",
+"status": "public",
+"country": "USA",
+"segment": "Telehealth & compounding",
+"products": "WeightWatchers clinical/telehealth GLP-1 prescribing (branded semaglutide/tirzepatide) plus behavioral program; menopause program",
+"links": [
+"GLP-1 receptor agonists (semaglutide and related)"
+],
+"note": "Emerged from a prepackaged Chapter 11 in Jun 2025, which cut $1.15B of debt, and relisted as WW in Jul 2025. Old equity holders were largely diluted.",
+"source_url": "https://corporate.ww.com/news/news-details/2025/WeightWatchers-Completes-Financial-Reorganization-Strengthens-Leadership-and-Expands-Program-Innovation-to-Support-Women-Through-Menopause/default.aspx"
+},
+{
+"name": "Merck & Co.",
+"ticker": "MRK",
+"exchange": "NYSE",
+"status": "public",
+"country": "USA",
+"segment": "Big pharma (other longevity drugs)",
+"products": "Lipfendra (enlicitide, first oral PCSK9 inhibitor, FDA-approved 16 Jul 2026; CV outcomes not yet shown); Capvaxive (pneumococcal vaccine)",
+"links": [
+"Lipid lowering (statins / LDL-C / ApoB)",
+"Vaccination (zoster, influenza, pneumococcal, RSV, COVID-19)"
+],
+"note": "Lipfendra was approved in Jul 2026 on the basis of about 56-59% LDL-C reductions. Its effect on cardiovascular events is not yet established.",
+"source_url": "https://www.fda.gov/news-events/press-announcements/fda-approves-first-oral-pcsk9-inhibitor-lower-ldl-cholesterol-adults-high-cholesterol"
+},
+{
+"name": "Novartis",
+"ticker": "NVS",
+"exchange": "NYSE (ADR); primary SIX Swiss Exchange (NOVN)",
+"status": "public",
+"country": "Switzerland",
+"segment": "Big pharma (other longevity drugs)",
+"products": "Leqvio (inclisiran, twice-yearly siRNA; ORION-4 outcomes trial positive topline Nov 2026); Reclast/Aclasta (zoledronic acid); Afinitor/Zortress (everolimus)",
+"links": [
+"Lipid lowering (statins / LDL-C / ApoB)",
+"Bisphosphonates (zoledronate mortality signal)",
+"Rapamycin / sirolimus (and everolimus)"
+],
+"note": "Topline ORION-4 results (23 Nov 2026) showed inclisiran reduced MACE. Full data are due in 1H 2027. Novartis also makes zoledronate and everolimus, the rapalog used in early mTOR-aging immune studies.",
+"source_url": "https://www.novartis.com/news/media-releases/twice-yearly-leqvio-inclisiran-reduced-cardiovascular-event-risk-first-outcomes-study-sirna-therapy-ascvd.md"
+},
+{
+"name": "GSK",
+"ticker": "GSK",
+"exchange": "NYSE (ADR); primary London Stock Exchange (GSK)",
+"status": "public",
+"country": "UK",
+"segment": "Big pharma (other longevity drugs)",
+"products": "Shingrix (recombinant zoster vaccine); Arexvy (RSV vaccine); influenza vaccines",
+"links": [
+"Vaccination (zoster, influenza, pneumococcal, RSV, COVID-19)"
+],
+"note": "GSK presented real-world studies linking Shingrix to lower dementia risk (AAIC 2025). It states that the evidence is observational and that Shingrix is not approved for dementia prevention.",
+"source_url": "https://www.gsk.com/en-gb/media/press-releases/gsk-highlights-new-findings-on-dementia-and-alzheimer-s-disease-at-aaic-2025-building-on-leadership-in-immunology-and-inflammation/"
+},
+{
+"name": "AbbVie",
+"ticker": "ABBV",
+"exchange": "NYSE",
+"status": "public",
+"country": "USA",
+"segment": "Big pharma (other longevity drugs)",
+"products": "AndroGel (testosterone gel); former Calico partner (fosigotifator and other programs)",
+"links": [
+"Testosterone therapy (TRAVERSE)"
+],
+"note": "A testosterone manufacturer; the TRAVERSE safety trial was industry-funded with AbbVie as lead sponsor. It ended its 11-year, roughly $1.75B Calico collaboration in Nov 2025 and laid off about 100 people.",
+"source_url": "https://www.biospace.com/business/abbvie-ends-11-year-relationship-with-calico-lays-off-100"
+},
+{
+"name": "Grifols",
+"ticker": "GRF",
+"exchange": "Bolsa de Madrid (GRF); Nasdaq ADR (GRFS)",
+"status": "public",
+"country": "Spain",
+"segment": "Big pharma (other longevity drugs)",
+"products": "AMBAR program (therapeutic plasma exchange with albumin replacement for mild-moderate Alzheimer's; AMBAR clinics network expanded Mar 2026); albumin, immunoglobulins",
+"links": [
+"Therapeutic plasma exchange"
+],
+"note": "The main listed sponsor of plasma-exchange trials in neurodegeneration. The AMBAR primary results were borderline (p=0.05), and the approach is not a regulator-approved Alzheimer's therapy.",
+"source_url": "https://www.grifols.com/en/view-news/-/news/grifols-invests-more-than-e-200-million-in-fighting-alzheimer-s"
+},
+{
+"name": "Demant",
+"ticker": "DEMANT",
+"exchange": "Nasdaq Copenhagen",
+"status": "public",
+"country": "Denmark",
+"segment": "Devices & hearing",
+"products": "Oticon hearing aids (e.g., Oticon Intent/Reveal), Philips-branded hearing aids, audiology clinics",
+"links": [
+"Hearing-loss treatment (hearing aids)"
+],
+"note": "Major hearing-aid maker. It raised its 2026 outlook after strong Q3 2026 hearing-aid growth.",
+"source_url": "https://www.hearingtracker.com/news/demant-raises-2026-outlook-as-its-hearing-aid-sales-surge-17-in-q3"
+},
+{
+"name": "Sonova",
+"ticker": "SOON",
+"exchange": "SIX Swiss Exchange",
+"status": "public",
+"country": "Switzerland",
+"segment": "Devices & hearing",
+"products": "Phonak hearing aids; Advanced Bionics cochlear implants; audiological care retail",
+"links": [
+"Hearing-loss treatment (hearing aids)"
+],
+"note": "The largest hearing-aid maker. It raised its FY2026/27 outlook after 9% local-currency growth in hearing instruments in the first half.",
+"source_url": "https://hearinghealthmatters.org/?p=45341"
+},
+{
+"name": "Amplifon",
+"ticker": "AMP",
+"exchange": "Euronext Milan",
+"status": "public",
+"country": "Italy",
+"segment": "Devices & hearing",
+"products": "Global hearing-care retail; since 30 Nov 2026 also owns GN Hearing (ReSound, Beltone, Interton brands)",
+"links": [
+"Hearing-loss treatment (hearing aids)"
+],
+"note": "Completed its acquisition of GN Hearing from GN Store Nord on 30 Nov 2026 (about EUR 2.3B; EUR 1.69B cash plus 56M shares). This makes it a combined hearing-aid retailer and manufacturer.",
+"source_url": "https://www.hearingtracker.com/news/amplifon-completes-gn-hearing-acquisition-creating-globally-integrated-hearing-aid-retailer-manufacturer"
+},
+{
+"name": "GN Store Nord",
+"ticker": "GN",
+"exchange": "Nasdaq Copenhagen",
+"status": "public",
+"country": "Denmark",
+"segment": "Devices & hearing",
+"products": "Formerly ReSound/GN Hearing (sold to Amplifon, closed 30 Nov 2026); retains GN Audio/Jabra and about 17% of Amplifon",
+"links": [
+"Hearing-loss treatment (hearing aids)"
+],
+"note": "No longer a direct hearing-aid maker after Nov 2026. Its remaining hearing exposure is the roughly 17% Amplifon stake.",
+"source_url": "https://www.hearingtracker.com/news/amplifon-completes-gn-hearing-acquisition-creating-globally-integrated-hearing-aid-retailer-manufacturer"
+},
+{
+"name": "Apple",
+"ticker": "AAPL",
+"exchange": "Nasdaq",
+"status": "public",
+"country": "USA",
+"segment": "Devices & hearing",
+"products": "Hearing Aid Feature for AirPods Pro (first FDA-authorized OTC hearing-aid software, Sep 2024); sleep tracking on Apple Watch",
+"links": [
+"Hearing-loss treatment (hearing aids)",
+"Sleep duration and regularity"
+],
+"note": "Consumer earbuds became OTC hearing aids for mild-to-moderate loss via the FDA's De Novo authorization in Sep 2024. This is a tiny part of Apple's business.",
+"source_url": "https://www.fda.gov/news-events/press-announcements/fda-authorizes-first-over-counter-hearing-aid-software"
+},
+{
+"name": "Oura",
+"ticker": "",
+"exchange": "Not yet listed (public S-1 filed 3 Sep 2026; proposed Nasdaq: OURA)",
+"status": "private",
+"country": "Finland / USA",
+"segment": "Private longevity",
+"products": "Oura Ring (sleep, HRV, temperature tracking); about 5.0M paid members",
+"links": [
+"Sleep duration and regularity"
+],
+"note": "Not investable until any IPO prices; I could not confirm a pricing date. Backers include Fidelity, which led the Oct 2025 $900M+ Series E at about an $11B valuation, plus ICONIQ and Whale Rock.",
+"source_url": "https://www.fiercehealthcare.com/digital-health/smart-ring-maker-oura-files-go-public-pitching-investors-ai-driven-preventive-health"
+},
+{
+"name": "Calico Life Sciences",
+"ticker": "",
+"exchange": "Not listed; Alphabet subsidiary (parent ticker GOOGL/GOOG, Nasdaq)",
+"status": "private",
+"country": "USA",
+"segment": "Private longevity",
+"products": "Aging-biology research; fosigotifator (eIF2B activator; missed endpoints in ALS, early 2025); about 20 early programs",
+"links": [],
+"note": "Not directly investable; Alphabet is the only public route, and Calico is immaterial to it. AbbVie ended its collaboration in Nov 2025.",
+"source_url": "https://www.biospace.com/business/abbvie-ends-11-year-relationship-with-calico-lays-off-100"
+},
+{
+"name": "Altos Labs",
+"ticker": "",
+"exchange": "Not listed",
+"status": "private",
+"country": "USA / UK",
+"segment": "Private longevity",
+"products": "Cellular rejuvenation / partial reprogramming research; acquired Dorian Therapeutics (senoblockers) May 2025; no disclosed clinical candidate as of late 2026",
+"links": [
+"Partial epigenetic reprogramming (OSK / Yamanaka factors)",
+"Senolytics (dasatinib + quercetin, fisetin)"
+],
+"note": "Not investable. Launched in 2022 with about $3B, with reported backers including Yuri Milner and Jeff Bezos. It hired Joan Mannick as CMO in Aug 2025.",
+"source_url": "https://longevity.technology/news/altos-labs-snaps-up-dorian-therapeutics/"
+},
+{
+"name": "Retro Biosciences",
+"ticker": "",
+"exchange": "Not listed",
+"status": "private",
+"country": "USA",
+"segment": "Private longevity",
+"products": "RTR242 (oral autophagy-targeting pill for Alzheimer's; Phase 1 in Australia from Dec 2025, expanded cohorts); blood/HSC reprogramming programs",
+"links": [
+"Partial epigenetic reprogramming (OSK / Yamanaka factors)"
+],
+"note": "Not investable. Sam Altman funded its $180M seed. It raised at a $1.8B valuation in May 2026 in a round led by 4P Capital.",
+"source_url": "https://www.statnews.com/2026/05/22/retro-biosciences-longevity-valuation/"
+},
+{
+"name": "NewLimit",
+"ticker": "",
+"exchange": "Not listed",
+"status": "private",
+"country": "USA",
+"segment": "Private longevity",
+"products": "Epigenetic reprogramming medicines (lead: liver hepatocyte rejuvenation; human trials targeted for 2027)",
+"links": [
+"Partial epigenetic reprogramming (OSK / Yamanaka factors)"
+],
+"note": "Not investable. Co-founded by Brian Armstrong (Coinbase). It raised a $435M Series C in Jun 2026 at a reported $3.1B valuation, reported as led by Founders Fund. Kleiner Perkins and Lilly are earlier investors.",
+"source_url": "https://longevity.technology/news/no-limits-newlimit-lands-435m-ahead-of-human-trials/"
+},
+{
+"name": "Life Biosciences",
+"ticker": "",
+"exchange": "Not listed",
+"status": "private",
+"country": "USA",
+"segment": "Private longevity",
+"products": "ER-100 (AAV-delivered OSK partial epigenetic reprogramming for glaucoma/NAION; FDA IND cleared Jan 2026; first patient dosed Jun 2026)",
+"links": [
+"Partial epigenetic reprogramming (OSK / Yamanaka factors)",
+"Gene therapy (follistatin, klotho)"
+],
+"note": "Not investable. Co-founded by David Sinclair. This is the first partial-reprogramming therapy to reach human trials; the Phase 1 tests safety only.",
+"source_url": "https://www.healio.com/news/ophthalmology/20260309/fda-clears-investigational-new-drug-application-for-er100"
+},
+{
+"name": "Loyal",
+"ticker": "",
+"exchange": "Not listed",
+"status": "private",
+"country": "USA",
+"segment": "Private longevity",
+"products": "LOY-002 (daily pill for senior-dog lifespan extension; FDA CVM accepted efficacy (Feb 2025) and safety (Jan 2026) sections; manufacturing section pending; STAY study ongoing)",
+"links": [],
+"note": "Not investable; VC-backed. No conditional approval had been reported in sources checked, and Loyal expects the final technical section in 2027.",
+"source_url": "https://loyal.com/posts/loy-002-tas-announcement"
+},
+{
+"name": "Cambrian Bio",
+"ticker": "",
+"exchange": "Not listed",
+"status": "private",
+"country": "USA",
+"segment": "Private longevity",
+"products": "Distributed 'pipeline company' model for geroscience drugs (e.g., Amplifier Therapeutics, AMPK/exercise-mimetic; other spinouts)",
+"links": [],
+"note": "Not investable. CEO is James Peyer, and the company has raised about $160M+ since 2019. I found no verified 2025-2026 milestones.",
+"source_url": "https://research.contrary.com/reports/cambrian"
+},
+{
+"name": "Juvenescence",
+"ticker": "",
+"exchange": "Not listed",
+"status": "private",
+"country": "UK",
+"segment": "Private longevity",
+"products": "PAI-1 inhibitor MDI-2517 (Phase 1 completed Feb 2026; Phase 2 planned); CD38 inhibitor and ketone programs; portfolio investments (e.g., LyGenesis)",
+"links": [
+"NAD+ precursors (NMN, NR)"
+],
+"note": "Not investable. Raised Series B tranches in 2025, with M42 among investors; reported totals vary by source. Its CD38 program targets NAD+ decline but is not an NAD precursor.",
+"source_url": "https://www.bioworld.com/articles/720351-juvenescences-76m-to-advance-cd38-ketone-drugs-to-clinic"
+},
+{
+"name": "Rejuvenate Bio",
+"ticker": "",
+"exchange": "Not listed",
+"status": "private",
+"country": "USA",
+"segment": "Private longevity",
+"products": "One-shot combination gene therapies (Church lab-derived, including FGF21/sTGFbR2/klotho combinations) for dogs (mitral valve disease, osteoarthritis), then humans",
+"links": [
+"Gene therapy (follistatin, klotho)",
+"Klotho"
+],
+"note": "Not investable. Co-founded by George Church. It has an animal-health partnership for canine osteoarthritis. I found no verified 2025-2026 news.",
+"source_url": "https://longevity.technology/news/rejuvenate-bio-makes-progress-on-osteoarthritis-gene-therapy-for-dogs/"
+},
+{
+"name": "Amazentis / Timeline",
+"ticker": "",
+"exchange": "Not listed",
+"status": "private",
+"country": "Switzerland",
+"segment": "Private longevity",
+"products": "Mitopure (urolithin A) supplements and topical skin products",
+"links": [
+"Urolithin A"
+],
+"note": "Not investable directly. Investors include Nestlé Health Science and L'Oréal (through its BOLD fund).",
+"source_url": "https://www.businesswire.com/news/home/20251103419543/en/Timeline-Continues-to-Build-the-Most-Clinically-Researched-Longevity-Products-Targeting-Immune-Brain-and-Muscle-Aging"
+},
+{
+"name": "Function Health",
+"ticker": "",
+"exchange": "Not listed",
+"status": "private",
+"country": "USA",
+"segment": "Private longevity",
+"products": "Consumer lab-testing memberships (100+ biomarkers); full-body MRI through Ezra (acquired May 2025; $499 scan)",
+"links": [
+"Whole-body MRI screening"
+],
+"note": "Not investable. Reported valuation is about $2B+ (Bloomberg, 2025). Co-founded by Mark Hyman and others; backers include celebrity investors.",
+"source_url": "https://www.fiercehealthcare.com/health-tech/function-health-acquires-ezra-combine-lab-testing-and-ai-powered-medical-imaging"
+},
+{
+"name": "Prenuvo",
+"ticker": "",
+"exchange": "Not listed",
+"status": "private",
+"country": "USA / Canada",
+"segment": "Private longevity",
+"products": "Whole-body MRI screening clinics (about 26 clinics); research biobank network launched Sep 2026",
+"links": [
+"Whole-body MRI screening"
+],
+"note": "Not investable. Its $120M Series B (disclosed Feb 2025) was co-led by Forerunner, Left Lane and Felicis. The American College of Radiology does not endorse asymptomatic whole-body imaging.",
+"source_url": "https://radiologybusiness.com/topics/healthcare-management/healthcare-economics/whole-body-mri-radiology-group-prenuvo-raises-120m-launches-new-scan-services"
+},
+{
+"name": "Fountain Life",
+"ticker": "",
+"exchange": "Not listed",
+"status": "private",
+"country": "USA",
+"segment": "Private longevity",
+"products": "Membership longevity clinics (advanced imaging incl. full-body MRI, lab panels); priced at about $21K/year",
+"links": [
+"Whole-body MRI screening"
+],
+"note": "Not investable. Co-founded by Tony Robbins and Peter Diamandis. Raised an $18M Series B led by EOS Ventures in Aug 2025.",
+"source_url": "https://techcrunch.com/2025/08/13/tony-robbins-and-peter-diamandis-longevity-company-fountain-life-raises-18m"
+},
+{
+"name": "Hevolution Foundation",
+"ticker": "",
+"exchange": "Not applicable (nonprofit foundation)",
+"status": "private",
+"country": "Saudi Arabia",
+"segment": "Private longevity",
+"products": "Geroscience research grants (over $400M launched by 2025); Global Healthspan Summit; XPRIZE Healthspan sponsor",
+"links": [],
+"note": "A funder, not a company, and not investable. Backed by the Saudi government.",
+"source_url": "https://longevity.technology/news/hevolution-announces-400-million-surge-in-healthspan-funding/"
+}
+],
+"notes": "Caveats: (1) I could not confirm several late-2026 events: FDA final decisions on Galleri (panel Sep 2026) and CagriSema (guided Q4 2026); Viking VANQUISH topline results; Longeveron ELPIS II results; whether Oura's IPO has priced; Klotho Neurosciences' current Nasdaq status (one source says the symbol is inactive); the exact closing date of the CohBar/TuHURA merger. (2) Exchange details for AstraZeneca's US line (ADR vs direct NYSE listing) were not re-verified; check before display. (3) Not re-verified this session, though long-standing: Pfizer owns Rapamune and Premarin; Novartis owns Reclast and Afinitor; AbbVie owns AndroGel and sponsored TRAVERSE; Nestlé owns Vital Proteins; Merck's Capvaxive; Cambrian's spinout list. (4) No public pure plays exist for BPC-157, TB-500, GHK-Cu, Epitalon, Semax/Selank, DSIP, KPV, LL-37, Kisspeptin, FOXO4-DRI (Cleara, private), 5-Amino-1MQ, Follistatin 344, IGF-1 LR3, Melanotan II, Cerebrolysin (EVER Pharma, private), sermorelin, metformin, acarbose, creatine, hyperbaric oxygen, or epigenetic-clock testing (TruDiagnostic and Tally Health are private), so those items have no company link. (5) Candidates I deliberately left out because I could not verify their status in this session: Ascendis (Skytrofa), Bachem/PolyPeptide (peptide CDMOs), AlzChem (Creapure creatine), Darling/Rousselot (collagen), Bayer (acarbose, menopause), Quest/Labcorp, LifeMD, Sanofi/Moderna vaccines, Exact's own multi-cancer test. (6) Several funding totals for private companies come from secondary sources and vary. (7) This is reference information only, not investment advice; tickers and statuses change and should be re-checked before display."
+}
