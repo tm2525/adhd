@@ -1,0 +1,1820 @@
+{
+ "date": "2026-12-07",
+ "sections": {
+  "phd": [
+   {
+    "key": "doi:10.64784/425",
+    "pmid": null,
+    "doi": "10.64784/425",
+    "title": "Beyond Hemodynamic Rescue: Patient Selection, Extracorporeal Circulatory Support, and Neurologically Favorable Survival in Refractory Cardiogenic Shock and Cardiac Arrest",
+    "journal": "IECCMEXICO",
+    "pub_date": "2026-12-02",
+    "pub_types": [
+     "Article"
+    ],
+    "abstract": "Extracorporeal circulatory support has emerged as an advanced therapeutic strategy for refractory cardiogenic shock and refractory cardiac arrest; however, its impact on survival and neurological recovery remains controversial. This study aimed to critically analyze clinical, physiological, prognostic, and organizational determinants influencing patient selection for venoarterial extracorporeal membrane oxygenation (VA-ECMO) and extracorporeal cardiopulmonary resuscitation (ECPR), emphasizing survival with favorable neurological outcomes. A structured narrative synthesis integrates evidence from randomized controlled trials, observational investigations, reviews, and international clinical recommendations. The analysis focuses on patient selection, shock severity, physiological reversibility, intervention timing, ventricular unloading, treatment-related complications, and neurological recovery. ECLS-SHOCK reported 30-day mortality rates of 47.8% with early extracorporeal support and 49.0% with usual medical care, without a statistically significant difference, while identifying increased hemorrhagic and vascular complications. ARREST reported improved survival in highly selected patients with refractory ventricular fibrillation, whereas Prague OHCA and INCEPTION did not establish statistically significant improvements in their respective primary outcomes. Observational evidence suggested an association between adjunctive left ventricular unloading and lower mortality, although additional complications and residual confounding limited causal interpretation. Physiological restoration of circulation does not necessarily ensure meaningful clinical recovery. Patient selection requires integration of cardiovascular etiology, shock severity, organ dysfunction, neurological prognosis, and institutional capabilities. VA-ECMO and ECPR should be considered individualized therapeutic strategies rather than universally beneficial interventions. Further prospective research is required to establish optimal selection criteria, clarify the effectiveness of adjunctive interventions, and improve long-term neurological and functional outcomes.",
+    "url": "https://doi.org/10.64784/425",
+    "flags": [],
+    "themes": [
+     "unloading",
+     "neuro",
+     "outcomes"
+    ],
+    "score": 1.8,
+    "score_parts": {
+     "profile": 1.0,
+     "cosine": 0.0694,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.3,
+     "phd_boost": 0.5,
+     "boosted_for": [
+      "Randomized Controlled Trial (text)"
+     ]
+    },
+    "sources": [
+     "openalex"
+    ],
+    "queries": [
+     "phd:openalex[4]"
+    ],
+    "streams": [
+     "phd"
+    ]
+   },
+   {
+    "key": "pmid:43137881",
+    "pmid": "43137881",
+    "doi": "10.1186/s40635-026-01008-x",
+    "title": "Effect of peripheral veno-arterial extracorporeal membrane oxygenation on left ventricular end-diastolic pressure: a systematic review of animal models.",
+    "journal": "Intensive Care Med Exp",
+    "pub_date": "2026-12-04",
+    "pub_types": [
+     "Journal Article",
+     "Review"
+    ],
+    "abstract": "BACKGROUND: Peripheral veno-arterial extracorporeal membrane oxygenation (VA-ECMO) is widely assumed to increase left ventricular (LV) afterload and end-diastolic pressure (LVEDP), driving routine use of LV unloading devices. However, the net haemodynamic effect plausibly depends on residual LV function, aortic valve behaviour, ECMO flow, vascular resistance, ventricular interdependence, and LV compliance. The assumption rests on preclinical evidence that has not been systematically appraised.\nOBJECTIVES: To systematically review preclinical cardiogenic shock models deploying peripheral VA-ECMO and characterise the direction and determinants of LVEDP change.\nMETHODS: Following PRISMA 2020 and a registered protocol, PubMed (MEDLINE), Embase and Web of Science were searched to September 2026, and risk of bias was assessed with the SYRCLE tool. Within-animal comparisons of VA-ECMO alone were counted by direction of LVEDP change and, where values allowed, classified against a ± 2 mmHg threshold.\nRESULTS: Twenty-five studies (18 swine, 5 canine, 2 ovine) were included, which contributed 26 model comparisons of VA-ECMO. LVEDP rose in 12, fell in 12 and did not change in 2. Of 20 quantifiable changes, 6 were rises and 6 were falls of more than 2 mmHg. From the pre-support shock or heart-failure state to maximal VA-ECMO support, LVEDP rose in 5 of 13 animal groups, and by more than 2 mmHg in 1 of 8 where absolute LVEDP values were available. Where the only baseline measurement was the first on-support measurement, 7 of 13 comparisons demonstrated a rise. Risk of bias was high or unclear across most domains, significantly tempering interpretation.\nCONCLUSIONS: The effect of VA-ECMO on LVEDP is bidirectional and may be shock-model dependent. The prevailing assumption that VA-ECMO uniformly raises LV filling pressures is not supported by preclinical evidence.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43137881/",
+    "flags": [],
+    "themes": [
+     "unloading"
+    ],
+    "score": 1.3647,
+    "score_parts": {
+     "profile": 0.665,
+     "cosine": 0.0462,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.2,
+     "phd_boost": 0.5,
+     "boosted_for": [
+      "Systematic Review (text)"
+     ]
+    },
+    "sources": [
+     "europepmc",
+     "openalex",
+     "pubmed"
+    ],
+    "queries": [
+     "phd:europepmc[2]",
+     "phd:openalex[2]",
+     "phd:openalex[4]",
+     "phd:unloading_on_ecmo"
+    ],
+    "streams": [
+     "phd"
+    ]
+   },
+   {
+    "key": "pmid:42805363",
+    "pmid": "42805363",
+    "doi": "10.1016/j.ahj.2026.107616",
+    "title": "Individualized or conventional transfusion strategy during veno-arterial extracorporeal membrane oxygenation support (ICONE study): Rationale and design of a prospective multicentre randomized controlled trial.",
+    "journal": "Am Heart J",
+    "pub_date": "2026-09-28",
+    "pub_types": [
+     "Journal Article",
+     "Randomized Controlled Trial",
+     "Multicenter Study"
+    ],
+    "abstract": "BACKGROUND: Red blood cell (RBC) transfusion practices during veno-arterial extracorporeal membrane oxygenation (VA-ECMO) are heterogeneous, and the benefit-harm balance remains uncertain. Current recommendations rely on predefined hemoglobin thresholds and do not provide criteria for individualized transfusion. As the primary goal of RBC transfusion is to optimize oxygen delivery (DO₂) to meet oxygen consumption (VO₂), a strategy guided by a surrogate of DO₂/VO₂ mismatch-central venous oxygen saturation (ScvO₂)-may be more appropriate than fixed liberal transfusion thresholds.\nMETHODS: ICONE is a multicenter, randomized, controlled trial comparing 2 transfusion strategies in adult patients supported by VA-ECMO for refractory cardiogenic shock. Patients are randomized 1:1 and stratified according to postcardiotomy vs medical etiology to either individualized or conventional transfusion strategy. In the individualized group, transfusion is triggered by ScvO2 < 65% despite optimization of VO₂ determinants. In the conventional group, transfusion was triggered by hemoglobin <9 g/dL. The primary endpoint is the number of RBCs units transfused per day of ECMO support. Secondary outcomes include 28-day composite of major adverse outcomes (key secondary endpoint), 90-days all-cause mortality, rate of organ failure, transfusion-related immune and nonimmune complications (including human leucocyte antigen allosensitization) and cost effectiveness.\nRESULTS: A total of 236 patients provides 80% power to detect a 25% reduction in the primary endpoint and in key secondary outcomes using a 2-sided test at 0.05 significance level (considering hierarchical testing framework) and considering 5% drop out. The study was registered in April 2020 (NCT05699005; IDRCB 2021-A01925-36) and is currently recruiting.\nCONCLUSION: The ICONE trial may contribute to changing transfusion practice in VA-ECMO.\nCLINICAL TRIALS: The results of this clinical trial and any associated work will be posted in a registry. This clinical trial was registered with number NCT05699005 (ClinicalTrail.gov).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42805363/",
+    "flags": [],
+    "themes": [
+     "outcomes",
+     "registries"
+    ],
+    "score": 1.3194,
+    "score_parts": {
+     "profile": 0.419,
+     "cosine": 0.0291,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.4,
+     "phd_boost": 0.5,
+     "boosted_for": [
+      "Randomized Controlled Trial",
+      "Multicenter Study"
+     ]
+    },
+    "sources": [
+     "pubmed"
+    ],
+    "queries": [
+     "phd:core"
+    ],
+    "streams": [
+     "phd"
+    ]
+   },
+   {
+    "key": "doi:10.3389/fmed.2026.2039010",
+    "pmid": null,
+    "doi": "10.3389/fmed.2026.2039010",
+    "title": "Combined ECMO, IABP, and CRRT therapy for catecholamine-induced takotsubo syndrome complicated by autoimmune hemolytic anemia: a case report",
+    "journal": "Frontiers in Medicine",
+    "pub_date": "2026-12-03",
+    "pub_types": [
+     "Article"
+    ],
+    "abstract": "Background Takotsubo syndrome (TTS) is a relatively rare condition characterized by acute, rapid, and reversible left ventricular dysfunction. TTS can lead to serious complications, including cardiogenic shock and arrhythmias. Case summary We report the case of a patient who initially presented with acute pulmonary edema, followed by rapid hemodynamic deterioration that progressed to refractory cardiogenic shock and cardiac arrest. Subsequent evidence suggested that it may be TTS induced by pheochromocytoma, which may be complicated by autoimmune hemolytic anemia (AIHA). Given the severity of circulatory collapse, a series of supportive interventions were implemented, including venoarterial extracorporeal membrane oxygenation for circulatory stabilization, an intra-aortic balloon pump for left ventricular pressure unloading, and continuous renal replacement therapy for volume control, along with targeted AIHA-directed therapies. Following targeted organ function support, the patient ultimately recovered clinically. Conclusion This case highlights the importance of early identification and aggressive intervention for pheochromocytoma-induced TTS.",
+    "url": "https://doi.org/10.3389/fmed.2026.2039010",
+    "flags": [],
+    "themes": [
+     "unloading",
+     "renal"
+    ],
+    "score": 1.1835,
+    "score_parts": {
+     "profile": 0.684,
+     "cosine": 0.0475,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.0,
+     "phd_boost": 0.5
+    },
+    "sources": [
+     "openalex"
+    ],
+    "queries": [
+     "phd:openalex[4]"
+    ],
+    "streams": [
+     "phd"
+    ]
+   },
+   {
+    "key": "pmid:42775646",
+    "pmid": "42775646",
+    "doi": "10.1002/ccd.70916",
+    "title": "Planned Versus Standby V-A ECMO Strategy During High-Risk PCI: A Retrospective Cohort Study.",
+    "journal": "Catheter Cardiovasc Interv",
+    "pub_date": "2026-09-23",
+    "pub_types": [
+     "Journal Article",
+     "Observational Study",
+     "Comparative Study"
+    ],
+    "abstract": "BACKGROUND: The role of mechanical circulatory support (MCS) in high-risk percutaneous coronary intervention (HR-PCI) remains controversial, and the optimal timing of its initiation is not well defined. Veno-arterial extracorporeal membrane oxygenation (V-A ECMO) provides full hemodynamic support; however, comparative data on planned versus standby strategies are limited.\nAIM: To compare clinical outcomes of planned versus standby V-A ECMO support in patients undergoing elective HR-PCI, with a focus on the impact of timing of ECMO initiation.\nMETHODS: This single-center retrospective observational study included 74 consecutive patients who underwent high-risk PCI between 2019 and 2025 and were managed according to a preprocedurally determined V-A ECMO strategy. Before PCI, the multidisciplinary Heart Team selected either a planned strategy (n = 43), in which V-A ECMO was initiated before PCI, or a standby strategy (n = 31), in which ECMO equipment and vascular access were prepared in advance, but ECMO was initiated only in response to predefined intraprocedural hemodynamic deterioration. The primary endpoint was in-hospital major adverse cardiac and cerebrovascular events (MACCE), defined as a composite of death, myocardial infarction, stroke, and repeat revascularization.\nRESULTS: No statistically significant differences were observed in the measured baseline variables. ECMO support during PCI was required in 19/32 (61.3%) of patients in the standby-strategy group. The incidence of in-hospital MACCE was significantly higher in the standby-strategy group compared with the planned-strategy group (48.4% vs. 14.0%, p = 0.002). The standby-strategy group also had longer ICU stay (8 [5-12] vs. 6 [4-9] days, p = 0.03) and hospital stay (15 [11-20] vs. 12 [9-16] days, p = 0.02), as well as higher vasoactive-inotropic scores (p = 0.033). In multivariable analysis, the standby strategy was associated with higher odds of in-hospital MACCE after adjustment (adjusted OR, 4.20; 95% CI, 1.35-13.10; p = 0.013).\nCONCLUSIONS: In this single-center retrospective cohort of patients undergoing elective HR-PCI, a planned V-A ECMO strategy was associated with a lower incidence of in-hospital MACCE than a standby strategy. Given the nonrandomized treatment allocation, inclusion of standby patients who did not ultimately require ECMO, and limited number of events, these findings are hypothesis-generating and do not establish a causal benefit of planned ECMO or harm from rescue initiation.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42775646/",
+    "flags": [],
+    "themes": [
+     "neuro"
+    ],
+    "score": 1.1796,
+    "score_parts": {
+     "profile": 0.68,
+     "cosine": 0.0472,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.0,
+     "phd_boost": 0.5
+    },
+    "sources": [
+     "pubmed"
+    ],
+    "queries": [
+     "phd:unloading_on_ecmo"
+    ],
+    "streams": [
+     "phd"
+    ]
+   },
+   {
+    "key": "pmid:43130512",
+    "pmid": "43130512",
+    "doi": "10.1016/j.jaccas.2026.111766",
+    "title": "Awake VA-ECMO-Supported TAVR With Same-Procedure Decannulation in Biventricular Failure and Structural Shock.",
+    "journal": "JACC Case Rep",
+    "pub_date": "2026-12-03",
+    "pub_types": [
+     "Case Reports",
+     "Journal Article"
+    ],
+    "abstract": "BACKGROUND: Cardiogenic shock complicating severe aortic stenosis carries high early mortality, and profound left ventricular dysfunction with coexisting right ventricular impairment narrows tolerance for rapid ventricular pacing during transcatheter aortic valve replacement (TAVR).\nCASE SUMMARY: A 66-year-old man presented with decompensated heart failure and structural shock. Echocardiography demonstrated a left ventricular ejection fraction of 12%, a mean aortic gradient of 87.6 mm Hg, moderately reduced right ventricular function, and severe tricuspid regurgitation. TAVR was performed with planned veno-arterial extracorporeal membrane oxygenation (VA-ECMO) before valvuloplasty, followed by weaning and same-procedure decannulation. Ventricular function and pulmonary pressures improved in the following weeks.\nDISCUSSION: The combination of planned VA-ECMO, no endotracheal intubation, and immediate postprocedural decannulation is uncommon, and published series describe higher ejection fractions, lower gradients, and do not list cardiogenic shock as an indication. The case highlights a physiologically guided strategy for select extreme-risk patients.\nTAKE-HOME MESSAGE: This case illustrates the feasibility of planned VA-ECMO support with same-procedure decannulation in selected extreme-risk TAVR physiology.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43130512/",
+    "flags": [],
+    "themes": [
+     "weaning",
+     "outcomes"
+    ],
+    "score": 1.1449,
+    "score_parts": {
+     "profile": 0.745,
+     "cosine": 0.0517,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": -0.1,
+     "phd_boost": 0.5,
+     "boosted_for": [
+      "Case Reports"
+     ]
+    },
+    "sources": [
+     "pubmed"
+    ],
+    "queries": [
+     "phd:unloading_on_ecmo"
+    ],
+    "streams": [
+     "phd"
+    ]
+   },
+   {
+    "key": "pmid:43145447",
+    "pmid": "43145447",
+    "doi": "10.1186/s13054-026-06336-8",
+    "title": "Pump-controlled retrograde trial off in veno-arterial extracorporeal membrane oxygenation weaning: a scoping review of physiological rationale, protocol heterogeneity, and clinical application.",
+    "journal": "Crit Care",
+    "pub_date": "2026-09-16",
+    "pub_types": [
+     "Journal Article",
+     "Scoping Review",
+     "Review"
+    ],
+    "abstract": "BACKGROUND: Veno-arterial extracorporeal membrane oxygenation (V-A ECMO) is increasingly used for refractory cardiogenic shock; however, strategies to assess readiness for decannulation remain poorly defined. Although pump-controlled retrograde trial off (PCRTO) is a novel weaning assessment, its conceptual basis and clinical role remain unclear. This scoping review aimed to map the existing evidence on PCRTO in V-A ECMO, focusing on its methodological definition, implementation, monitoring strategies, and reported outcomes, and to identify key knowledge gaps.\nMETHODS: We conducted a scoping review following the established methodological guidelines and Preferred Reporting Items for Systematic reviews and Meta-Analyses extension for Scoping Reviews checklist. Using the Patient-Concept-Context framework, we included studies involving neonatal, pediatric, and adult patients supported with V-A ECMO who underwent PCRTO. MEDLINE, Embase, CENTRAL, and ClinicalTrials.gov were searched from inception without language or date restrictions. Two reviewers (YI and HM) independently screened studies and extracted data using a standardized charting form, and the findings were descriptively summarized.\nRESULTS: Twenty-one studies were included, predominantly case reports and case series, with limited observational data. PCRTO protocols substantially varied across studies, including differences in retrograde flow targets (commonly -0.5 to -1.0 L/min or -5 to -10 mL/kg/min), trial duration (minutes to several hours), and circuit management. Monitoring approaches were heterogeneous and frequently incorporated hemodynamic, metabolic, and echocardiographic parameters. Successful weaning was commonly reported; however, definitions of outcome and adverse events were inconsistent.\nCONCLUSIONS: PCRTO is a conceptually distinct weaning assessment in V-A ECMO that may provide additional physiological information beyond conventional flow reduction, particularly in evaluating right ventricular reserve. However, its definition, optimal protocol, and clinical effectiveness remain to be established. Further studies are required to standardize its physiological framework and clarify its role in V-A ECMO weaning.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43145447/",
+    "flags": [],
+    "themes": [
+     "weaning"
+    ],
+    "score": 1.0792,
+    "score_parts": {
+     "profile": 0.579,
+     "cosine": 0.0402,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.0,
+     "phd_boost": 0.5
+    },
+    "sources": [
+     "pubmed"
+    ],
+    "queries": [
+     "cardiothoracic:adjacent_ct",
+     "phd:adjacent_journals"
+    ],
+    "streams": [
+     "cardiothoracic",
+     "phd"
+    ]
+   },
+   {
+    "key": "pmid:43132949",
+    "pmid": "43132949",
+    "doi": "10.1007/s00431-026-07688-7",
+    "title": "Association of recorded first-24-h continuous-infusion unfractionated heparin dose with acute kidney injury in children receiving extracorporeal membrane oxygenation for medical indications: a multicenter retrospective cohort study.",
+    "journal": "Eur J Pediatr",
+    "pub_date": "2026-12-04",
+    "pub_types": [
+     "Journal Article",
+     "Multicenter Study",
+     "Article"
+    ],
+    "abstract": "UNLABELLED: This study aims to evaluate the association between the recorded first-24-h continuous-infusion unfractionated heparin (UFH) dose and acute kidney injury (AKI) recorded during extracorporeal membrane oxygenation (ECMO) in children supported for medical indications. This is a multicenter retrospective cohort study. The study was conducted in nine pediatric ECMO centers in China from January 2022 to December 2024. Children aged older than 1 month through 18 years who received ECMO for medical indications were included; postcardiotomy ECMO and extracorporeal cardiopulmonary resuscitation were excluded. Of 526 patients screened, 167 were included in the analytic cohort, which required ECMO support for at least 24 h and complete exposure, covariate, and outcome data. No interventions were implemented. The primary exposure was the actual cumulative dose delivered by continuous UFH infusion during the first 24 h, divided by 24 h. The primary outcome was AKI recorded during ECMO, defined by the renal component of the pediatric Sequential Organ Failure Assessment; patients with preexisting AKI were excluded. Eighty-six of 167 patients (51.5%) had AKI recorded during ECMO. In Firth logistic regression adjusted for 12 prespecified baseline covariates and center, each 1-U/kg/h higher recorded continuous-infusion UFH dose was associated with lower odds of AKI recorded during ECMO (adjusted odds ratio, 0.905; 95% CI, 0.845-0.959; P < .001). First-24-h lactate was lower across ascending dose bands (medians, 1.7, 1.4, and 1.1 mmol/L; P < .001), although pre-ECMO lactate was imbalanced and nonmonotonic across bands. Without center adjustment, the association was attenuated (adjusted odds ratio, 0.973; 95% CI, 0.934-1.012; P = .175).\nCONCLUSION: Higher recorded first-24-h continuous-infusion UFH dose was associated with lower odds of AKI recorded during pediatric ECMO for medical indications after adjustment for clinical factors and center. This observational association does not establish causality, renal protection, or a rationale for UFH dose escalation. Prospective validation using standardized anticoagulation measures and time-resolved AKI assessment is needed.\nWHAT IS KNOWN: • AKI is common in children on ECMO and is associated with longer support and higher in-hospital mortality. • Anticoagulation is usually titrated to ACT/aPTT targets, and most evidence concerns bleeding and thrombosis rather than renal outcomes.\nWHAT IS NEW: • In 167 children from nine centers, a higher recorded first-24-h UFH dose was associated with lower odds of AKI during ECMO.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43132949/",
+    "flags": [],
+    "themes": [
+     "anticoagulation",
+     "renal",
+     "outcomes",
+     "registries"
+    ],
+    "score": 1.0785,
+    "score_parts": {
+     "profile": 0.479,
+     "cosine": 0.0332,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.1,
+     "phd_boost": 0.5,
+     "boosted_for": [
+      "Multicenter Study"
+     ]
+    },
+    "sources": [
+     "europepmc",
+     "openalex",
+     "pubmed"
+    ],
+    "queries": [
+     "phd:core",
+     "phd:europepmc[0]",
+     "phd:openalex[0]"
+    ],
+    "streams": [
+     "phd"
+    ]
+   },
+   {
+    "key": "pmid:43126071",
+    "pmid": "43126071",
+    "doi": "10.1016/j.vhri.2026.102173",
+    "title": "Hospital Costs of Postcardiotomy Shock: A Multicenter Microcosting Analysis.",
+    "journal": "Value Health Reg Issues",
+    "pub_date": "2026-12-02",
+    "pub_types": [
+     "Journal Article",
+     "Article"
+    ],
+    "abstract": "OBJECTIVES: Data on hospital costs associated with postcardiotomy shock management, including venoarterial extracorporeal life support (VA-ECLS), are limited. The study aimed to quantify total postoperative hospital costs and identify cost drivers in patients classified by the modified Society for Cardiovascular Angiography and Interventions SHOCK stages and VA-ECLS therapy.\nMETHODS: This multicenter, retrospective study included 3664 cardiac surgery patients treated between January 2021 and June 2024. Patients were classified into Society for Cardiovascular Angiography and Interventions SHOCK stages A to E on postoperative day 1, and intra- or postoperative VA-ECLS were analyzed separately. Microcosting methodology was used and included all transactions exceeding €1000 or occurring ≥20 times during hospital stay. Pre- and intraoperative transactions were excluded. Stage-specific cost estimates were weighted by in-hospital mortality. VA-ECLS costs were stratified according to intra- versus postoperative implementation, including additional personnel requirements and daily therapy surcharges.\nRESULTS: The median total postoperative hospital costs for all patients were €10 541. Costs ranged from €9075 to €22 308 for conservatively treated patients (stages A to E) and from €62 785 to €73 750 for intra- and postoperative VA-ECLS patients. Hospital stay accounted for 81% of the total costs. With increasing shock severity, intensive care unit stay accounted for a progressively larger share of the total costs.\nCONCLUSIONS: This microcosting analysis of cardiac surgery patients showed that total postoperative in-hospital costs increase progressively with shock severity, with VA-ECLS patients representing a small, severely ill, and noninterchangeable subgroup with substantially higher resource use. Hospital stay, particularly intensive care unit stay, was the main cost driver across all shock stages and was disproportionately higher among VA-ECLS patients.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43126071/",
+    "flags": [],
+    "themes": [
+     "timing",
+     "outcomes",
+     "registries"
+    ],
+    "score": 1.0286,
+    "score_parts": {
+     "profile": 0.529,
+     "cosine": 0.0367,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.0,
+     "phd_boost": 0.5
+    },
+    "sources": [
+     "europepmc",
+     "openalex",
+     "pubmed"
+    ],
+    "queries": [
+     "phd:core",
+     "phd:europepmc[0]",
+     "phd:openalex[1]"
+    ],
+    "streams": [
+     "phd"
+    ]
+   },
+   {
+    "key": "pmid:43145488",
+    "pmid": "43145488",
+    "doi": "10.1186/s13054-026-06332-y",
+    "title": "Time-dependent effects of positive end-expiratory pressure on hemodynamics, respiratory mechanics and clinical outcomes in patients receiving veno-arterial extracorporeal membrane oxygenation.",
+    "journal": "Crit Care",
+    "pub_date": "2026-09-15",
+    "pub_types": [
+     "Journal Article",
+     "Observational Study",
+     "Multicenter Study"
+    ],
+    "abstract": "BACKGROUND: Over 50% of patients receiving veno-arterial extracorporeal membrane oxygenation (VA-ECMO) die, mostly due to inadequate cardiac recovery. Moderate-to-high positive end-expiratory pressure (PEEP) may positively influence cardiac recovery and survival by optimizing biventricular loading conditions through improved heart-lung interaction.\nMETHODS: Participants in the multicenter observational cohort study (PRECISE-ECLS) were eligible if they received VA-ECMO support for more than 24 h in one of the six participating Dutch ICUs (2016-2024) and had longitudinal PEEP data for the first 48 h. Hemodynamic and respiratory parameters were assessed over 5 days, stratified by PEEP group. Associations between cumulative PEEP exposure and outcomes, including 30-day VA-ECMO weaning failure as primary endpoint and mortality, were assessed using time-dependent joint models integrating longitudinal PEEP trajectories with time-to-event analyses.\nRESULTS: 409 VA-ECMO-supported patients (mean age 59 years, 70% male) were categorized into a low (≤ 8 cmH₂O; n = 191), intermediate (8.1-13.9 cmH₂O; n = 169), and high (≥ 14 cmH₂O; n = 49) PEEP group. PEEP levels were comparable before versus after VA-ECMO initiation (median difference 0 cmH₂O; IQR - 1 to 2). Compared with low PEEP, higher PEEP levels were applied to sicker patients and were not accompanied by clear adverse temporal trends in the hemodynamic or respiratory variables examined. Higher cumulative PEEP exposure was not significantly associated with the hazard of 30-day VA-ECMO weaning failure (HR 0.97, 95% CI 0.92-1.01) and mortality (HR 0.96, 95% CI 0.90-1.02).\nCONCLUSIONS: PEEP levels remained largely unchanged after VA-ECMO initiation. Higher PEEP was preferentially applied to patients with greater illness severity, and no consistent adverse temporal trends were observed in the measured hemodynamic or respiratory variables. Among patients surviving beyond the first 24 h, cumulative PEEP exposure was not significantly associated with 30-day risks of VA-ECMO weaning failure and mortality.\nTRIAL REGISTRATION: ClinicalTrials.gov; NCT05444764; first posted on July 6th, 2022.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43145488/",
+    "flags": [],
+    "themes": [
+     "weaning",
+     "outcomes",
+     "registries"
+    ],
+    "score": 1.0214,
+    "score_parts": {
+     "profile": 0.421,
+     "cosine": 0.0293,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.1,
+     "phd_boost": 0.5,
+     "boosted_for": [
+      "Multicenter Study"
+     ]
+    },
+    "sources": [
+     "pubmed"
+    ],
+    "queries": [
+     "cardiothoracic:adjacent_ct",
+     "phd:adjacent_journals"
+    ],
+    "streams": [
+     "cardiothoracic",
+     "phd"
+    ]
+   },
+   {
+    "key": "pmid:43141822",
+    "pmid": "43141822",
+    "doi": "10.5114/amsad/226079",
+    "title": "De novo percutaneous coronary intervention after ST-elevation myocardial infarction in older patients with prior coronary artery bypass grafting: demographic characteristics and clinical outcomes.",
+    "journal": "Arch Med Sci Atheroscler Dis",
+    "pub_date": "2026-09-30",
+    "pub_types": [
+     "Journal Article"
+    ],
+    "abstract": "INTRODUCTION: Primary percutaneous coronary intervention (PCI) is the standard reperfusion strategy for ST-elevation myocardial infarction (STEMI). However, contemporary real-world outcomes of de novo PCI in older adults with a history of coronary artery bypass grafting (CABG) are not well described. We compared in-hospital outcomes and 30-day readmissions after STEMI-related de novo PCI among older patients with and without prior CABG.\nMATERIAL AND METHODS: Using the Nationwide Readmissions Database (2016-2022), we identified patients aged ≥ 65 years hospitalized with a primary diagnosis of STEMI who underwent de novo PCI. Patients were stratified by prior CABG status. Multivariable logistic regression assessed in-hospital adverse events (including mortality). Among survivors, Cox proportional hazards models were used to evaluate 30-day all-cause readmissions.\nRESULTS: Among 194,958 patients, 9,929 (5.09%) had prior CABG, and 185,029 (94.91%) did not. After adjustment, prior CABG was associated with lower odds of acute kidney injury (AKI), cardiac arrest, cardiogenic shock, and vasopressor use. There were no significant differences in mechanical circulatory support, AKI requiring hemodialysis, ischemic stroke, hemorrhagic stroke, or in-hospital mortality. Among survivors, 30-day readmissions were more frequent among patients with prior CABG (12.79% vs. 10.48%; HR = 1.145, 95% CI: 1.021-1.217; p = 0.015). Mean time to readmission was similar (10.66 vs. 10.54 days; p = 0.757).\nCONCLUSIONS: In older STEMI patients undergoing de novo PCI, prior CABG was associated with similar in-hospital mortality and fewer in-hospital adverse events, but higher 30-day readmission risk. These findings suggest that while prior CABG may not worsen immediate outcomes, it identifies patients who may benefit from enhanced post-discharge follow-up and transitional care.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43141822/",
+    "flags": [],
+    "themes": [
+     "neuro",
+     "renal",
+     "outcomes"
+    ],
+    "score": 0.9468,
+    "score_parts": {
+     "profile": 0.447,
+     "cosine": 0.031,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.0,
+     "phd_boost": 0.5
+    },
+    "sources": [
+     "pubmed"
+    ],
+    "queries": [
+     "phd:shock_after_surgery"
+    ],
+    "streams": [
+     "phd"
+    ]
+   },
+   {
+    "key": "pmid:43144412",
+    "pmid": "43144412",
+    "doi": "10.7759/cureus.120686",
+    "title": "Non-occlusive Mesenteric Ischemia Following Venoarterial Extracorporeal Membrane Oxygenation for Postcardiotomy Cardiogenic Shock: A Case Report.",
+    "journal": "Cureus",
+    "pub_date": "2026-12-04",
+    "pub_types": [
+     "Case Reports",
+     "Journal Article",
+     "Article"
+    ],
+    "abstract": "Mesenteric ischemia is an infrequent but serious complication of cardiac surgery and venoarterial extracorporeal membrane oxygenation (VA-ECMO). Non-occlusive mesenteric ischemia (NOMI) may be difficult to recognize in critically ill patients, particularly when sedation or mechanical ventilation limits abdominal assessment. Reduced systemic flow, vasoconstrictor therapy, and impaired microvascular perfusion can produce substantial bowel injury without acute occlusion of a major mesenteric artery. A 64-year-old woman with hypertension, diabetes mellitus, dyslipidemia, and end-stage renal disease on hemodialysis underwent emergency coronary artery bypass grafting for critical left main and multivessel coronary disease. Postoperative right ventricular failure and severe tricuspid regurgitation caused refractory cardiogenic shock requiring VA-ECMO. Five days after decannulation, she developed severe abdominal pain. Computed tomography revealed colonic pneumatosis and diminished mural enhancement, although the major mesenteric arteries were not acutely occluded. On day 14 of hospital stay, laparoscopy was converted to exploratory laparotomy, and an extended right hemicolectomy with an end ileostomy was performed for suspected NOMI. Recurrent stomal ischemia, enteric leakage, and necrotizing infection required repeated operations. Septic shock, coagulopathy, anoxic brain injury, and multiorgan failure ensued. Later imaging raised concern for a further ischemic segment in the distal ileum despite continued patency of the major mesenteric vessels. Following a pulseless electrical activity arrest, spontaneous circulation was restored, but her clinical condition continued to decline and ultimately resulted in a fatal outcome on day 60 of hospital stay. NOMI should remain a diagnostic consideration after VA-ECMO decannulation, particularly when circulatory instability or metabolic deterioration persists. The absence of acute mesenteric arterial occlusion does not exclude extensive bowel injury. Repeated clinical assessment and timely imaging are important in this high-risk setting.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43144412/",
+    "flags": [],
+    "themes": [
+     "weaning",
+     "neuro"
+    ],
+    "score": 0.9456,
+    "score_parts": {
+     "profile": 0.546,
+     "cosine": 0.0379,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": -0.1,
+     "phd_boost": 0.5,
+     "boosted_for": [
+      "Case Reports"
+     ]
+    },
+    "sources": [
+     "europepmc",
+     "openalex",
+     "pubmed"
+    ],
+    "queries": [
+     "phd:core",
+     "phd:europepmc[0]",
+     "phd:europepmc[1]",
+     "phd:openalex[0]",
+     "phd:openalex[1]"
+    ],
+    "streams": [
+     "phd"
+    ]
+   },
+   {
+    "key": "pmid:43127202",
+    "pmid": "43127202",
+    "doi": "10.2169/internalmedicine.8378-26",
+    "title": "Conservative Management of Left Main Spontaneous Coronary Artery Dissection Presenting with Cardiac Arrest Using Mechanical Circulatory Support.",
+    "journal": "Intern Med",
+    "pub_date": "2026-12-03",
+    "pub_types": [
+     "Journal Article",
+     "Article"
+    ],
+    "abstract": "A woman in her 50s presented with out-of-hospital cardiac arrest and cardiogenic shock. Coronary angiography and intravascular ultrasonography revealed extensive left main trunk spontaneous coronary artery dissection (SCAD) without complete occlusion. Given the preserved coronary flow and absence of any evidence of ongoing ischemia, conservative management with venoarterial extracorporeal membrane oxygenation (VA-ECMO) and Impella CP was chosen. The patient recovered and was successfully weaned from mechanical circulatory support, with a good functional outcome. This case suggests that conservative management with mechanical circulatory support may be feasible in selected patients with high-risk SCAD.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43127202/",
+    "flags": [],
+    "themes": [
+     "weaning",
+     "unloading"
+    ],
+    "score": 0.9186,
+    "score_parts": {
+     "profile": 0.419,
+     "cosine": 0.0291,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.0,
+     "phd_boost": 0.5
+    },
+    "sources": [
+     "europepmc",
+     "openalex",
+     "pubmed"
+    ],
+    "queries": [
+     "phd:europepmc[2]",
+     "phd:openalex[4]",
+     "phd:unloading_on_ecmo"
+    ],
+    "streams": [
+     "phd"
+    ]
+   },
+   {
+    "key": "pmid:43132664",
+    "pmid": "43132664",
+    "doi": "10.1016/j.transproceed.2026.11.001",
+    "title": "Heart Transplantation Outcomes Using Controlled Donation After Circulatory Death vs Donation After Brain Death.",
+    "journal": "Transplant Proc",
+    "pub_date": "2026-12-03",
+    "pub_types": [
+     "Journal Article"
+    ],
+    "abstract": "INTRODUCTION: Controlled donation after circulatory death (DCD) has become an established strategy to expand access to heart transplantation, although concerns remain regarding its association with primary graft dysfunction (PGD) and post-transplant survival. The aim of this study was to compare outcomes after heart transplantation using DCD donors versus donors after brain death (DBD).\nMETHODS: A retrospective analysis was performed, including 297 consecutive heart transplants carried out at a single center between January 2017 and May 2025. Operative times, postoperative outcomes, incidence of PGD, and survival were assessed. Univariate analyses, Kaplan-Meier survival analysis, and Cox regression models were performed.\nRESULTS: DCD donors accounted for 17.17% of all donations. DCD grafts were associated with shorter ischemic times (136 vs 154 minutes; P = .022), with no differences in cardiopulmonary bypass duration (123.59 vs 124.95 minutes). No significant differences were observed in the need for postoperative ECMO support (15.7%vs 16.3%). A nonsignificant trend toward a higher incidence of PGD was observed in the DCD group (38.6%vs 31.3%; P = .331). Survival at 30 (DCD:95.3% vs DBD:92.9%; P = .557), 90 (DCD:90.7% vs DBD:88.3%; P = .652), and 180 days (DCD:90.7% vs DBD:86.3%; P = .426), as well as at 1 year, was similar between groups.\nCONCLUSIONS: Heart transplantation using DCD donors provides short- and mid-term survival outcomes comparable to those achieved with DBD donors. In experienced centers with well-established protocols, DCD represents a safe and effective strategy to expand the donor pool without compromising early post-transplant survival.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43132664/",
+    "flags": [],
+    "themes": [
+     "outcomes"
+    ],
+    "score": 0.9057,
+    "score_parts": {
+     "profile": 0.406,
+     "cosine": 0.0282,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.0,
+     "phd_boost": 0.5
+    },
+    "sources": [
+     "pubmed"
+    ],
+    "queries": [
+     "phd:core"
+    ],
+    "streams": [
+     "phd"
+    ]
+   },
+   {
+    "key": "pmid:42723615",
+    "pmid": "42723615",
+    "doi": "10.1093/icvts/ivag250",
+    "title": "Outcome of Primary Mitral Valve Surgery in Paediatric Patients: Results From a Bi-Centric Study.",
+    "journal": "Interdiscip Cardiovasc Thorac Surg",
+    "pub_date": "2026 Dec 02",
+    "pub_types": [
+     "Journal Article",
+     "Multicenter Study"
+    ],
+    "abstract": "OBJECTIVES: Due to heterogeneous mitral valve (MV) disease expression, primary MV surgery in children might be challenging, entailing suboptimal results.\nMETHODS: In this bi-centric collaboration, all children undergoing primary MV surgery from 1987 to 2023 were included. Patients with atrioventricular septal defect and univentricular physiology were excluded. Study end-points were survival and need for MV reoperation and/or replacement, including multivariable risk factor analysis.\nRESULTS: Overall, 109 patients underwent 158 procedures for predominantly mitral regurgitation (MR) (n = 82, 74.5%) and stenosis (MS) (n = 27, 25.5%), respectively, at a median age of 5.7 years (IQR 1.6-12) and 0.6 years (IQR 0.3-1.2) (P < .001). Associated cardiac procedures were performed in 49 (45.0%) patients. Primary repair was successful in 103 (94.5%) patients but required 10 early reinterventions (4 re-repair and 6 replacement). Overall, 5-year survival was 83.2 ± 4.0% without difference between MV phenotypes (P = .871). Risk factors for mortality were MV repair in the first year of life, associated intracardiac correction, and open chest or need for extracorporeal membrane oxygenation (ECMO) at completion of surgery. The cumulative incidence of MV reoperation and replacement at 5 years was, respectively, 27.0 ± 4.7% and 16.5 ± 4.0%, to the disadvantage of the MS phenotype. Mitral valve repair during infancy, MS phenotype, use of commissural or Alfieri repair, and the need for early MV re-repair were significant predictors for later MV reoperation or replacement.\nCONCLUSIONS: Although primary MV surgery in children remains challenging, an acceptable repair is achievable in more than 90%. Whereas younger age at repair is a strong predictor of clinical outcome, repair durability is equally dependent on the type of MV disease to the disadvantage of the stenosis phenotype.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42723615/",
+    "flags": [],
+    "themes": [
+     "outcomes"
+    ],
+    "score": 0.8769,
+    "score_parts": {
+     "profile": 0.277,
+     "cosine": 0.0192,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.1,
+     "phd_boost": 0.5,
+     "boosted_for": [
+      "Multicenter Study"
+     ]
+    },
+    "sources": [
+     "pubmed"
+    ],
+    "queries": [
+     "cardiothoracic:core_journals",
+     "phd:core"
+    ],
+    "streams": [
+     "cardiothoracic",
+     "phd"
+    ]
+   },
+   {
+    "key": "pmid:43145300",
+    "pmid": "43145300",
+    "doi": "10.1186/s12872-026-06719-3",
+    "title": "Postoperative trajectory clustering of cardiac enzymes and BNP is associated with early adverse events after acute type A aortic dissection surgery: a retrospective cohort study of 1,086 patients.",
+    "journal": "BMC Cardiovasc Disord",
+    "pub_date": "2026-12-01",
+    "pub_types": [
+     "Journal Article"
+    ],
+    "abstract": "BACKGROUND: Acute Stanford type A aortic dissection (ATAAD) carries substantial early postoperative morbidity and mortality. Single-time-point biomarker measurements may miss heterogeneity in myocardial injury and ventricular stress that unfolds over the first postoperative week. We applied unsupervised K‑means trajectory clustering of four cardiac biomarkers to identify prognostically distinct subtypes and to quantify their association with 30‑day composite postoperative adverse cardiac outcome (CPACO).\nMETHODS: We retrospectively analyzed 1,086 adults who underwent surgery for ATAAD between 2023 and 2025. Cardiac troponin I (cTnI), creatine kinase-MB (CK-MB), myoglobin and B-type natriuretic peptide (BNP) were measured at seven postoperative time points (0, 6, 24, 48, 72, 96 and 168 h). Concentrations were log10-transformed, z-standardized by time point, and concatenated into a 28-dimensional feature vector for K-means clustering (k = 4, 50 random restarts). Clustering used all 1,086 patients, with missing values imputed by time-point-specific medians. The resulting clusters are presented as exploratory data-derived profiles. The primary outcome was a 30-day composite postoperative adverse cardiac outcome (CPACO), defined as any of: in-hospital death, new heart failure, myocardial infarction, cardiac arrest, postoperative tamponade, or extracorporeal membrane oxygenation (ECMO). In-hospital mortality and a hard composite (death, myocardial infarction, cardiac arrest, or ECMO initiation) were also reported separately. Multivariable logistic regression and Cox proportional-hazards models were fitted in the 932 patients with complete biomarker data, and landmark analyses at 24 and 48 h used classes re-derived from the biomarker data available at each landmark. Discrimination was assessed by area under the receiver operating characteristic curve (AUC) with DeLong confidence intervals and bootstrap optimism correction, calibration by the Hosmer-Lemeshow test and calibration slope, and clinical utility by decision-curve analysis.\nRESULTS: Median age was 57 years and 71.6% were male. Four trajectory classes emerged: Class I low‑stable (n = 363, 33.4%; CPACO 18.2%), Class II moderate (n = 307, 28.3%; CPACO 34.9%), Class III high‑rapid‑decline (n = 313, 28.8%; CPACO 28.4%) and Class IV persistent‑elevated (n = 103, 9.5%; CPACO 81.6%). After adjustment for age, sex, left ventricular ejection fraction, comorbidities, intraoperative variables, and surgical strategy, Class IV in the complete-case cohort (n = 932) was associated with an adjusted odds ratio of 21.72 (95% CI 10.44-45.21; P < 0.001) and a Cox hazard ratio of 8.91 (95% CI 5.77-13.76; P < 0.001) versus Class I. In landmark analyses that re-derived the classes from biomarker data available at 24 and 48 h in patients event-free at each landmark, landmark Class IV remained associated with subsequent 30-day CPACO (24-h landmark: HR 5.62, 95% CI 3.87-8.16; 48-h landmark: HR 4.96, 95% CI 3.24-7.61). The full multivariable model (clinical covariates plus trajectory class indicators) achieved an apparent AUC of 0.700 (95% CI 0.664-0.737) and an optimism-corrected AUC of 0.676. The improvement over peak cTnI alone was small and did not reach statistical significance (AUC increase + 0.015, P = 0.45).\nCONCLUSIONS: Coupled dynamic trajectories of cTnI, CK-MB, myoglobin and BNP partition ATAAD survivors into four exploratory data-derived profiles with distinct prognostic associations. The persistent-elevated phenotype is associated with a very-high-risk subgroup (81.6% 30-day CPACO) and may offer complementary information for postoperative risk stratification; its incremental discriminative value over peak cTnI was not established, and prospective external validation is required before clinical implementation. The seven-day trajectory analysis should be interpreted as postoperative phenotyping, whereas the landmark analyses support early prognostic use.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43145300/",
+    "flags": [],
+    "themes": [
+     "timing",
+     "outcomes"
+    ],
+    "score": 0.8548,
+    "score_parts": {
+     "profile": 0.355,
+     "cosine": 0.0246,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.0,
+     "phd_boost": 0.5
+    },
+    "sources": [
+     "pubmed"
+    ],
+    "queries": [
+     "phd:core"
+    ],
+    "streams": [
+     "phd"
+    ]
+   },
+   {
+    "key": "pmid:43130343",
+    "pmid": "43130343",
+    "doi": "10.1093/ehjacc/zuag148",
+    "title": "Mixed Cardiogenic-Vasodilatory Shock: Recognition, Assessment and Management.",
+    "journal": "Eur Heart J Acute Cardiovasc Care",
+    "pub_date": "2026-12-03",
+    "pub_types": [
+     "Journal Article",
+     "Article"
+    ],
+    "abstract": "Mixed cardiogenic-vasodilatory shock is a high-risk, dynamic phenotype characterized by the coexistence of impaired cardiac performance, inappropriate systemic vasodilation, and tissue hypoperfusion. It may arise when vasodilation complicates cardiogenic shock, when myocardial dysfunction develops during vasodilatory shock, or when a single insult, such as postcardiac arrest syndrome or postcardiotomy shock, produces both abnormalities. Diagnosis requires integration of clinical assessment, laboratory findings, and serial echocardiographic evaluation, complemented by invasive haemodynamic monitoring when indicated. Ongoing vasoactive or mechanical circulatory support and nonspecific inflammatory or organ-injury markers further complicate diagnostic interpretation. Management should address reversible causes while tailoring fluids, vasopressors, inotropes, and selected mechanical support to the prevailing haemodynamic abnormalities. However, evidence specific to mixed shock remains limited, and the clinical benefit of individualized strategies is unproven. This review critically appraises available evidence, discusses diagnostic and therapeutic uncertainties, and proposes a practical framework for recognition, management, and future research.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43130343/",
+    "flags": [],
+    "themes": [],
+    "score": 0.8509,
+    "score_parts": {
+     "profile": 0.351,
+     "cosine": 0.0244,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.0,
+     "phd_boost": 0.5
+    },
+    "sources": [
+     "openalex",
+     "pubmed"
+    ],
+    "queries": [
+     "phd:adjacent_journals",
+     "phd:openalex[1]",
+     "phd:shock_after_surgery"
+    ],
+    "streams": [
+     "phd"
+    ]
+   },
+   {
+    "key": "pmid:43138451",
+    "pmid": "43138451",
+    "doi": "10.1097/mat.0000000000002946",
+    "title": "Impact of Obesity on Outcomes in Venovenous Extracorporeal Membrane Oxygenation for COVID-19 Respiratory Failure.",
+    "journal": "ASAIO J",
+    "pub_date": "2026-12-04",
+    "pub_types": [
+     "Journal Article"
+    ],
+    "abstract": "The impact of obesity on outcomes in adolescents and young adults requiring extracorporeal membrane oxygenation (ECMO) is not well understood. We performed a retrospective analysis of patients 10-40 years of age included in the International Extracorporeal Life Support Organization (ELSO) registry supported with venovenous (VV) ECMO for COVID-19 acute respiratory failure between January 2020 and July 2023. We identified 3,631 VV ECMO runs. Twenty-nine percent of patients were normal weight or overweight, 43% had mild to moderate obesity, and 28% had severe obesity. Adjusted mortality risk was 33%, 36%, and 38%, respectively ( p = 0.03). Severe obesity was independently associated with an increased risk for in-hospital mortality compared with normal weight and overweight in all patients (odds ratio [OR], 1.14; 95% confidence interval [CI], 1.03-1.27; p = 0.014) and adolescents (10-18 years; OR, 1.79; 95% CI, 1.04-3.06; p = 0.04), but not in young adults (19-40 years; OR, 1.10; 95% CI, 0.99-1.23; p = 0.07). When evaluated by linear regression with mortality as a competing risk, obesity was independently associated with shorter ECMO runs (β = -92.5 [95% CI, -147.5 to -37.6] for mild to moderate obesity [ p = 0.001], and β = -214.4 [95% CI, -275.6 to -153.3] for severe obesity [ p < 0.0001]) compared with normal weight and overweight.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43138451/",
+    "flags": [],
+    "themes": [
+     "outcomes",
+     "registries"
+    ],
+    "score": 0.8463,
+    "score_parts": {
+     "profile": 0.346,
+     "cosine": 0.024,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.0,
+     "phd_boost": 0.5
+    },
+    "sources": [
+     "pubmed"
+    ],
+    "queries": [
+     "cardiothoracic:adjacent_ct",
+     "phd:adjacent_journals"
+    ],
+    "streams": [
+     "cardiothoracic",
+     "phd"
+    ]
+   },
+   {
+    "key": "pmid:43133862",
+    "pmid": "43133862",
+    "doi": "10.4070/kcj.2025.0536",
+    "title": "Clinical Characteristics and Outcomes of Fulminant Myocarditis Related to COVID-19 Vaccination.",
+    "journal": "Korean Circ J",
+    "pub_date": "2026-10-20",
+    "pub_types": [
+     "Journal Article"
+    ],
+    "abstract": "BACKGROUND AND OBJECTIVES: We aimed to investigate the incidence, clinical characteristics, and outcomes of acute fulminant myocarditis (FM) among patients with coronavirus disease 2019 (COVID-19) vaccination-related myocarditis (VRM).\nMETHODS: Between February and December 2021, a total of 480 VRM cases were adjudicated by the Expert Committee of the Korea Disease Control and Prevention Agency. Patients were divided into FM (n=36, 47.1±20.6 years, 38.9% male) and non-FM groups (n=444, 32.7±15.7 years, 64.2% male). FM was defined as acute myocarditis requiring inotropic and/or mechanical circulatory support.\nRESULTS: The incidence of FM was 7.5% (36/480); among patients with FM, 13 died and 1 underwent heart transplantation (combined event rate 38.9%). Patients with FM were older than those with non-FM (47.1±20.6 vs. 32.7±15.7 years, p<0.001) and more frequently presented with dyspnea (61.1% vs. 23.9%, p<0.001). Among FM patients, those requiring extracorporeal membrane oxygenation (ECMO) tended to be older (46.3±16.9 vs. 35.0±13.0 years, p=0.063), have lower left ventricular ejection fraction (23.1±14.0 vs. 48.8±18.9%, p<0.001), and showed greater interventricular septal (12.2±4.0 vs. 8.3±1.3 mm, p=0.008) and left ventricular posterior wall thickness (10.9±2.2 vs. 8.0±1.1 mm, p=0.001) at end-diastole than those who recovered without ECMO.\nCONCLUSIONS: Among adjudicated cases of COVID-19 VRM, fulminant presentations were associated with older age and dyspnea at presentation. Echocardiographic wall thickness may reflect more severe myocardial involvement, but these findings should be interpreted cautiously.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43133862/",
+    "flags": [],
+    "themes": [],
+    "score": 0.7838,
+    "score_parts": {
+     "profile": 0.284,
+     "cosine": 0.0197,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.0,
+     "phd_boost": 0.5
+    },
+    "sources": [
+     "pubmed"
+    ],
+    "queries": [
+     "phd:unloading_on_ecmo"
+    ],
+    "streams": [
+     "phd"
+    ]
+   },
+   {
+    "key": "pmid:43144535",
+    "pmid": "43144535",
+    "doi": "10.1177/08971900261515332",
+    "title": "Hemodynamic Effects of Sedative Medications in Mechanically Ventilated Patients With Shock in the ICU.",
+    "journal": "J Pharm Pract",
+    "pub_date": "2026-12-06",
+    "pub_types": [
+     "Journal Article"
+    ],
+    "abstract": "Patients with shock frequently require mechanical ventilation and subsequently continuous sedation. While the hemodynamic effects of sedative agents are known, limited data exists evaluating the difference in hemodynamic tolerance among these agents in patients with shock. The primary objective of this study is to compare the incidences of hypotension between propofol, dexmedetomidine, and midazolam in mechanically ventilated patients with shock. This retrospective cohort study included patients with shock in the ICU at a rural academic hospital. Data was collected from electronic health records from July 1, 2020, to July 1, 2025. Included patients were mechanically ventilated patients with shock. These patients were required to be on a continuous infusion of dexmedetomidine, propofol, or midazolam for sedation outside of surgical procedures. Excluded patients were patients who had undergone recent cardiac surgery (CABG, Valve Replacement, or TAVR), presence of an LVAD, patients receiving peri-procedural sedation, patients receiving ECMO, concomitant neuromuscular blocking agents, or missing endotracheal intubation data. Within 273 patients, hypotension occurred in 41.7%, 42.9%, and 25.0% of patients in the propofol, dexmedetomidine, and midazolam groups (P = .199). Dexmedetomidine was associated with decreased odds of deep sedation [OR 0.28, 95% CI 0.11-0.67, P = .006] and midazolam reported the shortest ICU and overall length of stay. No significant differences in hypotension were observed between the sedative groups. Secondary outcomes were generally similar across groups. Prospective studies are needed to further evaluate the safety and hemodynamic effects of sedatives, particularly among specific shock states.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43144535/",
+    "flags": [],
+    "themes": [],
+    "score": 0.7339,
+    "score_parts": {
+     "profile": 0.234,
+     "cosine": 0.0162,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.0,
+     "phd_boost": 0.5
+    },
+    "sources": [
+     "pubmed"
+    ],
+    "queries": [
+     "phd:core"
+    ],
+    "streams": [
+     "phd"
+    ]
+   },
+   {
+    "key": "pmid:43144142",
+    "pmid": "43144142",
+    "doi": "10.1016/j.xjtc.2026.102658",
+    "title": "Carotid artery to internal jugular vein fistula for the failing cavo-pulmonary shunt.",
+    "journal": "JTCVS Tech",
+    "pub_date": "2026-10-12",
+    "pub_types": [
+     "Journal Article"
+    ],
+    "abstract": "OBJECTIVE: Early hypoxia after superior cavopulmonary anastomosis (SCPA) presents a challenging problem without a simple solution. We recently added carotid artery (CA) to internal jugular (IJ) fistula to our armamentarium of rescue strategies. This series describes the outcomes for those patients.\nMETHODS: A single-center retrospective chart review was performed and included all CA-IJ fistulae performed between 2022 and 2025. Patients underwent banding of the cephalad IJ along with a CA-IJ anastomosis. Statistics are presented as median (range).\nRESULTS: Four patients underwent CA-IJ fistula. CA-IJ fistulae were performed at a median time of 12 (8-17) days after SCPA. Median age was 198 (119-308) days. Arterial oxygen tension increased from 39 (21-50) to 43 (31-66). Preoperative systemic ventricular function was normal in 1, mildly depressed in 2, and moderately depressed in 1 patient. Postoperative systemic ventricular function was normal in 3 and mildly depressed in 1. One patient had successful surgical takedown of their CA-IJ fistula after 202 days. One patient was noted to have spontaneous closure of their fistula after 158 days and has undergone completion Fontan. One patient is being evaluated for fistula takedown after 67 days. One patient failed to have improved oxygenation, requiring ECMO after 5 days and died after 16 days.\nCONCLUSIONS: Creation of a CA-IJ fistula can be a successful rescue strategy for failing SCPA patients. The procedure offers a favorable surgical approach, avoiding the need for sternal re-entry and cardiopulmonary bypass in a fragile patient.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43144142/",
+    "flags": [],
+    "themes": [],
+    "score": 0.6336,
+    "score_parts": {
+     "profile": 0.134,
+     "cosine": 0.0093,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.0,
+     "phd_boost": 0.5
+    },
+    "sources": [
+     "pubmed"
+    ],
+    "queries": [
+     "cardiothoracic:core_journals",
+     "phd:core"
+    ],
+    "streams": [
+     "cardiothoracic",
+     "phd"
+    ]
+   },
+   {
+    "key": "pmid:43145521",
+    "pmid": "43145521",
+    "doi": "10.1111/aor.70299",
+    "title": "Beyond Survival: How May Organ Donation Emerge as an Additional Outcome of ECPR?",
+    "journal": "Artif Organs",
+    "pub_date": "2026-12-06",
+    "pub_types": [
+     "Journal Article"
+    ],
+    "abstract": "",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43145521/",
+    "flags": [],
+    "themes": [
+     "outcomes"
+    ],
+    "score": 0.6288,
+    "score_parts": {
+     "profile": 0.129,
+     "cosine": 0.0089,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.0,
+     "phd_boost": 0.5
+    },
+    "sources": [
+     "pubmed"
+    ],
+    "queries": [
+     "cardiothoracic:adjacent_ct",
+     "phd:adjacent_journals"
+    ],
+    "streams": [
+     "cardiothoracic",
+     "phd"
+    ]
+   },
+   {
+    "key": "pmid:42858487",
+    "pmid": "42858487",
+    "doi": "10.1016/j.ceca.2026.103202",
+    "title": "Probing the role of calcium in erythrocyte microvesicle formation during short exposure to high shear stress.",
+    "journal": "Cell Calcium",
+    "pub_date": "2026-10-07",
+    "pub_types": [
+     "Journal Article"
+    ],
+    "abstract": "Erythrocyte-derived microvesicles have been reported to be elevated in patients exposed to supraphysiological shear stress in the context of blood-contacting medical devices, and they have also been implicated in thrombosis and inflammation. Intracellular calcium has been proposed as a mediator of erythrocyte vesiculation. However, whether intracellular calcium accumulation is necessary for microvesicle formation under the short millisecond duration, high-intensity shear conditions present clinically remains unclear. In this study, we investigated whether calcium accumulation is necessary for shear-induced microvesicle formation using two distinct experimental setups that contain supraphysiological shear stresses. Human RBCs were exposed to transient (0 ms to 10 ms), supraphysiological shear rates (100,000 s-1) in microfluidic devices that have been previously shown to generate microvesicles. The proportion of post-shear, calcium-positive RBCs was assessed using Fluo-4, AM via flow cytometry. A second experiment included bovine erythrocytes circulating through a CentriMag blood pump for six hours in calcium-containing and calcium-free media. The pump imposed multiple exposures to supraphysiological shear stress of extremely short durations. Generated microvesicle release was quantified using carboxyfluorescein succinimidyl ester labeling. Despite exposure to extreme shear, microfluidic experiments revealed minimal calcium-positive RBCs following shear exposure. No detectable sustained calcium in the erythrocytes was observed. In the mock loop, CFSE-positive MV concentrations increased in both calcium media and calcium-free media with six hours of circulation time, independent of calcium presence. These findings suggest that, under the conditions of these experiments, erythrocyte vesiculation can occur in the absence of detectable calcium accumulation and independently of extracellular calcium availability.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42858487/",
+    "flags": [],
+    "themes": [
+     "anticoagulation"
+    ],
+    "score": 0.5,
+    "score_parts": {
+     "profile": 0.0,
+     "cosine": 0.0,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.0,
+     "phd_boost": 0.5
+    },
+    "sources": [
+     "pubmed"
+    ],
+    "queries": [
+     "phd:unloading_on_ecmo"
+    ],
+    "streams": [
+     "phd"
+    ]
+   }
+  ],
+  "cardiothoracic": [
+   {
+    "key": "pmid:43144150",
+    "pmid": "43144150",
+    "doi": "10.1016/j.xjtc.2026.102582",
+    "title": "A 3-dimensional model for surgical training of cricotracheal resection.",
+    "journal": "JTCVS Tech",
+    "pub_date": "2026-08-29",
+    "pub_types": [
+     "Journal Article"
+    ],
+    "abstract": "",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43144150/",
+    "flags": [],
+    "themes": [
+     "training_quality"
+    ],
+    "score": 1.0,
+    "score_parts": {
+     "profile": 1.0,
+     "cosine": 0.091,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.0,
+     "phd_boost": 0.0
+    },
+    "sources": [
+     "pubmed"
+    ],
+    "queries": [
+     "cardiothoracic:core_journals"
+    ],
+    "streams": [
+     "cardiothoracic"
+    ]
+   },
+   {
+    "key": "pmid:43139114",
+    "pmid": "43139114",
+    "doi": "10.1016/j.athoracsur.2026.11.016",
+    "title": "The Canon of Thoracic Surgery: A guide to Foundational Evidence for Trainees.",
+    "journal": "Ann Thorac Surg",
+    "pub_date": "2026-12-04",
+    "pub_types": [
+     "Journal Article",
+     "Review"
+    ],
+    "abstract": "BACKGROUND: Evidence-based medicine is fundamental to surgical education, yet scholarly output grew 59% between 2012 and 2022, and thoracic surgery training lacks a standardized core reading list. Bibliometric analysis was used to identify highly cited thoracic surgery publications as the basis for an expert-curated foundational reading list.\nMETHODS: Web of Science Core Collection and Google Scholar were searched in June 2025 without date restrictions, with a subsearch of articles published from 2015 onward. Articles on surgical evaluation or management of lung, pleural, diaphragmatic, and airway disease were included. The 50 most-cited eligible articles by Web of Science citation count were ranked, along with the 10 most-cited from the past decade. Citations per year and the National Institutes of Health Relative Citation Ratio were calculated.\nRESULTS: The 50 ranked articles span five decades (1978-2023); the most-cited received 2,080 citations. Total citations were unrelated to publication year. All 49 articles with a Relative Citation Ratio ranked at or above the 97th percentile of field- and time-normalized influence (median 19.1). Study designs included retrospective cohorts (28%), randomized controlled trials (26%), and prospective cohorts (26%). Articles clustered into nine clinical domains, led by surgical treatment of lung cancer (30%), multimodality therapy (16%), and end-stage lung disease and transplantation (12%).\nCONCLUSIONS: This expert-curated foundational reading list, informed by citation history, offers program directors a reproducible starting point for thoracic surgery curriculum development.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43139114/",
+    "flags": [],
+    "themes": [
+     "transplant_mcs",
+     "training_quality"
+    ],
+    "score": 0.8699,
+    "score_parts": {
+     "profile": 0.57,
+     "cosine": 0.0519,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.3,
+     "phd_boost": 0.0,
+     "boosted_for": [
+      "Randomized Controlled Trial (text)"
+     ]
+    },
+    "sources": [
+     "pubmed"
+    ],
+    "queries": [
+     "cardiothoracic:core_journals"
+    ],
+    "streams": [
+     "cardiothoracic"
+    ]
+   },
+   {
+    "key": "pmid:43130529",
+    "pmid": "43130529",
+    "doi": "10.1016/j.athoracsur.2026.11.001",
+    "title": "The 2026 American Association for Thoracic Surgery/The Society of Thoracic Surgeons (AATS/STS) Expert Consensus Document: Surgical Management of the Small Aortic Root and Annulus.",
+    "journal": "Ann Thorac Surg",
+    "pub_date": "2026-12-03",
+    "pub_types": [
+     "Journal Article",
+     "Practice Guideline"
+    ],
+    "abstract": "OBJECTIVE: The small aortic root (SAR) poses considerable technical and clinical complexities, necessitating a nuanced approach to intervention during aortic valve replacement. Minimizing the risk of significant prosthesis-patient mismatch is necessary to improve valve hemodynamics, left ventricular mass regression, and long-term outcomes. There is no consensus on the ideal management strategy and surgical techniques to address the small aortic root.\nMETHODS: The American Association for Thoracic Surgery Clinical Practice Standards Committee, in collaboration with The Society of Thoracic Surgeons, assembled an experienced panel of cardiac surgeons with established expertise in managing SAR and structural heart disease. A comprehensive literature review was performed by the panel and a medical librarian. Clinical recommendations were developed using a modified Delphi method.\nRESULTS: Expert consensus was reached on 13 statements that were developed for 8 main topics dealing with SAR: (1) definition of SAR and prosthesis-patient mismatch, (2) incidence and natural history, (3) diagnostic imaging, (4) valve prosthesis selection, (5) root-enlargement techniques, (6) root-replacement techniques, (7) transcatheter procedures, and (8) patients undergoing reoperation.\nCONCLUSIONS: Despite the complexity and heterogenicity of strategies for managing patients with SAR, consensus on several key recommendations was reached by this American Association for Thoracic Surgery/Society of Thoracic Surgeons expert panel. These recommendations provide guidance for treating patients who present with SAR.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43130529/",
+    "flags": [],
+    "themes": [
+     "valve",
+     "aorta"
+    ],
+    "score": 0.8309,
+    "score_parts": {
+     "profile": 0.581,
+     "cosine": 0.0529,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.25,
+     "phd_boost": 0.0,
+     "boosted_for": [
+      "Practice Guideline"
+     ]
+    },
+    "sources": [
+     "pubmed"
+    ],
+    "queries": [
+     "cardiothoracic:core_journals"
+    ],
+    "streams": [
+     "cardiothoracic"
+    ]
+   },
+   {
+    "key": "pmid:43130507",
+    "pmid": "43130507",
+    "doi": "10.1016/j.jtcvs.2026.04.057",
+    "title": "The 2026 American Association for Thoracic Surgery/The Society of Thoracic Surgeons (AATS/STS) expert consensus document: Surgical management of the small aortic root and annulus.",
+    "journal": "J Thorac Cardiovasc Surg",
+    "pub_date": "2026-11-20",
+    "pub_types": [
+     "Journal Article",
+     "Practice Guideline"
+    ],
+    "abstract": "OBJECTIVE: The small aortic root (SAR) poses considerable technical and clinical complexities, necessitating a nuanced approach to intervention during aortic valve replacement. Minimizing the risk of significant prosthesis-patient mismatch is necessary to improve valve hemodynamics, left ventricular mass regression, and long-term outcomes. There is no consensus on the ideal management strategy and surgical techniques to address the small aortic root.\nMETHODS: The American Association for Thoracic Surgery Clinical Practice Standards Committee, in collaboration with the Society of Thoracic Surgeons, assembled an experienced panel of cardiac surgeons with established expertise in managing SAR and structural heart disease. A comprehensive literature review was performed by the panel and a medical librarian. Clinical recommendations were developed using a modified Delphi method.\nRESULTS: Expert consensus was reached on 13 statements that were developed for 8 main topics dealing with SAR: (1) definition of SAR and prosthesis-patient mismatch, (2) incidence and natural history, (3) diagnostic imaging, (4) valve prosthesis selection, (5) root-enlargement techniques, (6) root-replacement techniques, (7) transcatheter procedures, and (8) patients undergoing reoperation.\nCONCLUSIONS: Despite the complexity and heterogenicity of strategies for managing patients with SAR, consensus on several key recommendations was reached by this American Association for Thoracic Surgery/Society of Thoracic Surgeons expert panel. These recommendations provide guidance for treating patients who present with SAR.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43130507/",
+    "flags": [],
+    "themes": [
+     "valve",
+     "aorta"
+    ],
+    "score": 0.8309,
+    "score_parts": {
+     "profile": 0.581,
+     "cosine": 0.0529,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.25,
+     "phd_boost": 0.0,
+     "boosted_for": [
+      "Practice Guideline"
+     ]
+    },
+    "sources": [
+     "pubmed"
+    ],
+    "queries": [
+     "cardiothoracic:core_journals"
+    ],
+    "streams": [
+     "cardiothoracic"
+    ]
+   },
+   {
+    "key": "pmid:43139682",
+    "pmid": "43139682",
+    "doi": "10.1053/j.jvca.2026.11.021",
+    "title": "Statistically Significant, Clinically Meaningful? Target-Difference Assumptions in Cardiac Surgery Analgesia Trials: A Systematic Review.",
+    "journal": "J Cardiothorac Vasc Anesth",
+    "pub_date": "2026-11-19",
+    "pub_types": [
+     "Journal Article"
+    ],
+    "abstract": "OBJECTIVES: To examine the reporting of, justification for, and magnitude of target differences used in sample size calculations in randomized trials of analgesic interventions after adult cardiac surgery.\nDESIGN: Systematic review of randomized controlled trials.\nSETTING: Published randomized trials conducted in adult cardiac surgical settings.\nPARTICIPANTS: Adults undergoing cardiac surgery in trials reporting a priori sample size calculations.\nINTERVENTIONS: Analgesic interventions evaluated in the included trials.\nMEASUREMENTS AND MAIN RESULTS: PubMed, Embase, Scopus, and the Cochrane Central Register of Controlled Trials were searched from inception to June 26, 2026. Pain scores were standardized to a 0- to 100-mm scale, and opioid doses were converted to intravenous morphine milligram equivalents (MME). Statistical significance and attainment of prespecified target differences were compared descriptively. Among the 162 included trials, the median absolute target difference for opioid consumption was 9.2 intravenous MME (interquartile range [IQR], 5-12 intravenous MME), with a median relative difference of 30% (IQR, 20%-30%). The median absolute target difference for pain was 15 mm both at rest (IQR, 10-20) and during movement (IQR, 7.75-20.75). The median relative target difference for pain at rest was 25% (IQR, 20%-30%), while the median Quality of Recovery-15 (QoR-15) target was 8 points. Complete reporting of all 5 sample size components occurred in 61.7% of trials. Among the 162 trials, 19 (11.7%) reported a statistically significant primary outcome without attaining the prespecified target difference.\nCONCLUSIONS: Target differences varied substantially and were frequently incompletely reported or insufficiently justified. Prespecified target differences should not be equated with validated minimal clinically important differences. Patient-centered, context-specific estimates may improve future trial design and interpretation.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43139682/",
+    "flags": [],
+    "themes": [],
+    "score": 0.7094,
+    "score_parts": {
+     "profile": 0.409,
+     "cosine": 0.0373,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.3,
+     "phd_boost": 0.0,
+     "boosted_for": [
+      "Randomized Controlled Trial (text)"
+     ]
+    },
+    "sources": [
+     "pubmed"
+    ],
+    "queries": [
+     "cardiothoracic:topic_filtered"
+    ],
+    "streams": [
+     "cardiothoracic"
+    ]
+   },
+   {
+    "key": "pmid:43132082",
+    "pmid": "43132082",
+    "doi": "10.1016/s0140-6736(26)01764-2",
+    "title": "Perioperative ketamine for prevention of chronic post-surgical pain: a multicentre randomised controlled clinical trial.",
+    "journal": "Lancet",
+    "pub_date": "2026-12-03",
+    "pub_types": [
+     "Journal Article"
+    ],
+    "abstract": "BACKGROUND: Chronic post-surgical pain is a common and debilitating surgical complication. Ketamine, a WHO-listed essential medicine, is an N-methyl-D-aspartate receptor antagonist with unique anaesthetic and analgesic properties, now widely used in multimodal perioperative analgesia for major surgery but with dose-limiting psychomimetic side-effects. Meta-analysis of small trials suggests it might prevent progression of acute postoperative pain to chronic post-surgical pain. We aimed to determine the effectiveness and safety of perioperative ketamine to prevent chronic post-surgical pain after major surgery.\nMETHODS: The ROCKet (Reduction of Chronic Post-Surgical Pain with Ketamine) trial was a multicentre, placebo-controlled, superiority randomised trial conducted in 36 acute care hospitals in Australia, Aotearoa New Zealand, and Hong Kong. The eligible participants were adults (aged 18-85 years) presenting for elective or expedited major surgery under general anaesthesia (comprising abdominal surgery with a planned incision of at least 8 cm in length, thoracic surgery, hip, knee, or shoulder joint arthroplasty, and spinal surgery) who were at risk of chronic post-surgical pain. Participants were randomly assigned (1:1) on the day of surgery, using a password-protected web-based portal embedded in the online trial data collection system, to intravenous ketamine or placebo. Patients in the ketamine arm received an intraoperative intravenous loading dose of 0·5 mg/kg ketamine before incision then 0·125 mg/kg per h intraoperatively and for 72 h or until hospital discharge if sooner; patients in the placebo arm received double-blind saline solution at an identical volume and infusion rate. The primary outcome was relative risk reduction of chronic post-surgical pain at 3 months after at-risk surgery (defined as pain in the area of the index surgery in the week before 3-month follow-up), measured at a structured telephone interview by: patient's free text description of the pain, the modified Brief Pain Inventory Short Form and Neuropathic Pain Questionnaire for pain severity (worst, least, and average numerical rating scale pain scores in previous 24 h at rest and with movement or activity), and neuropathic characteristics. A 25% relative reduction in chronic post-surgical pain incidence at 3 months post-surgery was considered clinically significant. Safety was measured by presence of postoperative complications (eg, need for reoperation or hospital readmission), at hospital discharge and at 3-month follow-up. Efficacy analysis included all randomly assigned participants who underwent surgery per treatment assigned. Safety analysis included all randomly assigned participants who underwent surgery per treatment received. The trial was prospectively registered with the Australian New Zealand Clinical Trials Registry, ACTRN12617001619336.\nFINDINGS: Between Dec 19, 2017, and March 5, 2025, 4884 patients (2269 [47·0%] male and 2562 [53·0%] female, mean age 61·3 years [SD 12·7], 3679 [76·2%] White) were randomly assigned, of whom 4831 (2426 [50·2%] in the ketamine arm and 2405 [49·8%] in the placebo arm) underwent surgery; 4692 patients provided complete data for the primary outcome at 3-month follow-up, including 25 patients who died before follow-up assessment. Chronic post-surgical pain or death at 3 months was found in 532 (22·6%) of 2353 patients in the ketamine arm and 575 (24·6%) of 2339 patients in the placebo arm (risk ratio [RR] 0·91 [95·1% CI 0·83-1·01]; p=0·074). The incidence of moderate or severe chronic post-surgical pain at 3 months was 348 (14·9%) versus 382 (16·4%; RR 0·91 [95·1% CI 0·80-1·03]). Adverse psychomimetic side-effects occurred in 699 (28·0%) of 2496 patients in the ketamine arm, and 300 (13·0%) of 2311 patients in the placebo arm (RR 2·15 [95% CI 1·90-2·43]), which prompted early cessation of the trial infusion by treating clinicians in 408 (17·0%) of 2402 of patients in the ketamine arm and 181 (7·6%) of 2385 in the placebo arm. No clinically significant differences were found between treatment arms in major perioperative complication rates, or in the incidence of hospital readmission, reoperation, or wound or other complications.\nINTERPRETATION: Perioperative intravenous ketamine does not significantly reduce the overall incidence of chronic post-surgical pain at 3 months postoperatively in patients undergoing major noncardiac surgery.\nFUNDING: Australian National Health and Medical Research Council and Hong Kong Research Grants Council.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43132082/",
+    "flags": [],
+    "themes": [],
+    "score": 0.6873,
+    "score_parts": {
+     "profile": 0.387,
+     "cosine": 0.0353,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.3,
+     "phd_boost": 0.0,
+     "boosted_for": [
+      "Randomized Controlled Trial (text)"
+     ]
+    },
+    "sources": [
+     "pubmed"
+    ],
+    "queries": [
+     "cardiothoracic:general_high_evidence"
+    ],
+    "streams": [
+     "cardiothoracic"
+    ]
+   },
+   {
+    "key": "pmid:43135925",
+    "pmid": "43135925",
+    "doi": "10.21037/acs-2026-0396",
+    "title": "Video-assisted thoracoscopic surgery for unplanned reoperation following elective thoracic surgery: a retrospective cohort study.",
+    "journal": "Ann Cardiothorac Surg",
+    "pub_date": "2026-11-23",
+    "pub_types": [
+     "Journal Article"
+    ],
+    "abstract": "BACKGROUND: For unplanned reoperations following previous thoracic surgery, thoracotomy has been the primary approach. In recent decades, minimally invasive surgery (MIS) has emerged as the preferred surgical modality for the management of diverse thoracic diseases. The objective is to evaluate the safety and feasibility of MIS for unplanned reoperation in patients who received pulmonary surgery.\nMETHODS: We conducted asingle-institution retrospective cohort studyof patients requiring unplanned reoperation within 14 days after elective thoracic surgery (2020/1/1-2024/12/30). From an initial cohort of 42,574 patients, exclusions included lung transplantation, esophageal surgery, complex airway procedures, and planned reoperations. Clinical data encompassed operative metrics, reoperation indications, bleeding sites, and outcomes. Statistical analyses were primarily descriptive. Continuous variables were assessed for normality using the Shapiro-Wilk test and presented as medians with interquartile ranges (IQR), while categorical variables were summarized as frequencies and percentages.\nRESULTS: From an initial cohort of 42,574 thoracic surgery patients, 39,409 qualified for general thoracic procedures, among whom 65 (0.16%) required unplanned reoperation within 14 days. Postoperative bleeding (n=41, 67.22%) was the primary reason, followed by air leakage (n=11, 18.03%). The median reoperation duration was 95.0 minutes (IQR, 75.0-147.5 minutes). Twenty-two patients (36.06%) required intensive care unit (ICU) transfer, and 13 (21.31%) needed mechanical ventilation. The median postoperative stay was 6.0 days (IQR, 4.0-9.0 days). Seven complication events occurred in 7 patients (11.47%), comprising five distinct types, with no mortality within 30 days.\nCONCLUSIONS: In selected, haemodynamically stable patients requiring unplanned reoperation after elective thoracic surgery, MIS is a safe and feasible option when performed at centres with advanced thoracoscopic capability and surgeons experienced in both approaches. These findings may aid in choosing between thoracotomy and MIS in this setting.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43135925/",
+    "flags": [],
+    "themes": [
+     "thoracic_other",
+     "transplant_mcs"
+    ],
+    "score": 0.6726,
+    "score_parts": {
+     "profile": 0.673,
+     "cosine": 0.0612,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.0,
+     "phd_boost": 0.0
+    },
+    "sources": [
+     "pubmed"
+    ],
+    "queries": [
+     "cardiothoracic:core_journals"
+    ],
+    "streams": [
+     "cardiothoracic"
+    ]
+   },
+   {
+    "key": "pmid:43135508",
+    "pmid": "43135508",
+    "doi": "10.21037/acs-2026-0409",
+    "title": "Interrupting the storm: a single-center, retrospective analysis of thoracic sympathectomy for refractory ventricular arrhythmias.",
+    "journal": "Ann Cardiothorac Surg",
+    "pub_date": "2026-11-23",
+    "pub_types": [
+     "Journal Article"
+    ],
+    "abstract": "BACKGROUND: Ventricular arrhythmias refractory to antiarrhythmic therapy and catheter ablation remain difficult to manage. This study evaluated postoperative implantable cardioverter-defibrillator (ICD) burden, hospital readmissions, and survival following minimally invasive thoracic sympathectomy for refractory ventricular arrhythmias.\nMETHODS: A single-center, retrospective, single-arm pre-post study was conducted of 56 patients who underwent minimally invasive thoracic sympathectomy, via video-assisted thoracoscopic surgery (VATS) or robotically, for refractory ventricular arrhythmias between 2018 and 2025. Patients were selected following multidisciplinary evaluation for ventricular arrhythmias associated with nonischemic cardiomyopathy that were refractory to medical management and catheter ablation, or when further ablation was not feasible. Primary outcomes included anti-tachycardia pacing (ATP) and ICD shock burden that were compared the year before and after thoracic sympathectomy. Secondary outcomes included perioperative complications, readmissions, and overall survival (OS).\nRESULTS: Fifty-six patients (median age, 58 years; 69.6% male) underwent sympathectomy, including 42 (75.0%) via VATS and 14 (25.0%) robotically. Median postoperative length of stay was five days. There were no direct surgical complications or cases of postoperative Horner syndrome. Following sympathectomy, ATP burden decreased in 40 patients (71.43%), with a median reduction of 2.5 events [interquartile range (IQR), -9 to 0; P<0.0001]. Similarly, ICD shock burden decreased in 49 patients (87.50%), with a median reduction of 2.0 events (IQR, -10 to -1; P<0.0001). During follow-up, 35 patients (62.5%) experienced at least one readmission. Of the 35 patients, 10 (28.6%) experienced an arrhythmia-related readmission. Median follow-up duration was 1,092 days. OS was 78% [95% confidence interval (CI): 68-90%] at 1 year and 61% (95% CI: 48-76%) at 3 years.\nCONCLUSIONS: In this single-center retrospective cohort of 56 patients, minimally invasive thoracic sympathectomy was associated with significant reductions in ATP and ICD shock burden in patients with refractory ventricular arrhythmias, with relatively low perioperative morbidity and intermediate-term survival.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43135508/",
+    "flags": [],
+    "themes": [
+     "lung_cancer"
+    ],
+    "score": 0.6413,
+    "score_parts": {
+     "profile": 0.641,
+     "cosine": 0.0584,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.0,
+     "phd_boost": 0.0
+    },
+    "sources": [
+     "pubmed"
+    ],
+    "queries": [
+     "cardiothoracic:core_journals"
+    ],
+    "streams": [
+     "cardiothoracic"
+    ]
+   },
+   {
+    "key": "pmid:43144003",
+    "pmid": "43144003",
+    "doi": "10.1016/j.xjtc.2026.102598",
+    "title": "Minimally invasive repair of a pseudofalse left ventricular aneurysm via left minithoracotomy.",
+    "journal": "JTCVS Tech",
+    "pub_date": "2026-09-21",
+    "pub_types": [
+     "Case Reports",
+     "Journal Article"
+    ],
+    "abstract": "",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43144003/",
+    "flags": [],
+    "themes": [
+     "aorta"
+    ],
+    "score": 0.5479,
+    "score_parts": {
+     "profile": 0.648,
+     "cosine": 0.059,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": -0.1,
+     "phd_boost": 0.0,
+     "boosted_for": [
+      "Case Reports"
+     ]
+    },
+    "sources": [
+     "pubmed"
+    ],
+    "queries": [
+     "cardiothoracic:core_journals"
+    ],
+    "streams": [
+     "cardiothoracic"
+    ]
+   },
+   {
+    "key": "pmid:43144015",
+    "pmid": "43144015",
+    "doi": "10.1016/j.xjtc.2026.102597",
+    "title": "Intraoperative molecular imaging with pafolacianine for lung nodule localization during sublobar resection: Technical pearls and review of literature.",
+    "journal": "JTCVS Tech",
+    "pub_date": "2026-09-20",
+    "pub_types": [
+     "Journal Article"
+    ],
+    "abstract": "OBJECTIVES: Lung cancer remains the leading cause of cancer-related mortality worldwide. The adoption of lung cancer screening and improvements in radiographic detection of small, semisolid, and ground-glass nodules have increased referrals for small (<2 cm) peripheral lung lesions. Recent randomized trials have established sublobar resection as an effective treatment for selected patients with small, peripheral non-small cell lung cancers. However, minimally invasive and robotic approaches can be limited by challenges in nodule localization, margin assessment, and detection of occult lesions. Intraoperative molecular imaging (IMI) offers a noninvasive strategy to enhance pulmonary resection in these settings.\nMETHODS: We reviewed the literature on pafolacianine-guided near-infrared imaging during pulmonary resection and highlighted key studies. We summarize patient selection, technical considerations, and outcomes, with an emphasis on practical insights from a high-volume thoracic surgery practice.\nRESULTS: Pafolacianine is a folate receptor-targeted fluorescent agent that enables near-infrared detection of non-small cell lung cancer and pulmonary metastases. Ideal candidates include patients with small (<2 cm), peripheral, ground-glass, semisolid, multifocal, or difficult-to-localize lesions. IMI facilitates real-time tumor localization, intraoperative margin assessment, and identification of occult lesions not visible under standard white-light imaging. Clinical studies and real-world experience have demonstrated improved detection rates, clinically meaningful intraoperative findings, and acceptable safety profiles.\nCONCLUSIONS: Minimally invasive lung surgery reduces the ability to localize lesions through palpation. IMI improves localization accuracy, margin assessment, and occult lesion detection, supporting parenchymal-sparing resections and optimizing management of patients with early-stage, multifocal, or metastatic pulmonary disease. As use of sublobar resection expands, IMI represents a valuable adjunct for thoracic surgeons.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43144015/",
+    "flags": [],
+    "themes": [
+     "lung_cancer"
+    ],
+    "score": 0.5475,
+    "score_parts": {
+     "profile": 0.548,
+     "cosine": 0.0498,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.0,
+     "phd_boost": 0.0
+    },
+    "sources": [
+     "pubmed"
+    ],
+    "queries": [
+     "cardiothoracic:core_journals"
+    ],
+    "streams": [
+     "cardiothoracic"
+    ]
+   },
+   {
+    "key": "pmid:43143979",
+    "pmid": "43143979",
+    "doi": "10.1016/j.xjtc.2026.102589",
+    "title": "First case series of robotic lung and mediastinal surgeries with modular robotic system: Surgical technique and early perioperative outcomes.",
+    "journal": "JTCVS Tech",
+    "pub_date": "2026-09-10",
+    "pub_types": [
+     "Journal Article"
+    ],
+    "abstract": "OBJECTIVES: The Hugo robotic-assisted surgery (RAS) system is a novel modular, open-console, multiarm robotic platform, differing from earlier robotic counterparts that are boom-mounted with an immersive console. While its safety and feasibility have been demonstrated in urologic and gynecological procedures, there have been no published data on thoracic applications to date.\nMETHODS: A prospective pilot study was conducted at a single tertiary center from June 2025 to June 2026 to evaluate the safety, feasibility, and workflow characteristics of the Hugo RAS for thoracic procedures.\nRESULTS: Ten cases of mediastinal surgery and 7 cases of lobectomy were performed. Median docking time was 8 minutes (range, 4-18), and median console time was 129 minutes (range, 36-167) for mediastinal surgery and 140 minutes (range, 93-167) for lobectomy. There were no intraoperative adverse events or a need for conversion. There were no problems with visualization and instrument reach, but 1 case experienced arm collision due to port placement issues requiring redocking. Median drain duration was 2 days, and median hospital stay was 2.5 days for mediastinal cases; for lobectomy, these were 2 and 3 days, respectively. There was 1 case of Common Terminology Criteria for Adverse Events grade 4 complication requiring reexploration for reactive bleeding.\nCONCLUSIONS: The Hugo RAS system was safe and feasible for mediastinal and lung surgeries in carefully selected patients, with no conversions. Operative metrics were comparable to the published early learning phase of established robotic platforms, supporting the Hugo RAS system as a viable option for thoracic procedures.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43143979/",
+    "flags": [],
+    "themes": [
+     "lung_cancer",
+     "thoracic_other"
+    ],
+    "score": 0.4937,
+    "score_parts": {
+     "profile": 0.494,
+     "cosine": 0.0449,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.0,
+     "phd_boost": 0.0
+    },
+    "sources": [
+     "pubmed"
+    ],
+    "queries": [
+     "cardiothoracic:core_journals"
+    ],
+    "streams": [
+     "cardiothoracic"
+    ]
+   },
+   {
+    "key": "pmid:43143457",
+    "pmid": "43143457",
+    "doi": "10.1053/j.jvca.2026.11.023",
+    "title": "Thoracic Anesthesia Expertise, Training, and Institutional Support: An International Survey.",
+    "journal": "J Cardiothorac Vasc Anesth",
+    "pub_date": "2026-11-18",
+    "pub_types": [
+     "Journal Article"
+    ],
+    "abstract": "OBJECTIVES: To describe respondent-reported institutional availability of trained thoracic anesthesia expertise and, secondarily, to characterize institutional support, thoracic anesthesia practice and training, and barriers to and opportunities for further education among anesthesiologists.\nDESIGN: Cross-sectional, internet-based international survey.\nSETTING: Healthcare institutions worldwide that provide thoracic anesthesia care.\nPARTICIPANTS: Anesthesiologists and nurse anesthetists involved in the perioperative care of patients undergoing thoracic surgery or related procedures.\nINTERVENTIONS: None.\nMEASUREMENTS AND MAIN RESULTS: The primary outcome was the proportion of respondents reporting at least one skilled or formally trained thoracic anesthesiologist at their institution. Of 1,143 initiated survey responses, 674 were included in the final analytic sample, representing respondents from 60 countries. Among 641 respondents with valid primary-outcome data, 461 (71.9%, 95% confidence interval 68.3%-75.3%) reported at least one professionally trained specialized thoracic anesthesiologist at their institution. However, 172 of 619 (27.8%) reported no access to skilled and/or trained thoracic anesthesiologists for noncardiac, nonthoracic operating rooms or interventional nonsurgical procedures, and only 210 of 604 (34.8%) reported a formal protocol for requesting such support. Respondents with valid data reported that 443 of 616 (71.9%) and 447 of 602 (74.3%) general anesthesiologists manage elective and emergency thoracic procedures, respectively. Formal thoracic anesthesia training was reported by 483 of 656 (73.6%) respondents, predominantly during residency, with a median reported training duration of 12 weeks (interquartile range 8-24). Respondent-reported availability of specialized thoracic anesthesiologists was greater in university hospitals and institutions with dedicated thoracic operating rooms (both p < 0.001), whereas respondents' formal thoracic anesthesia training status did not differ significantly by hospital type or dedicated operating room capacity.\nCONCLUSIONS: Among participating clinicians, reported availability of specialized thoracic anesthesia expertise exceeded the prespecified hypothesis, although gaps were identified in access to specialist support, formal support protocols, and training opportunities. General anesthesiologists were frequently reported to manage thoracic procedures. These descriptive findings may inform future assessment of thoracic anesthesia training needs and institutional support arrangements, but do not establish the adequacy of existing training or the effectiveness of specific educational pathways.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43143457/",
+    "flags": [],
+    "themes": [
+     "training_quality"
+    ],
+    "score": 0.4743,
+    "score_parts": {
+     "profile": 0.474,
+     "cosine": 0.0432,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.0,
+     "phd_boost": 0.0
+    },
+    "sources": [
+     "pubmed"
+    ],
+    "queries": [
+     "cardiothoracic:topic_filtered"
+    ],
+    "streams": [
+     "cardiothoracic"
+    ]
+   },
+   {
+    "key": "pmid:43055359",
+    "pmid": "43055359",
+    "doi": "10.1093/icvts/ivag251",
+    "title": "Diagnostic Yield and Biomarker Kinetics of an Institutional CK-MB Trigger for Emergency Coronary Angiography After Elective Cardiac Surgery.",
+    "journal": "Interdiscip Cardiovasc Thorac Surg",
+    "pub_date": "2026 Dec 02",
+    "pub_types": [
+     "Journal Article"
+    ],
+    "abstract": "OBJECTIVE: This study evaluated the diagnostic yield, biomarker kinetics, and outcomes of an unstratified institutional creatine kinase-muscle-brain isoform (CK-MB) trigger (≥120 U/L) for emergency coronary angiography after elective cardiac surgery.\nMETHODS: In this retrospective study (2016-2023), 225 of 7111 elective cardiac surgery patients (3.2%) with postoperative CK-MB levels ≥120 U/L underwent emergency coronary angiography regardless of symptoms. Serial CK-MB trajectories (4 h to POD3) were analyzed across surgical entities.\nRESULTS: New pathological coronary findings were identified in 113 patients (50.2%; catheter positive group), while 112 showed no relevant abnormalities (49.8%; catheter negative group). Diagnostic yield varied dramatically by procedure type: 88.5% in isolated coronary artery bypass grafting (CABG) (predominantly distal anastomotic lesions) vs <28% in isolated valve surgery (mainly mechanical suture or cannulation trauma). In serial analyses, coronary angiography negative valve patients exhibited a sharp early \"trauma peak\" at 12 h followed by rapid clearance, whereas true ischaemic compromise produced sustained plateaus through POD2. The CP group required significantly longer intensive care (7 vs 5 days; P < .001) and hospital stays (16.5 vs 14 days; P < .001). Thirty-day mortality did not differ significantly (17.7% vs 14.3%; P = .484).\nCONCLUSIONS: While an unstratified CK-MB trigger demonstrates high diagnostic yield in CABG patients, it causes a high rate of unnecessary catheterizations in valve surgery due to transient surgical trauma washout. Rigid biomarker cut-offs without kinetic tracking and procedural stratification are clinically insufficient.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43055359/",
+    "flags": [],
+    "themes": [
+     "coronary"
+    ],
+    "score": 0.4256,
+    "score_parts": {
+     "profile": 0.426,
+     "cosine": 0.0387,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.0,
+     "phd_boost": 0.0
+    },
+    "sources": [
+     "pubmed"
+    ],
+    "queries": [
+     "cardiothoracic:core_journals"
+    ],
+    "streams": [
+     "cardiothoracic"
+    ]
+   },
+   {
+    "key": "pmid:42711255",
+    "pmid": "42711255",
+    "doi": "10.1093/icvts/ivag245",
+    "title": "Fibrillar Haemostatic Agents Mimicking Nodal Recurrence After Thoracic Surgery: A Cohort Study.",
+    "journal": "Interdiscip Cardiovasc Thorac Surg",
+    "pub_date": "2026 Dec 02",
+    "pub_types": [
+     "Journal Article"
+    ],
+    "abstract": "OBJECTIVES: Fibrillar haemostatic agents are widely used to control bleeding. However, they may persist postoperatively and induce a foreign body reaction or mimic lymph node recurrence on different imaging modalities.\nMETHODS: This retrospective cohort study included 11 patients who underwent thoracic surgery for lung or mediastinal malignancy with intraoperative fibrillar haemostatic material and subsequently developed imaging findings suspicious for malignancy recurrence. Patient demographics, tumour characteristics, surgical details, and fibrillar usage were recorded. Imaging findings across computed tomography (CT) and positron emission tomography-CT (PET-CT) were analysed. Clinical outcomes, including follow-up interventions and histopathological results, were reviewed.\nRESULTS: The mean time from surgery to detection of a suspicious lesion was 9.7 months (range 2-24). PET-CT was the follow-up modality in 81.8% of cases, demonstrating increased fluorodeoxyglucose (FDG) uptake in 7/9 cases, with maximum standardised uptake value (SUVmax) ranging from 2.0 to 14.4. FDG uptake and SUVmax values overlapped substantially between benign and malignant lesions, with no threshold reliably distinguishing the 2. In all cases, lesions were located at or adjacent to prior surgical sites corresponding to fibrillar placement. Ten of 11 patients (90.9%) required active intervention beyond imaging surveillance. Histopathology showed benign foreign body reaction in 7/11, malignant recurrence in 2/11, and both in 2/11 (malignancy present in 4/11 overall).\nCONCLUSIONS: Fibrillar residues are a recognised and clinically significant mimic of nodal recurrence across imaging modalities, particularly on PET-CT. Recognition of characteristic imaging features and correlation with surgical history are essential to avoid unnecessary invasive procedures. Where tissue diagnosis is required, endobronchial ultrasound-guided biopsy is recommended as the preferred first-line approach before surgical reintervention.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42711255/",
+    "flags": [],
+    "themes": [
+     "thoracic_other"
+    ],
+    "score": 0.3854,
+    "score_parts": {
+     "profile": 0.385,
+     "cosine": 0.0351,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.0,
+     "phd_boost": 0.0
+    },
+    "sources": [
+     "pubmed"
+    ],
+    "queries": [
+     "cardiothoracic:core_journals"
+    ],
+    "streams": [
+     "cardiothoracic"
+    ]
+   },
+   {
+    "key": "pmid:42742124",
+    "pmid": "42742124",
+    "doi": "10.1093/icvts/ivag255",
+    "title": "Brain-First Strategy for Infective Endocarditis With Infectious Intracranial Aneurysm: Coil Embolization Followed by Endoscopic Mitral Valve Repair.",
+    "journal": "Interdiscip Cardiovasc Thorac Surg",
+    "pub_date": "2026 Dec 02",
+    "pub_types": [
+     "Journal Article",
+     "Case Reports"
+    ],
+    "abstract": "Infective endocarditis (IE) complicated by infectious intracranial aneurysms (IIAs) presents a therapeutic dilemma, as cardiopulmonary bypass (CPB) with systemic heparinization may trigger aneurysm rupture, whereas delaying surgery carries the risks of disease worsening. A 38-year-old man presented with active IE caused by Streptococcus agalactiae with severe mitral regurgitation and a symptomatic 5-mm IIA located in the distal left posterior cerebral artery. Urgent cardiac surgery was required, but the aneurysm carried a substantial risk of rupture during CPB; endovascular coil embolization was performed first. Five days later, endoscopic minimally invasive mitral valve repair with an autologous pericardial patch was performed without complications. The patient was discharged after 4 weeks of antibiotic therapy. At 6 months postoperatively, the patient remains asymptomatic without recurrent infection or valve dysfunction. A staged strategy consisting of preoperative endovascular treatment followed by minimally invasive valve surgery may represent a safe and effective approach for patients with IE complicated by IIAs, allowing cardiac surgery while minimizing the risk of intracranial Haemorrhage.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42742124/",
+    "flags": [],
+    "themes": [
+     "valve",
+     "aorta"
+    ],
+    "score": 0.3663,
+    "score_parts": {
+     "profile": 0.466,
+     "cosine": 0.0424,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": -0.1,
+     "phd_boost": 0.0,
+     "boosted_for": [
+      "Case Reports"
+     ]
+    },
+    "sources": [
+     "pubmed"
+    ],
+    "queries": [
+     "cardiothoracic:core_journals"
+    ],
+    "streams": [
+     "cardiothoracic"
+    ]
+   },
+   {
+    "key": "pmid:43144157",
+    "pmid": "43144157",
+    "doi": "10.1016/j.xjtc.2026.102585",
+    "title": "Valve performance and durability of the Ozaki procedure using bovine pericardial tissue.",
+    "journal": "JTCVS Tech",
+    "pub_date": "2026-09-04",
+    "pub_types": [
+     "Journal Article"
+    ],
+    "abstract": "OBJECTIVES: Using bovine pericardium allows the Ozaki procedure to be performed minimally invasively or in patients with abnormal pericardium, but its comparative effectiveness has not been tested. We compare hemodynamic performance and outcomes of the Ozaki procedure performed with bovine pericardium to (1) the original Ozaki procedure performed with autologous pericardium and (2) aortic valve replacement with a stented bovine pericardial bioprosthesis.\nMETHODS: From January 1, 2007, to May 1, 2021, 48 patients underwent the Ozaki procedure with bovine pericardium at Toho University Ohashi Medical Center. Mean aortic valve gradient, aortic regurgitation grade, and freedom from reoperation were compared with those of 43 propensity-matched patients undergoing the Ozaki procedure with autologous pericardium and with 48 propensity-matched patients undergoing valve replacement with a bovine pericardial bioprosthesis at Cleveland Clinic from January 1, 2011, to January 1, 2022.\nRESULTS: In matched Ozaki patients receiving bovine versus autologous pericardium, mean gradients at 5 years were 11 versus 7.0 mm Hg, respectively (P = .0013), moderate/severe regurgitation was 0.0% versus 2.3%, and freedom from aortic valve reoperation was 100% for both. Comparing matched Ozaki patients receiving bovine pericardium with patients undergoing valve replacement, mean gradients at 5 years were 11 versus 11 mm Hg, respectively (P = .78), moderate/severe regurgitation was 0.0% versus 2.0%, and freedom from reoperation was 100% for both.\nCONCLUSIONS: Use of bovine pericardium for the Ozaki procedure demonstrated slightly higher mean gradients compared with autologous pericardium, but outcomes are similar. These findings support continued use of the Ozaki procedure with bovine pericardium, particularly in cases with inadequate native pericardium and for minimally invasive approaches.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43144157/",
+    "flags": [],
+    "themes": [
+     "valve"
+    ],
+    "score": 0.3485,
+    "score_parts": {
+     "profile": 0.348,
+     "cosine": 0.0317,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.0,
+     "phd_boost": 0.0
+    },
+    "sources": [
+     "pubmed"
+    ],
+    "queries": [
+     "cardiothoracic:core_journals"
+    ],
+    "streams": [
+     "cardiothoracic"
+    ]
+   },
+   {
+    "key": "pmid:43132289",
+    "pmid": "43132289",
+    "doi": "10.1016/j.healun.2026.12.001",
+    "title": "Setting the Wheels in Motion: A Comprehensive and Collaborative Approach to Addressing Adult Congenital Heart Disease Related Heart Failure.",
+    "journal": "J Heart Lung Transplant",
+    "pub_date": "2026-12-03",
+    "pub_types": [
+     "Journal Article"
+    ],
+    "abstract": "Adults with congenital heart disease (ACHD) are increasingly affected by heart failure (HF), yet the heterogeneity of congenital anatomy, physiology, surgical history, and extracardiac disease limits application of conventional HF paradigms and contributes to substantial gaps in evidence-based care. Addressing ACHD-related heart failure (ACHD-HF) requires an integrated approach that bridges ACHD and advanced HF expertise while developing infrastructure to support education, clinical practice, research, and advocacy. The International Society for Heart and Lung Transplantation established the ACHD-HF Special Interest Group in 2025 to provide a multidisciplinary, international platform for these efforts. A central priority is development of a workforce and team capable of navigating both congenital physiology and advanced HF therapies through an integrated and/or reimagined educational curriculum, structured programming, mentorship, and early-career development. Greater consistency in care will also require shared frameworks that account for phenotype-specific differences while establishing common principles for diagnosis, referral, evaluation for, listing status and peri- and postoperative management for advanced therapies. Simultaneously, standardized terminology, ACHD-specific data elements, multicenter registries, and collaborative research networks are needed to overcome limitations of existing datasets and generate actionable evidence. Because ACHD-HF intersects multiple disciplines and professional communities, progress should emphasize international collaboration rather than duplicative initiatives. Ultimately, success will depend on translating this coordinated infrastructure into earlier recognition of disease progression, evidence-informed treatment, timely access to advanced HF therapies, and improved outcomes. Sustained multidisciplinary collaboration provides the foundation for the next era of ACHD-HF care.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43132289/",
+    "flags": [],
+    "themes": [
+     "transplant_mcs"
+    ],
+    "score": 0.3275,
+    "score_parts": {
+     "profile": 0.328,
+     "cosine": 0.0298,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.0,
+     "phd_boost": 0.0
+    },
+    "sources": [
+     "pubmed"
+    ],
+    "queries": [
+     "cardiothoracic:topic_filtered"
+    ],
+    "streams": [
+     "cardiothoracic"
+    ]
+   },
+   {
+    "key": "pmid:43144180",
+    "pmid": "43144180",
+    "doi": "10.1016/j.xjtc.2026.102639",
+    "title": "Anomalous left coronary artery on pulmonary artery in an adult.",
+    "journal": "JTCVS Tech",
+    "pub_date": "2026-10-01",
+    "pub_types": [
+     "Case Reports",
+     "Journal Article"
+    ],
+    "abstract": "",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43144180/",
+    "flags": [],
+    "themes": [],
+    "score": 0.3197,
+    "score_parts": {
+     "profile": 0.42,
+     "cosine": 0.0382,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": -0.1,
+     "phd_boost": 0.0,
+     "boosted_for": [
+      "Case Reports"
+     ]
+    },
+    "sources": [
+     "pubmed"
+    ],
+    "queries": [
+     "cardiothoracic:core_journals"
+    ],
+    "streams": [
+     "cardiothoracic"
+    ]
+   },
+   {
+    "key": "pmid:43144148",
+    "pmid": "43144148",
+    "doi": "10.1016/j.xjtc.2026.102583",
+    "title": "Subcutaneous tunneled periareolar uniportal robotic left upper lobectomy with systematic lymphadenectomy: A proof-of-concept report.",
+    "journal": "JTCVS Tech",
+    "pub_date": "2026-08-29",
+    "pub_types": [
+     "Case Reports",
+     "Journal Article"
+    ],
+    "abstract": "",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43144148/",
+    "flags": [],
+    "themes": [
+     "lung_cancer"
+    ],
+    "score": 0.3046,
+    "score_parts": {
+     "profile": 0.405,
+     "cosine": 0.0368,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": -0.1,
+     "phd_boost": 0.0,
+     "boosted_for": [
+      "Case Reports"
+     ]
+    },
+    "sources": [
+     "pubmed"
+    ],
+    "queries": [
+     "cardiothoracic:core_journals"
+    ],
+    "streams": [
+     "cardiothoracic"
+    ]
+   },
+   {
+    "key": "pmid:42820784",
+    "pmid": "42820784",
+    "doi": "10.1093/icvts/ivag272",
+    "title": "Postoperative Survival and Oncologic Characteristics of Stage IA Invasive Mucinous Adenocarcinoma.",
+    "journal": "Interdiscip Cardiovasc Thorac Surg",
+    "pub_date": "2026 Dec 02",
+    "pub_types": [
+     "Journal Article",
+     "Multicenter Study",
+     "Comparative Study"
+    ],
+    "abstract": "OBJECTIVES: The prognosis of invasive mucinous adenocarcinoma has not been well investigated because of its rarity, especially with regard to early-stage disease. This study aimed to compare the prognosis of early-stage invasive mucinous adenocarcinoma with that of non-mucinous adenocarcinoma and to clarify oncologic characteristics of early-stage invasive mucinous adenocarcinoma.\nMETHODS: Patients with pathological stage IA lung adenocarcinoma, excluding pT1mi tumours, who underwent surgery at 3 institutions were retrospectively examined. Overall survival and recurrence-free survival were compared between patients with invasive mucinous adenocarcinoma and non-mucinous adenocarcinoma. Propensity score matching was applied to reduce baseline imbalances.\nRESULTS: Among the 1228 patients, 1128 had non-mucinous adenocarcinoma and 100 had invasive mucinous adenocarcinoma. Before matching, invasive mucinous adenocarcinoma was significantly associated with smaller pathological whole tumour size, larger pathological invasive tumour size, and a lower frequency of lymphovascular invasion. The 5-year overall survival rates were 92.5% and 92.7%, and the 5-year recurrence-free survival rates were 87.5% and 92.3% in patients with invasive mucinous and non-mucinous adenocarcinoma, respectively. Baseline covariates including pathological tumour size and stage were generally balanced after matching. The 5-year overall survival rates were 90.4% and 92.7%, and the 5-year recurrence-free survival rates were 83.7% and 93.3%, respectively, with no significant differences in survival curves between groups.\nCONCLUSIONS: The postoperative prognosis of patients with pathological stage IA invasive mucinous adenocarcinoma was comparable to that of patients with non-mucinous adenocarcinoma. These findings suggest that mucinous histology alone should not be considered an adverse prognostic factor in early-stage disease.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42820784/",
+    "flags": [],
+    "themes": [],
+    "score": 0.2983,
+    "score_parts": {
+     "profile": 0.198,
+     "cosine": 0.0181,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.1,
+     "phd_boost": 0.0,
+     "boosted_for": [
+      "Multicenter Study"
+     ]
+    },
+    "sources": [
+     "pubmed"
+    ],
+    "queries": [
+     "cardiothoracic:core_journals"
+    ],
+    "streams": [
+     "cardiothoracic"
+    ]
+   },
+   {
+    "key": "pmid:43130528",
+    "pmid": "43130528",
+    "doi": "10.1016/j.jacc.2026.10.069",
+    "title": "Moderate Aortic Stenosis With At-Risk Features.",
+    "journal": "J Am Coll Cardiol",
+    "pub_date": "2026-11-01",
+    "pub_types": [
+     "Journal Article"
+    ],
+    "abstract": "BACKGROUND: Current guidelines recommend echocardiographic surveillance every 1 to 2 years for patients with moderate aortic stenosis (AS). Ongoing randomized trials are evaluating transcatheter aortic valve replacement for patients with moderate AS and at-risk features associated with rapid progression or poor outcomes. The prevalence and prognostic impact of these features in clinical practice are unknown.\nOBJECTIVES: The goal of this study was to determine the prevalence and prognostic impact of at-risk features in real-world clinical practice among patients with moderate AS.\nMETHODS: This study analyzed deidentified data from 14,859,523 patients at 48 U.S. institutions (egnite Registry; Institutional Review Board exempt). Patients with moderate or severe AS per echocardiographic assessment (American College of Cardiology/American Heart Association guidelines) identified on or after January 1, 2022, were included. At-risk features for moderate AS (PROGRESS [Prospective, Randomized, Controlled Trial to Assess the Management of Moderate Aortic Stenosis by Clinical Surveillance or Transcatheter Aortic Valve Replacement] trial criteria) included valve-related symptoms, left ventricular ejection fraction <60%, diastolic dysfunction grade 2 or more, stroke volume index <35 mL/m2, atrial fibrillation, or elevated natriuretic peptide levels. Outcomes were 2-year mortality, hospitalization with heart failure, aortic valve replacement, and progression to severe AS (Kaplan-Meier method used for mortality; Aalen-Johansen method, with death as a competing event, used for the others).\nRESULTS: Among 53,994 patients with at least moderate AS, 35,343 (65.5%) had moderate AS, and 18,651 (34.5%) had severe AS. Among patients with moderate AS, 27,815 (78.7%) had at least 1 at-risk feature. At 2 years, the cumulative mortality for patients with moderate AS without at-risk features, moderate AS with at-risk features, and severe AS was 9.0% (95% CI: 8.1%-9.9%), 20.1% (95% CI: 19.5%-20.7%), and 23.5% (95% CI: 22.7%-24.3%), and hospitalization with heart failure was 21.9% (95% CI: 20.7%-23.2%), 44.6% (95% CI: 43.8%-45.3%), and 54.8% (95% CI: 53.9%-55.8%), respectively (P < 0.0001 for both). With follow-up censored at aortic valve replacement, progression to severe AS at 2 years was similar with and without at-risk features (28.2% vs 26.3%).\nCONCLUSIONS: In this large real-world cohort, the vast majority of patients with moderate AS had at-risk features and experienced worse clinical outcomes, with 2-fold higher risks of mortality and hospitalization with heart failure than those without at-risk features, despite similar progression to severe AS. These findings support risk-based stratification of moderate AS and investigation of strategies to reduce adverse events in patients with at-risk features.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43130528/",
+    "flags": [],
+    "themes": [
+     "valve",
+     "critical_care"
+    ],
+    "score": 0.292,
+    "score_parts": {
+     "profile": 0.292,
+     "cosine": 0.0266,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.0,
+     "phd_boost": 0.0
+    },
+    "sources": [
+     "pubmed"
+    ],
+    "queries": [
+     "cardiothoracic:general_high_evidence"
+    ],
+    "streams": [
+     "cardiothoracic"
+    ]
+   },
+   {
+    "key": "pmid:43139115",
+    "pmid": "43139115",
+    "doi": "10.1016/j.athoracsur.2026.11.017",
+    "title": "Comparison of Outcomes of High-Risk Coronary Artery Bypass Grafting at Centers with Versus Without Advanced Heart Failure Surgery.",
+    "journal": "Ann Thorac Surg",
+    "pub_date": "2026-12-04",
+    "pub_types": [
+     "Journal Article"
+    ],
+    "abstract": "BACKGROUND: Contemporary patients undergoing coronary artery bypass grafting (CABG) increasingly present with heart failure, cardiogenic shock, and major organ dysfunction. Centers performing advanced heart failure (AHF) surgery may possess institutional infrastructure and rescue capability to improve outcomes after high-risk CABG. This study compared outcomes of high-risk CABG at AHF and non-AHF centers.\nMETHODS: The Society of Thoracic Surgeons Adult Cardiac Surgery Database was used to identify adults undergoing high-risk CABG from 2020-2023, defined by the top decile of predicted risk of mortality. AHF centers were defined as those performing ≥10 heart transplantations or durable ventricular assist device implantations over the study period. The primary endpoint was operative mortality. Multivariable logistic regression was used to estimate odds for operative mortality. Complication rates and failure to rescue were compared between center types.\nRESULTS: Of 52,675 patients undergoing high-risk CABG, 72.8% underwent surgery at non-AHF centers. There was lower unadjusted mortality at AHF centers (9.3% vs 11.6%, p<0.001). After risk adjustment, operation at an AHF center was associated with lower odds for operative mortality (odds ratio 0.75, 95% confidence interval 0.70-0.80, p<0.001). There were higher rates of failure to rescue and greater variability of rescue at non-AHF centers for most postoperative complications.\nCONCLUSIONS: High-risk patients undergoing CABG have lower operative mortality at AHF centers. Rescue from complications was greater at AHF centers and contributes to this mortality difference. Referral to AHF centers or applying systems-based practices at AHF centers to non-AHF centers may improve national outcomes in this cohort.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43139115/",
+    "flags": [],
+    "themes": [
+     "coronary",
+     "transplant_mcs"
+    ],
+    "score": 0.281,
+    "score_parts": {
+     "profile": 0.281,
+     "cosine": 0.0256,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.0,
+     "phd_boost": 0.0
+    },
+    "sources": [
+     "pubmed"
+    ],
+    "queries": [
+     "cardiothoracic:core_journals"
+    ],
+    "streams": [
+     "cardiothoracic"
+    ]
+   },
+   {
+    "key": "pmid:43143989",
+    "pmid": "43143989",
+    "doi": "10.1016/j.xjtc.2026.102642",
+    "title": "Right axillary artery perfusion for hemodynamic support and potential cerebral protection during transcarotid transcatheter aortic valve implantation.",
+    "journal": "JTCVS Tech",
+    "pub_date": "2026-09-25",
+    "pub_types": [
+     "Journal Article"
+    ],
+    "abstract": "",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43143989/",
+    "flags": [],
+    "themes": [
+     "valve"
+    ],
+    "score": 0.2712,
+    "score_parts": {
+     "profile": 0.271,
+     "cosine": 0.0247,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.0,
+     "phd_boost": 0.0
+    },
+    "sources": [
+     "pubmed"
+    ],
+    "queries": [
+     "cardiothoracic:core_journals"
+    ],
+    "streams": [
+     "cardiothoracic"
+    ]
+   },
+   {
+    "key": "pmid:43144073",
+    "pmid": "43144073",
+    "doi": "10.1016/j.xjtc.2026.102579",
+    "title": "A 10-step approach to robotic pulmonary artery sleeve resection.",
+    "journal": "JTCVS Tech",
+    "pub_date": "2026-08-31",
+    "pub_types": [
+     "Journal Article"
+    ],
+    "abstract": "",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43144073/",
+    "flags": [],
+    "themes": [
+     "lung_cancer"
+    ],
+    "score": 0.2694,
+    "score_parts": {
+     "profile": 0.269,
+     "cosine": 0.0245,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.0,
+     "phd_boost": 0.0
+    },
+    "sources": [
+     "pubmed"
+    ],
+    "queries": [
+     "cardiothoracic:core_journals"
+    ],
+    "streams": [
+     "cardiothoracic"
+    ]
+   },
+   {
+    "key": "pmid:43144134",
+    "pmid": "43144134",
+    "doi": "10.1016/j.xjtc.2026.102591",
+    "title": "Use of pulmonary wall patch as leaflet replacement material during aortic valve repair.",
+    "journal": "JTCVS Tech",
+    "pub_date": "2026-09-12",
+    "pub_types": [
+     "Journal Article"
+    ],
+    "abstract": "",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43144134/",
+    "flags": [],
+    "themes": [
+     "valve"
+    ],
+    "score": 0.2561,
+    "score_parts": {
+     "profile": 0.256,
+     "cosine": 0.0233,
+     "feedback": 0.0,
+     "feedback_weight": 0.0,
+     "study_boost": 0.0,
+     "phd_boost": 0.0
+    },
+    "sources": [
+     "pubmed"
+    ],
+    "queries": [
+     "cardiothoracic:core_journals"
+    ],
+    "streams": [
+     "cardiothoracic"
+    ]
+   }
+  ]
+ },
+ "newly_flagged": []
+}
