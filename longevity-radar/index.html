@@ -100,6 +100,8 @@ a.title:active{color:var(--accent)}
 .gC{background:var(--gC-soft);color:var(--gC)} .gD{background:var(--gD-soft);color:var(--gD)}
 .ehead .t{font-weight:700;font-size:16px;line-height:1.3}
 .ehead .s{font-size:14px;color:var(--muted);margin-top:3px}
+.card:not(.open) .s.clamp2{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tab{padding-left:4px;padding-right:4px}
 .chev{margin-left:auto;color:var(--muted);flex:none;transition:transform .15s}
 .card.open .chev{transform:rotate(90deg)}
 .body{display:none;margin-top:12px;border-top:1px solid var(--line);padding-top:4px}
@@ -124,6 +126,11 @@ details.box time{font-weight:700;font-variant-numeric:tabular-nums;margin-right:
 .item .d{color:var(--muted);font-size:13.5px}
 .item .pill{margin-left:4px;font-size:11px;padding:1px 6px}
 .item a{font-size:12.5px}
+.ticker{flex:none;min-width:58px;height:38px;padding:0 8px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:13.5px;
+  background:var(--accent-soft);color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:.3px}
+.ticker.muted{background:var(--surface-2);color:var(--muted)}
+.pill.tick{cursor:pointer;color:var(--accent);font-weight:700}
+.pill.tick small{font-weight:500;color:var(--muted)}
 footer{max-width:780px;margin:0 auto;padding:0 18px calc(env(safe-area-inset-bottom) + 28px);font-size:12.5px;color:var(--muted)}
 
 dialog{border:0;border-radius:16px;padding:0;width:min(540px,calc(100vw - 32px));background:var(--surface);color:var(--text)}
@@ -150,7 +157,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 </header>
 
 <main id="main" aria-live="polite"></main>
-<footer>Information only, not medical advice. Several items here are prescription-only, unapproved or banned in sport; evidence grades describe the research, not what is right for you. Talk to your doctor before changing medication, hormones or supplements.</footer>
+<footer>Information only, not medical advice. Several items here are prescription-only, unapproved or banned in sport; evidence grades describe the research, not what is right for you. Talk to your doctor before changing medication, hormones or supplements. The Stocks tab is not investment advice.</footer>
 
 <dialog id="about"><form method="dialog" class="dlg">
   <h2>About Longevity Radar</h2>
@@ -163,7 +170,8 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
     <li><span class="minigrade gD">D</span> Animal or lab data only, or no credible human data.</li>
   </ul>
   <p>A grade says how good the evidence is, not that the result is positive: an A can mean a large trial showed no benefit. Read the bottom line.</p>
-  <p><b>Who does what</b> lists only what each person has said publicly or what a named outlet reported, with a source link per item. It records what they do, not whether it works. Doses are theirs, not recommendations.</p>
+  <p><b>People</b> lists only what each person has said publicly or what a named outlet reported, with a source link per item. It records what they do, not whether it works. Doses are theirs, not recommendations.</p>
+  <p><b>Stocks</b> lists companies whose products appear in the app, with links to the evidence for each product. It is a map of who makes what, not investment advice: evidence for a product says nothing about whether its maker’s shares are fairly priced.</p>
   <p id="aboutDates"></p>
   <div class="row"><button class="primary">Close</button></div>
 </form></dialog>
@@ -185,7 +193,7 @@ const store = {
 };
 
 const API = "https://www.ebi.ac.uk/europepmc/webservices/rest/search";
-const TABS = [["latest", "Latest"], ["evidence", "Evidence"], ["peptides", "Peptides"], ["people", "Who does what"]];
+const TABS = [["latest", "Latest"], ["evidence", "Evidence"], ["peptides", "Peptides"], ["people", "People"], ["stocks", "Stocks"]];
 const TYPES = {
   all: {label: "All research articles", match: null},
   trials: {label: "Trials & meta-analyses", match: ["Randomized Controlled Trial", "Clinical Trial", "Meta-Analysis", "Systematic Review"]},
@@ -203,7 +211,7 @@ const S = {
   feed: Object.assign({topic: "longevity", type: "all", win: 90, q: "", savedOnly: false}, store.get("feedPrefs", {})),
   feedState: null,           // {key, items, next, hit, at, mode: live|cache|snapshot, error}
   saved: store.get("saved", {}),
-  ev: {q: "", cat: "all", grade: "all"}, pep: {q: "", grade: "all"}, ppl: {q: ""},
+  ev: {q: "", cat: "all", grade: "all"}, pep: {q: "", grade: "all"}, ppl: {q: ""}, stk: {q: "", seg: "all", publicOnly: false},
   open: new Set(),
 };
 
@@ -363,7 +371,7 @@ function viewEvidence() {
     <div class="summary"><span>${list.length} of ${d.items.length} interventions · strongest evidence first</span></div>`
     + (list.map(x => evidenceCard("e" + x.name, x,
         `${esc(x.bottom_line)}<span class="pills"><span class="pill line">${esc(x.category)}</span>${DIR[x.direction] ? `<span class="pill ${DIR[x.direction][1]}">${DIR[x.direction][0]}</span>` : ""}</span>`,
-        () => sect("What the evidence shows", x.evidence_summary) + sect("What the trials used", x.typical_protocol) + sect("Risks", x.risks) + sect("Latest development", x.latest) + refs(x.key_refs))).join("")
+        () => sect("What the evidence shows", x.evidence_summary) + sect("What the trials used", x.typical_protocol) + sect("Risks", x.risks) + sect("Latest development", x.latest) + refs(x.key_refs) + relatedStocks(x.name))).join("")
       || `<div class="empty">Nothing matches.</div>`);
 }
 
@@ -380,7 +388,7 @@ function viewPeptides() {
     + (list.map(x => evidenceCard("s" + x.name, x,
         `${esc(x.claimed_use)}<span class="pills"><span class="pill line">${esc(x.class)}</span></span>`,
         () => (x.aka ? sect("Also known as", x.aka) : "") + sect("What the human evidence shows", x.evidence_summary) + sect("Longevity relevance", x.longevity_relevance)
-          + sect("Regulatory status", x.regulatory) + sect("Risks", x.risks) + refs(x.key_refs))).join("")
+          + sect("Regulatory status", x.regulatory) + sect("Risks", x.risks) + refs(x.key_refs) + relatedStocks(x.name))).join("")
       || `<div class="empty">Nothing matches.</div>`);
 }
 
@@ -391,7 +399,7 @@ function threadGrades(practice) {
   const hit = THREAD_EVIDENCE.find(([re]) => re.test(practice));
   if (!hit) return "";
   return hit[1].map(prefix => S.interventions.items.find(x => x.name.startsWith(prefix))).filter(Boolean)
-    .map(x => `<button class="linkbtn" data-goto="${esc(x.name)}">${gradeBox(x.evidence_grade, "minigrade")} ${esc(x.name.split(" (")[0])}</button>`).join(" &nbsp; ");
+    .map(x => `<button class="linkbtn" data-goto="e:${esc(x.name)}">${gradeBox(x.evidence_grade, "minigrade")} ${esc(x.name.split(" (")[0])}</button>`).join(" &nbsp; ");
 }
 function viewPeople() {
   const d = S.people, f = S.ppl;
@@ -420,7 +428,48 @@ function viewPeople() {
       }).join("") || `<div class="empty">Nothing matches.</div>`);
 }
 
-const VIEWS = {latest: viewLatest, evidence: viewEvidence, peptides: viewPeptides, people: viewPeople};
+/* ---------- stocks ---------- */
+const STATUS = {public: ["Public", "current"], private: ["Private · not investable", ""], acquired: ["Acquired", "stopped"], "delisted/wound down": ["Delisted / wound down", "stopped"]};
+const tickerOf = c => c.ticker || (c.status === "acquired" && c.acquirer_ticker ? "→ " + c.acquirer_ticker : "");
+function relatedStocks(name) {
+  if (!S.stocks) return "";
+  const cos = S.stocks.companies.filter(c => (c.links || []).includes(name));
+  if (!cos.length) return "";
+  return `<h3>Related companies</h3><div class="pills">${cos.map(c => `<button class="pill line tick" data-stock="${esc(c.name)}">${esc(c.ticker || c.name)}${c.status !== "public" ? ` <small>(${esc(c.status === "private" ? "private" : c.status.split("/")[0])})</small>` : ""}</button>`).join("")}</div>`;
+}
+function itemLink(name) {
+  const e = S.interventions.items.find(x => x.name === name), p = S.peptides.substances.find(x => x.name === name), x = e || p;
+  if (!x) return "";
+  return `<button class="linkbtn" data-goto="${e ? "e" : "s"}:${esc(x.name)}">${gradeBox(x.evidence_grade, "minigrade")} ${esc(x.name.split(" (")[0])}</button>`;
+}
+const quoteUrl = c => c.ticker ? "https://finance.yahoo.com/lookup?s=" + encodeURIComponent(c.ticker.split(/[ ;,/]/)[0]) : "";
+function viewStocks() {
+  const d = S.stocks, f = S.stk;
+  const segs = ["all", ...new Set(d.companies.map(c => c.segment))];
+  const list = d.companies.filter(c => (f.seg === "all" || c.segment === f.seg) && (!f.publicOnly || c.status === "public")
+    && matches(f.q, c.name, c.ticker, c.products, c.note, c.segment, ...(c.links || [])));
+  const nPublic = d.companies.filter(c => c.status === "public").length;
+  return `<div class="banner warn"><b>Not investment advice.</b> This lists companies whose products appear in this app. It says nothing about whether a stock is a good buy: a strong product can still be a poor investment, and many longevity companies have no approved product. Do your own research or speak to a licensed adviser.</div>
+    <p class="lede">${nPublic} public companies plus notable private and acquired ones, linked to the peptides and interventions they make or test. Each grade shows how strong the evidence is for the product, not for the company. Reviewed ${fmtDate(d.reviewed)}; tickers and deal status change, so check before acting.</p>
+    <div class="tools"><input class="q" id="stkQ" type="search" placeholder="Search company, ticker or product (e.g. tirzepatide)" value="${esc(f.q)}" aria-label="Search companies">
+      <button class="toggle" id="pubBtn" aria-pressed="${f.publicOnly}">Public only</button></div>
+    <div class="chips">${segs.map(s => chip("seg", s, s === "all" ? "All sectors" : s, f.seg === s)).join("")}</div>
+    <div class="summary"><span>${list.length} of ${d.companies.length} companies</span>${f.q || f.seg !== "all" || f.publicOnly ? `<button class="linkbtn" data-seg="all" id="clearStk">Clear filters</button>` : ""}</div>`
+    + (list.map(c => {
+        const key = "k" + c.name, open = S.open.has(key), st = STATUS[c.status] || [c.status, ""], tk = tickerOf(c);
+        const body = () => sect("Products tied to this app", c.products) + sect("What’s changed", c.note)
+          + ((c.links || []).length ? `<h3>Evidence for these products</h3><div style="display:flex;flex-wrap:wrap;gap:6px 14px">${c.links.map(itemLink).join("")}</div>` : "")
+          + sect("Listing", [c.exchange, c.country].filter(Boolean).join(" · "))
+          + `<h3>Links</h3><ul>${c.source_url ? `<li>${link(c.source_url, "Source: " + host(c.source_url))}</li>` : ""}${quoteUrl(c) ? `<li>${link(quoteUrl(c), "Look up the quote on Yahoo Finance")}</li>` : ""}</ul>`;
+        return `<article class="card ${open ? "open" : ""}"><button class="ehead" data-open="${esc(key)}" aria-expanded="${open}">
+          <span class="ticker ${c.status === "public" ? "" : "muted"}">${esc(tk || "—")}</span>
+          <span><span class="t">${esc(c.name)}</span><span class="s clamp2" style="display:block">${esc(c.products)}</span>
+          <span class="pills"><span class="pill ${st[1]}">${esc(st[0])}</span><span class="pill line">${esc(c.segment)}</span></span></span>
+          <span class="chev" aria-hidden="true">›</span></button>${open ? `<div class="body" style="display:block">${body()}</div>` : ""}</article>`;
+      }).join("") || `<div class="empty">Nothing matches.</div>`);
+}
+
+const VIEWS = {latest: viewLatest, evidence: viewEvidence, peptides: viewPeptides, people: viewPeople, stocks: viewStocks};
 function render() {
   $("#tabs").innerHTML = TABS.map(([id, label]) => `<button class="tab" role="tab" data-tab="${id}" aria-selected="${S.tab === id}">${label}</button>`).join("");
   $("#refreshBtn").style.visibility = S.tab === "latest" ? "visible" : "hidden";
@@ -449,8 +498,15 @@ document.addEventListener("click", e => {
   }
   if (d.cat) { S.ev.cat = d.cat; return render(); }
   if (d.grade) { (S.tab === "evidence" ? S.ev : S.pep).grade = d.grade; return render(); }
-  if (d.goto) { S.ev = {q: "", cat: "all", grade: "all"}; S.open.add("e" + d.goto); setTab("evidence", true);
-    const el = [...document.querySelectorAll(".ehead")].find(b => b.dataset.open === "e" + d.goto); if (el) el.scrollIntoView({block: "center"}); return; }
+  if (d.goto) {
+    const [kind, name] = [d.goto[0], d.goto.slice(2)];
+    if (kind === "e") S.ev = {q: "", cat: "all", grade: "all"}; else S.pep = {q: "", grade: "all"};
+    S.open.add(kind + name); setTab(kind === "e" ? "evidence" : "peptides", true);
+    const el = [...document.querySelectorAll(".ehead")].find(b => b.dataset.open === kind + name); if (el) el.scrollIntoView({block: "center"}); return;
+  }
+  if (d.stock) { S.stk = {q: d.stock, seg: "all", publicOnly: false}; S.open.add("k" + d.stock); return setTab("stocks", true); }
+  if (d.seg) { if (t.id === "clearStk") S.stk = {q: "", seg: "all", publicOnly: false}; else S.stk.seg = d.seg; return render(); }
+  if (t.id === "pubBtn") { S.stk.publicOnly = !S.stk.publicOnly; return render(); }
   if (t.id === "savedBtn") { S.feed.savedOnly = !S.feed.savedOnly; return render(); }
   if (t.id === "moreBtn") return loadMore();
   if (t.id === "refreshBtn") { S.feed.savedOnly = false; return loadFeed(true); }
@@ -461,15 +517,16 @@ document.addEventListener("change", e => {
   if (e.target.id === "winSel") { S.feed.win = +e.target.value; S.feed.savedOnly = false; loadFeed(false); }
 });
 document.addEventListener("input", e => {
-  const map = {feedQ: S.feed, evQ: S.ev, pepQ: S.pep, pplQ: S.ppl}, f = map[e.target.id];
+  const map = {feedQ: S.feed, evQ: S.ev, pepQ: S.pep, pplQ: S.ppl, stkQ: S.stk}, f = map[e.target.id];
   if (f) { f.q = e.target.value; render(); }
 });
 document.addEventListener("toggle", e => { if (e.target.id === "tlBox") e.target.open ? S.open.add("tl") : S.open.delete("tl"); }, true);
 window.addEventListener("hashchange", () => setTab(location.hash.slice(1), false));
 
 async function init() {
-  [S.cfg, S.interventions, S.peptides, S.people] = await Promise.all(
-    ["data/topics.json", "data/interventions.json", "data/peptides.json", "data/people.json"].map(getJSON));
+  [S.cfg, S.interventions, S.peptides, S.people, S.stocks] = await Promise.all(
+    ["data/topics.json", "data/interventions.json", "data/peptides.json", "data/people.json"].map(getJSON).concat(
+      getJSON("data/stocks.json").catch(() => ({reviewed: "", companies: []}))));
   if (!S.cfg.topics.some(t => t.id === S.feed.topic)) S.feed.topic = S.cfg.topics[0].id;
   if (!TYPES[S.feed.type]) S.feed.type = "all";
   if (!WINDOWS[S.feed.win]) S.feed.win = 90;
