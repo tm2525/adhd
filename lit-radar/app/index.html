@@ -138,6 +138,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
     <h1>Lit Radar</h1>
     <label class="sr" for="digestSel">Digest week</label>
     <select id="digestSel"></select>
+    <button class="iconbtn" id="refreshBtn" aria-label="Check for a new digest">↻</button>
     <button class="iconbtn" id="settingsBtn" aria-label="Settings">⚙︎</button>
   </div>
   <div class="tabs" role="tablist" id="tabs"></div>
@@ -229,6 +230,8 @@ async function getJSON(path){
 }
 
 async function load(){
+  state.sample = false;
+  lastCheck = Date.now();
   try {
     const idx = await getJSON(DATA + "index.json");
     state.index = idx.digests || [];
@@ -242,8 +245,14 @@ async function load(){
     sel.innerHTML = `<option>Sample</option>`;
   } else {
     sel.innerHTML = state.index.map(d => `<option value="${esc(d.file)}">${fmtDate(d.date)}</option>`).join("");
+    // A new week opens itself; otherwise reopen the week you were last reading.
+    const newest = state.index[0].file, seenNewest = store.get("newest", null);
     const want = store.get("digest", null);
-    if (want && state.index.some(d => d.file === want)) sel.value = want;
+    if (newest !== seenNewest){
+      sel.value = newest;
+      if (seenNewest) toast(`New digest: ${fmtDate(state.index[0].date)}`, 3500);
+    } else if (want && state.index.some(d => d.file === want)) sel.value = want;
+    store.set("newest", newest);
     await openDigest(sel.value);
     return;
   }
@@ -453,6 +462,30 @@ $("#resetBtn").onclick = () => {
   try { Object.keys(localStorage).filter(k => k.startsWith("lr:")).forEach(k => localStorage.removeItem(k)); } catch {}
   location.reload();
 };
+
+// Checking for new digests. An installed iPhone app often resumes without reloading, so
+// also check whenever it comes back to the foreground (at most once a minute), and on ↻.
+let lastCheck = 0;
+async function checkForNew(manual){
+  lastCheck = Date.now();
+  if (manual) $("#refreshBtn").disabled = true;
+  try {
+    const idx = await getJSON(DATA + "index.json");
+    const newest = (idx.digests || [])[0]?.file;
+    if (newest && newest !== state.index[0]?.file) await load();
+    else if (manual) toast("Up to date. Next digest is due on Monday.");
+  } catch {
+    if (manual) toast("Offline, so you're seeing the saved copy.");
+  } finally {
+    $("#refreshBtn").disabled = false;
+  }
+  try { (await navigator.serviceWorker?.getRegistration())?.update(); } catch {}
+}
+$("#refreshBtn").onclick = () => checkForNew(true);
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && Date.now() - lastCheck > 60000) checkForNew(false);
+});
+window.addEventListener("pageshow", e => { if (e.persisted) checkForNew(false); });
 
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1"))
   navigator.serviceWorker.register("./sw.js").catch(() => {});
