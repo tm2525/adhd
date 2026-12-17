@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Your Oura, Apple Health, Apple Fitness and TrainingPeaks data in one place, stored on your device.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Health Hub">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Health Hub</title>
+<style>
+:root{
+  --bg:#f4f5f7; --surface:#fff; --surface-2:#eceef2; --text:#191919; --muted:#666; --line:#e1e4ea;
+  --s1:#257de0; --s2:#f47230; --grid:#e6e8ec; --accent:#1b64be; --accent-ink:#fff;
+  --warn-bg:#fff3d6; --warn:#7a5200; --bad:#b3261e;
+  --shadow:0 1px 2px rgba(20,24,40,.05),0 2px 10px rgba(20,24,40,.05); color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#101114; --surface:#191919; --surface-2:#25262b; --text:#efefef; --muted:#9c9c9c; --line:#2c2e34;
+  --s1:#338ced; --s2:#e76624; --grid:#2a2c31; --accent:#338ced; --accent-ink:#06121f;
+  --warn-bg:#3a2d10; --warn:#f0c05a; --bad:#f08f86; --shadow:none; color-scheme:dark;
+}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);
+  font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--accent)}
+h1{font-size:22px;margin:0;font-weight:750;letter-spacing:-.2px}
+h2{font-size:17px;margin:0 0 4px}
+p{margin:6px 0}
+header{position:sticky;top:0;z-index:10;background:var(--bg);padding:calc(env(safe-area-inset-top) + 12px) 16px 8px;border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:10px;max-width:760px;margin:0 auto}
+.bar h1{flex:1}
+main{max-width:760px;margin:0 auto;padding:12px 16px calc(env(safe-area-inset-bottom) + 96px)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--surface);border-top:1px solid var(--line);
+  padding:6px 8px calc(env(safe-area-inset-bottom) + 6px);display:flex;justify-content:center}
+nav div{display:flex;width:100%;max-width:760px}
+.tab{flex:1;background:none;border:0;padding:6px 2px;font-size:12px;font-weight:600;color:var(--muted);display:grid;gap:2px;justify-items:center}
+.tab svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tab[aria-selected=true]{color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
+.muted{color:var(--muted)} .small{font-size:13px} .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.banner{border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:14px;background:var(--warn-bg);color:var(--warn)}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:11px;padding:9px 14px;font-weight:600;font-size:15px;min-height:42px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.danger{color:var(--bad)}
+.btn:disabled{opacity:.5}
+.icon{width:40px;height:40px;padding:0;display:grid;place-items:center;font-size:20px}
+input[type=text],select{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 11px;min-width:0;max-width:100%}
+input[type=text]{flex:1 1 200px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 13px;font-size:14px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.chip.sm{padding:3px 10px;font-size:12.5px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:var(--shadow);min-width:0}
+.tile .l{font-size:13px;color:var(--muted);font-weight:600}
+.tile .v{font-size:28px;font-weight:700;letter-spacing:-.5px;line-height:1.15;margin-top:2px;white-space:nowrap}
+.tile .v small{font-size:14px;font-weight:600;color:var(--muted);margin-left:3px;letter-spacing:0}
+.tile .s{font-size:12px;color:var(--muted);margin-top:4px}
+.src{display:inline-block;font-size:11px;font-weight:700;border:1px solid var(--line);border-radius:6px;padding:0 6px;color:var(--muted);white-space:nowrap}
+.wk{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.wk:first-of-type{border-top:0}
+.wk .t{font-weight:650}
+.wk .m{font-size:13.5px;color:var(--muted)}
+.wk .body{flex:1;min-width:0}
+.dayh{font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);margin:14px 2px 6px}
+.chart-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.chart-h b{font-size:15px}
+.chart-h .big{font-size:20px;font-weight:700;white-space:nowrap}
+.chart-h .big small{font-size:12px;color:var(--muted);font-weight:600;margin-left:3px}
+.chart{position:relative;margin-top:6px;touch-action:pan-y}
+.chart svg{display:block;width:100%;height:150px;overflow:visible}
+.chart text{font-size:11px;fill:var(--muted)}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--muted);margin-top:4px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.tip{position:absolute;top:-4px;pointer-events:none;background:var(--text);color:var(--bg);border-radius:8px;padding:4px 8px;font-size:12.5px;white-space:nowrap;transform:translateX(-50%);display:none;z-index:2}
+.tip b{font-weight:700}
+.linkbtn{background:none;border:0;color:var(--accent);padding:0;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;margin-top:8px}
+td,th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:right}
+td:first-child,th:first-child{text-align:left}
+.tablewrap{max-height:240px;overflow:auto}
+.status{font-size:13.5px;margin-top:8px}
+.status.err{color:var(--bad)}
+progress{width:100%;height:8px;margin-top:8px}
+ol{padding-left:20px;margin:6px 0;font-size:14.5px}
+ol li{margin:3px 0}
+code{background:var(--surface-2);border-radius:5px;padding:1px 5px;font-size:13px;word-break:break-all}
+details summary{cursor:pointer;color:var(--accent);font-size:14px;margin-top:8px}
+.empty{text-align:center;padding:28px 12px}
+.empty .big{font-size:40px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <h1 id="title">Today</h1>
+  <span id="datenav" class="row" hidden>
+    <button class="btn icon" id="prev" aria-label="Previous day">‹</button>
+    <button class="btn icon" id="next" aria-label="Next day">›</button>
+  </span>
+</div></header>
+<main id="main"></main>
+<nav><div role="tablist">
+  <button class="tab" role="tab" data-tab="today"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg>Today</button>
+  <button class="tab" role="tab" data-tab="trends"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Trends</button>
+  <button class="tab" role="tab" data-tab="workouts"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Workouts</button>
+  <button class="tab" role="tab" data-tab="sources"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Sources</button>
+</div></nav>
+<input type="file" id="file" multiple hidden accept=".zip,.xml,.csv,.json,application/zip,text/xml,text/csv,application/json">
+
+<script>
+'use strict';
+/* ============================== helpers ============================== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const today = () => ymd(new Date());
+const toDate = s => new Date(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10));
+const addDays = (s, n) => { const d = toDate(s); d.setDate(d.getDate() + n); return ymd(d); };
+const dayDiff = (a, b) => Math.round((toDate(b) - toDate(a)) / 864e5);
+const niceDate = (s, long) => toDate(s).toLocaleDateString(undefined, long ? {weekday:'long', day:'numeric', month:'long', year:'numeric'} : {day:'numeric', month:'short'});
+const num = v => { const n = parseFloat(v); return Number.isFinite(n) ? n : null; };
+const round = (v, d = 0) => { const p = 10 ** d; return Math.round(v * p) / p; };
+const hm = h => { const m = Math.round(h * 60); return Math.floor(m / 60) + 'h ' + pad(m % 60) + 'm'; };
+const kv = {
+  get(k, d = null) { try { const v = localStorage.getItem('hh:' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { v == null ? localStorage.removeItem('hh:' + k) : localStorage.setItem('hh:' + k, JSON.stringify(v)); } catch {} }
+};
+
+const pl = (n, w) => n.toLocaleString() + ' ' + w + (n === 1 ? '' : 's');
+const SRC = {oura: 'Oura', apple: 'Apple Health', tp: 'TrainingPeaks'};
+/* Metric catalogue. pri = which source to prefer when several have the metric. */
+const METRICS = [
+  {k:'readiness',     n:'Readiness',        u:'',     d:0, t:'line', pri:['oura']},
+  {k:'sleepScore',    n:'Sleep score',      u:'',     d:0, t:'line', pri:['oura']},
+  {k:'sleepH',        n:'Sleep',            u:'h',    d:1, t:'bar',  pri:['oura','apple','tp'], fmt:hm},
+  {k:'hrv',           n:'HRV',              u:'ms',   d:0, t:'line', pri:['oura','apple','tp'], note:{oura:'rMSSD, overnight', apple:'SDNN'}},
+  {k:'rhr',           n:'Resting HR',       u:'bpm',  d:0, t:'line', pri:['oura','apple','tp'], note:{oura:'lowest overnight'}},
+  {k:'steps',         n:'Steps',            u:'',     d:0, t:'bar',  pri:['apple','oura']},
+  {k:'activeKcal',    n:'Active energy',    u:'kcal', d:0, t:'bar',  pri:['apple','oura']},
+  {k:'exerciseMin',   n:'Exercise',         u:'min',  d:0, t:'bar',  pri:['apple']},
+  {k:'standH',        n:'Stand hours',      u:'h',    d:0, t:'bar',  pri:['apple']},
+  {k:'trainH',        n:'Training time',    u:'h',    d:1, t:'bar',  pri:['tp','apple','oura'], fmt:hm},
+  {k:'tss',           n:'Training stress',  u:'TSS',  d:0, t:'bar',  pri:['tp']},
+  {k:'tsb',           n:'Form',             u:'TSB',  d:0, t:'line', pri:['tp'], tileOnly:true},
+  {k:'activityScore', n:'Activity score',   u:'',     d:0, t:'line', pri:['oura']},
+  {k:'distanceKm',    n:'Walk + run distance', u:'km', d:1, t:'bar', pri:['apple']},
+  {k:'weightKg',      n:'Weight',           u:'kg',   d:1, t:'line', pri:['apple','tp']},
+  {k:'bodyFat',       n:'Body fat',         u:'%',    d:1, t:'line', pri:['apple','tp']},
+  {k:'vo2max',        n:'VO₂ max',          u:'',     d:1, t:'line', pri:['apple']},
+  {k:'spo2',          n:'Blood oxygen',     u:'%',    d:1, t:'line', pri:['oura','apple']},
+  {k:'respRate',      n:'Respiratory rate', u:'/min', d:1, t:'line', pri:['oura','apple']},
+  {k:'tempDev',       n:'Temperature deviation', u:'°C', d:2, t:'line', pri:['oura']},
+];
+const MET = Object.fromEntries(METRICS.map(m => [m.k, m]));
+const fmtVal = (m, v) => m.fmt ? m.fmt(v) : round(v, m.d).toLocaleString();
+
+/* ============================== storage ============================== */
+const idb = {
+  db: null,
+  open() { return new Promise((res, rej) => {
+    const r = indexedDB.open('health-hub', 1);
+    r.onupgradeneeded = () => { r.result.createObjectStore('daily', {keyPath:'id'}); r.result.createObjectStore('workouts', {keyPath:'id'}); };
+    r.onsuccess = () => { idb.db = r.result; res(); }; r.onerror = () => rej(r.error);
+  }); },
+  all(store) { return new Promise((res, rej) => { const r = idb.db.transaction(store).objectStore(store).getAll(); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); },
+  write(store, puts, dels = []) { return new Promise((res, rej) => {
+    const tx = idb.db.transaction(store, 'readwrite'), os = tx.objectStore(store);
+    dels.forEach(id => os.delete(id)); puts.forEach(x => os.put(x));
+    tx.oncomplete = () => res(); tx.onerror = tx.onabort = () => rej(tx.error);
+  }); }
+};
+const S = {daily: new Map(), workouts: new Map(), D: {}, dates: [], tab: 'today', date: null, range: kv.get('range', 30), wsrc: 'all', busy: false};
+
+async function load() {
+  await idb.open();
+  (await idb.all('daily')).forEach(r => S.daily.set(r.id, r));
+  (await idb.all('workouts')).forEach(w => S.workouts.set(w.id, w));
+  derive();
+}
+/* Merge day→metrics for one source. replace=true drops that source's existing days first. */
+async function saveDaily(source, days, replace) {
+  const dels = [], puts = [];
+  if (replace) for (const [id, r] of S.daily) if (r.source === source) { dels.push(id); S.daily.delete(id); }
+  for (const [date, m] of days) {
+    if (!/^\d{4}-\d\d-\d\d$/.test(date)) continue;
+    const id = source + '|' + date, old = S.daily.get(id);
+    const rec = {id, source, date, m: Object.assign({}, old && old.m, m)};
+    S.daily.set(id, rec); puts.push(rec);
+  }
+  await idb.write('daily', puts, dels);
+}
+/* Replace one source's workouts between two dates (inclusive) with a new list. */
+async function saveWorkouts(source, list, from, to) {
+  const dels = [];
+  for (const [id, w] of S.workouts) if (w.source === source && (!from || (w.date >= from && w.date <= to))) { dels.push(id); S.workouts.delete(id); }
+  list.forEach(w => S.workouts.set(w.id, w));
+  await idb.write('workouts', list, dels);
+}
+async function clearDemo() {
+  if (!kv.get('demo')) return;
+  await eraseAll(true);
+}
+async function eraseAll(keepAuth) {
+  await idb.write('daily', [], [...S.daily.keys()]); await idb.write('workouts', [], [...S.workouts.keys()]);
+  S.daily.clear(); S.workouts.clear(); kv.set('demo', null); kv.set('ouraLast', null); kv.set('imports', null);
+  if (!keepAuth) { kv.set('ouraToken', null); }
+  derive();
+}
+
+/* Build S.D[source][date] = metrics, adding per-day workout totals and the training-load model. */
+function derive() {
+  const D = {oura: {}, apple: {}, tp: {}};
+  for (const r of S.daily.values()) (D[r.source] || (D[r.source] = {}))[r.date] = Object.assign({}, r.m);
+  for (const w of S.workouts.values()) {
+    if (w.planned) continue;
+    const m = (D[w.source][w.date] || (D[w.source][w.date] = {}));
+    if (w.durMin) m.trainH = (m.trainH || 0) + w.durMin / 60;
+    if (w.tss != null) m.tss = (m.tss || 0) + w.tss;
+  }
+  // Fitness (42-day) / fatigue (7-day) exponentially weighted averages of daily TSS; form = yesterday's fitness − fatigue.
+  const tss = Object.keys(D.tp).filter(d => D.tp[d].tss != null).sort();
+  if (tss.length) {
+    let ctl = 0, atl = 0; const end = today() > tss[tss.length - 1] ? today() : tss[tss.length - 1];
+    for (let d = tss[0]; d <= end; d = addDays(d, 1)) {
+      const m = (D.tp[d] || (D.tp[d] = {}));
+      m.tsb = ctl - atl;
+      const t = m.tss || 0; ctl += (t - ctl) / 42; atl += (t - atl) / 7;
+      m.ctl = ctl; m.atl = atl;
+    }
+  }
+  S.D = D;
+  const set = new Set(); for (const s in D) for (const d in D[s]) set.add(d);
+  S.dates = [...set].filter(d => d <= today()).sort();
+  if (!S.date || !set.has(S.date)) S.date = S.dates[S.dates.length - 1] || today();
+}
+const sourcesFor = k => Object.keys(SRC).filter(s => { const o = S.D[s]; for (const d in o) if (o[d][k] != null) return true; return false; });
+function primary(k) {
+  const have = sourcesFor(k), pref = kv.get('src:' + k);
+  if (have.includes(pref)) return pref;
+  return (MET[k].pri.find(s => have.includes(s))) || have[0] || null;
+}
+/* Value for a day: the metric's chosen source, else whichever other source has that day. */
+function dayVal(k, date) {
+  const p = primary(k); if (!p) return null;
+  for (const s of [p, ...MET[k].pri, ...Object.keys(SRC)]) { const v = S.D[s] && S.D[s][date] && S.D[s][date][k]; if (v != null) return {v, s}; }
+  return null;
+}
+function series(k, source, from, to) {
+  const o = S.D[source] || {}, out = [];
+  for (const d of Object.keys(o).sort()) if (d >= from && d <= to && o[d][k] != null) out.push({d, v: o[d][k]});
+  return out;
+}
+
+/* ============================== CSV ============================== */
+function parseCSV(text) {
+  if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+  const first = text.slice(0, text.indexOf('\n') + 1 || text.length);
+  const delim = (first.split(';').length > first.split(',').length) ? ';' : ',';
+  const rows = []; let row = [], cur = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+    else if (c === '"') q = true;
+    else if (c === delim) { row.push(cur); cur = ''; }
+    else if (c === '\n') { row.push(cur); rows.push(row); row = []; cur = ''; }
+    else if (c !== '\r') cur += c;
+  }
+  if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+  const head = (rows.shift() || []).map(h => h.trim());
+  return {head, rows: rows.filter(r => r.some(c => c !== '')).map(r => Object.fromEntries(head.map((h, i) => [h.toLowerCase(), r[i] ?? ''])))};
+}
+function isoDay(s) {
+  s = String(s || '').trim();
+  let m = /^(\d{4})-(\d\d)-(\d\d)/.exec(s); if (m) return m[0];
+  m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(s); if (m) return m[3] + '-' + pad(m[1]) + '-' + pad(m[2]);   // US M/D/YYYY
+  const d = new Date(s); return isNaN(d) ? null : ymd(d);
+}
+
+/* ============================== TrainingPeaks (CSV exports) ============================== */
+function importTPWorkouts(rows) {
+  const list = []; let from = null, to = null;
+  rows.forEach((r, i) => {
+    const date = isoDay(r.workoutday); if (!date) return;
+    if (!from || date < from) from = date; if (!to || date > to) to = date;
+    const hours = num(r.timetotalinhours), plannedH = num(r.plannedduration), dist = num(r.distanceinmeters);
+    const done = hours != null && hours > 0 || dist > 0 || num(r.tss) != null;
+    list.push({
+      id: 'tp|' + date + '|' + i, source: 'tp', date, start: date,
+      type: r.workouttype || 'Workout', title: r.title || r.workouttype || 'Workout',
+      planned: !done, durMin: hours ? hours * 60 : (!done && plannedH ? plannedH * 60 : null),
+      distKm: dist ? dist / 1000 : (!done && num(r.planneddistanceinmeters) ? num(r.planneddistanceinmeters) / 1000 : null),
+      kcal: num(r.energy),                                              // TP "Energy" is kJ of work, roughly kcal burned
+      avgHr: num(r.heartrateaverage), maxHr: num(r.heartratemax), avgPower: num(r.poweraverage),
+      tss: done ? num(r.tss) : null, if: num(r.if), rpe: num(r.rpe), feeling: num(r.feeling),
+      notes: (r.athletecomments || r.workoutdescription || '').slice(0, 400)
+    });
+  });
+  return {list, from, to};
+}
+function importTPMetrics(rows) {
+  const days = new Map(), map = [
+    [/^hrv/, 'hrv'], [/^pulse|resting h/, 'rhr'], [/weight.*kilo/, 'weightKg'], [/^sleep hours/, 'sleepH'],
+    [/body ?fat|percent fat/, 'bodyFat'], [/^steps/, 'steps'], [/^spo2/, 'spo2']];
+  for (const r of rows) {
+    const date = isoDay(r.timestamp), type = (r.type || '').toLowerCase().trim(), v = num(r.value);
+    if (!date || v == null) continue;
+    const hit = map.find(([re]) => re.test(type)); if (!hit) continue;
+    if (!days.has(date)) days.set(date, {}); days.get(date)[hit[1]] = v;
+  }
+  return days;
+}
+
+/* ============================== Oura ============================== */
+const OURA_API = 'https://api.ouraring.com/v2/usercollection/';
+const OURA_SCOPE = 'daily heartrate workout personal spo2Daily';
+const redirectUri = () => location.origin + location.pathname.replace(/index\.html$/, '');
+/* Turn Oura API v2 documents into day→metrics and workouts. Also used for JSON exports in the same shape. */
+function ouraIngest(kind, items, days, workouts) {
+  const day = d => { if (!days.has(d)) days.set(d, {}); return days.get(d); };
+  for (const x of items || []) {
+    if (!x) continue;
+    const d = x.day; if (!d && kind !== 'workout') continue;
+    if (kind === 'daily_sleep') { if (x.score != null) day(d).sleepScore = x.score; }
+    else if (kind === 'daily_readiness') { const m = day(d); if (x.score != null) m.readiness = x.score; if (x.temperature_deviation != null) m.tempDev = x.temperature_deviation; }
+    else if (kind === 'daily_activity') { const m = day(d); if (x.score != null) m.activityScore = x.score; if (x.steps != null) m.steps = x.steps; if (x.active_calories != null) m.activeKcal = x.active_calories; }
+    else if (kind === 'daily_spo2') { const a = x.spo2_percentage && x.spo2_percentage.average; if (a) day(d).spo2 = a; }
+    else if (kind === 'sleep') {
+      if (x.type === 'deleted' || x.type === 'rest' || !x.total_sleep_duration) continue;
+      const m = day(d), h = x.total_sleep_duration / 3600;
+      m._sl = (m._sl || 0) + h; m._deep = (m._deep || 0) + (x.deep_sleep_duration || 0) / 3600; m._rem = (m._rem || 0) + (x.rem_sleep_duration || 0) / 3600;
+      if (!(m._main > h)) { m._main = h; if (x.average_hrv != null) m.hrv = x.average_hrv; if (x.lowest_heart_rate != null) m.rhr = x.lowest_heart_rate; if (x.average_breath != null) m.respRate = x.average_breath; }
+    }
+    else if (kind === 'workout') {
+      const start = x.start_datetime, date = x.day || (start || '').slice(0, 10); if (!date) continue;
+      const dur = start && x.end_datetime ? (new Date(x.end_datetime) - new Date(start)) / 6e4 : null;
+      const name = String(x.activity || 'workout').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/_/g, ' ');
+      workouts.push({id: 'oura|' + (x.id || start), source: 'oura', date, start: start || date, type: name, title: x.label || name[0].toUpperCase() + name.slice(1),
+        durMin: dur, distKm: x.distance ? x.distance / 1000 : null, kcal: x.calories ?? null, notes: x.intensity ? 'Intensity: ' + x.intensity : ''});
+    }
+  }
+}
+function ouraFinish(days) {
+  for (const m of days.values()) {
+    if (m._sl) { m.sleepH = m._sl; m.deepH = m._deep; m.remH = m._rem; }
+    delete m._sl; delete m._deep; delete m._rem; delete m._main;
+  }
+}
+function ouraConnect() {
+  const id = ($('#ouraId').value || '').trim(); if (!id) return setStatus('oura', 'Paste your Oura client ID first.', true);
+  kv.set('ouraClient', id);
+  const state = Math.random().toString(36).slice(2); kv.set('ouraState', state);
+  location.href = 'https://cloud.ouraring.com/oauth/authorize?response_type=token&client_id=' + encodeURIComponent(id) +
+    '&redirect_uri=' + encodeURIComponent(redirectUri()) + '&scope=' + encodeURIComponent(OURA_SCOPE) + '&state=' + state;
+}
+/* After Oura sends the browser back: the token arrives in the URL fragment. */
+function ouraCatchRedirect(str) {
+  const frag = (str.split('#')[1] || str.split('?')[1] || str);
+  const p = new URLSearchParams(frag), tok = p.get('access_token');
+  if (!tok) { const e = p.get('error') || new URLSearchParams(location.search).get('error'); if (e) kv.set('ouraErr', 'Oura said: ' + e); return false; }
+  kv.set('ouraToken', {t: tok, exp: Date.now() + (num(p.get('expires_in')) || 2592000) * 1000});
+  kv.set('ouraErr', null);
+  return true;
+}
+async function ouraSync(backDays) {
+  const tok = kv.get('ouraToken'); if (!tok) return;
+  if (S.busy) return; S.busy = true;
+  const last = kv.get('ouraLast');
+  const start = backDays ? addDays(today(), -backDays) : last ? addDays(last, -7) : addDays(today(), -365);
+  const end = addDays(today(), 1), days = new Map(), workouts = [], skipped = [];
+  try {
+    const kinds = ['daily_sleep', 'daily_readiness', 'daily_activity', 'sleep', 'daily_spo2', 'workout'];
+    for (let i = 0; i < kinds.length; i++) {
+      setStatus('oura', 'Syncing ' + kinds[i].replace(/_/g, ' ') + '…'); setProg('oura', i / kinds.length);
+      let next = null;
+      do {
+        const url = OURA_API + kinds[i] + '?start_date=' + start + '&end_date=' + end + (next ? '&next_token=' + encodeURIComponent(next) : '');
+        let res;
+        try { res = await fetch(url, {headers: {Authorization: 'Bearer ' + tok.t}}); }
+        catch (e) { throw new Error('Could not reach Oura from this app (offline, or Oura blocked the browser request).'); }
+        if (res.status === 401) { kv.set('ouraToken', null); throw new Error('Oura sign-in has expired. Connect again.'); }
+        if (res.status === 403 || res.status === 404) { skipped.push(kinds[i].replace(/_/g, ' ')); break; }
+        if (!res.ok) throw new Error('Oura returned an error (' + res.status + ').');
+        const j = await res.json(); ouraIngest(kinds[i], j.data, days, workouts); next = j.next_token;
+      } while (next);
+    }
+    ouraFinish(days);
+    await clearDemo();
+    await saveDaily('oura', days, false);
+    await saveWorkouts('oura', workouts, start, end);
+    kv.set('ouraLast', today()); kv.set('ouraLastAt', Date.now());
+    derive();
+    S.msg.oura = {t: 'Synced ' + pl(days.size, 'day') + ' and ' + pl(workouts.length, 'workout') + '.' + (skipped.length ? ' Not available: ' + skipped.join(', ') + '.' : '')};
+  } catch (e) { S.msg.oura = {t: e.message, err: true}; }
+  S.busy = false; render();
+}
+/* Oura "Trends" CSV export: one row per day. Columns are matched by name; unknown ones are ignored. */
+function importOuraCSV(rows) {
+  const days = new Map(), col = (r, ...names) => { for (const n of names) { const v = num(r[n]); if (v != null) return v; } return null; };
+  for (const r of rows) {
+    const date = isoDay(r.date || r.day); if (!date) continue;
+    const m = {}, put = (k, v, f = 1) => { if (v != null) m[k] = v * f; };
+    put('sleepScore', col(r, 'sleep score')); put('readiness', col(r, 'readiness score')); put('activityScore', col(r, 'activity score'));
+    put('sleepH', col(r, 'total sleep duration'), 1 / 3600); put('deepH', col(r, 'deep sleep duration'), 1 / 3600); put('remH', col(r, 'rem sleep duration'), 1 / 3600);
+    put('hrv', col(r, 'average hrv')); put('rhr', col(r, 'lowest resting heart rate', 'average resting heart rate'));
+    put('steps', col(r, 'steps')); put('activeKcal', col(r, 'activity burn')); put('respRate', col(r, 'respiratory rate'));
+    put('tempDev', col(r, 'temperature deviation (°c)', 'temperature deviation'));
+    if (Object.keys(m).length) days.set(date, m);
+  }
+  return days;
+}
+
+/* ============================== Apple Health export (zip / xml) ============================== */
+async function zipFind(file) {
+  const tailLen = Math.min(file.size, 65600);
+  const tail = new DataView(await file.slice(file.size - tailLen).arrayBuffer());
+  let i = tail.byteLength - 22; for (; i >= 0; i--) if (tail.getUint32(i, true) === 0x06054b50) break;
+  if (i < 0) throw new Error('That file is not a zip archive.');
+  let cdSize = tail.getUint32(i + 12, true), cdOff = tail.getUint32(i + 16, true);
+  if (i >= 20 && tail.getUint32(i - 20, true) === 0x07064b50) {              // zip64 (exports over 4 GB)
+    const off = Number(tail.getBigUint64(i - 12, true)), z = new DataView(await file.slice(off, off + 56).arrayBuffer());
+    if (z.getUint32(0, true) === 0x06064b50) { cdSize = Number(z.getBigUint64(40, true)); cdOff = Number(z.getBigUint64(48, true)); }
+  }
+  const cd = new DataView(await file.slice(cdOff, cdOff + cdSize).arrayBuffer()), dec = new TextDecoder(), ents = [];
+  for (let p = 0; p + 46 <= cd.byteLength && cd.getUint32(p, true) === 0x02014b50;) {
+    const method = cd.getUint16(p + 10, true), nl = cd.getUint16(p + 28, true), el = cd.getUint16(p + 30, true), cl = cd.getUint16(p + 32, true);
+    let csize = cd.getUint32(p + 20, true), usize = cd.getUint32(p + 24, true), off = cd.getUint32(p + 42, true);
+    const name = dec.decode(new Uint8Array(cd.buffer, p + 46, nl));
+    for (let q = p + 46 + nl; q + 4 <= p + 46 + nl + el;) {
+      const id = cd.getUint16(q, true), len = cd.getUint16(q + 2, true); let r = q + 4;
+      if (id === 1) {
+        if (usize === 0xFFFFFFFF) { usize = Number(cd.getBigUint64(r, true)); r += 8; }
+        if (csize === 0xFFFFFFFF) { csize = Number(cd.getBigUint64(r, true)); r += 8; }
+        if (off === 0xFFFFFFFF) { off = Number(cd.getBigUint64(r, true)); }
+      }
+      q += 4 + len;
+    }
+    ents.push({name, method, csize, usize, off}); p += 46 + nl + el + cl;
+  }
+  const xmls = ents.filter(e => /\.xml$/i.test(e.name) && !/cda/i.test(e.name));
+  const ent = xmls.find(e => /(^|\/)export\.xml$/i.test(e.name)) || xmls.sort((a, b) => b.usize - a.usize)[0];
+  if (!ent) throw new Error('No Apple Health export.xml inside that zip.');
+  const lh = new DataView(await file.slice(ent.off, ent.off + 30).arrayBuffer());
+  const start = ent.off + 30 + lh.getUint16(26, true) + lh.getUint16(28, true);
+  let stream = file.slice(start, start + ent.csize).stream();
+  if (ent.method === 8) {
+    if (!('DecompressionStream' in window)) throw new Error('This browser cannot unzip files. Update iOS, or unzip first and pick export.xml.');
+    stream = stream.pipeThrough(new DecompressionStream('deflate-raw'));
+  } else if (ent.method !== 0) throw new Error('Unsupported zip compression.');
+  return {stream, total: ent.usize};
+}
+const HK_SUM = {StepCount:'steps', ActiveEnergyBurned:'activeKcal', DistanceWalkingRunning:'distanceKm', FlightsClimbed:'flights'};
+const HK_AVG = {RestingHeartRate:'rhr', HeartRateVariabilitySDNN:'hrv', RespiratoryRate:'respRate', OxygenSaturation:'spo2'};
+const HK_LAST = {BodyMass:'weightKg', BodyFatPercentage:'bodyFat', VO2Max:'vo2max'};
+const attr = (s, n) => { const k = ' ' + n + '="', i = s.indexOf(k); if (i < 0) return null; const j = s.indexOf('"', i + k.length); return s.slice(i + k.length, j); };
+const unxml = s => s == null ? s : s.replace(/&(amp|lt|gt|quot|apos|#\d+|#x[\da-f]+);/gi, (m, e) => ({amp:'&', lt:'<', gt:'>', quot:'"', apos:"'"}[e.toLowerCase()] || String.fromCodePoint(e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : +e.slice(1))));
+const hkMs = s => Date.parse(s.slice(0, 10) + 'T' + s.slice(11, 19) + s.slice(20, 23) + ':' + s.slice(23, 25));
+const toKcal = (v, u) => /kJ/i.test(u || '') ? v / 4.184 : v;
+const toKm = (v, u) => u === 'mi' ? v * 1.609344 : u === 'm' ? v / 1000 : v;
+
+function appleParser() {
+  const sums = new Map(), avgs = new Map(), lasts = new Map(), sleep = new Map(), rings = new Map(), workouts = [];
+  let w = null, records = 0;
+  const closeW = () => { if (w) { workouts.push(w); w = null; } };
+  function tag(name, a) {
+    a = ' ' + a;
+    if (name === 'Record') {
+      records++;
+      const type = attr(a, 'type'); if (!type) return;
+      if (type === 'HKCategoryTypeIdentifierSleepAnalysis') {
+        const val = attr(a, 'value') || '', sd = attr(a, 'startDate'), ed = attr(a, 'endDate'); if (!sd || !ed) return;
+        const h = (hkMs(ed) - hkMs(sd)) / 36e5; if (!(h > 0) || h > 24) return;
+        // A night belongs to the day you wake up: anything ending after 18:00 counts towards the next day.
+        const day = new Date(Date.UTC(+ed.slice(0, 4), +ed.slice(5, 7) - 1, +ed.slice(8, 10), +ed.slice(11, 13) + 6)).toISOString().slice(0, 10);
+        const key = day + '|' + attr(a, 'sourceName'); let s = sleep.get(key); if (!s) sleep.set(key, s = {asleep: 0, deep: 0, rem: 0});
+        if (/Asleep/.test(val)) { s.asleep += h; if (/Deep/.test(val)) s.deep += h; else if (/REM/.test(val)) s.rem += h; }
+        return;
+      }
+      if (type.charCodeAt(2) !== 81) return;                                 // not HKQuantityTypeIdentifier…
+      const t = type.slice(24), sd = attr(a, 'startDate'); if (!sd) return;
+      const day = sd.slice(0, 10);
+      if (HK_SUM[t]) {
+        let v = parseFloat(attr(a, 'value')); if (!(v >= 0)) return;
+        const u = attr(a, 'unit'); if (t === 'ActiveEnergyBurned') v = toKcal(v, u); else if (t === 'DistanceWalkingRunning') v = toKm(v, u);
+        const key = day + '|' + HK_SUM[t] + '|' + attr(a, 'sourceName'); sums.set(key, (sums.get(key) || 0) + v);
+      } else if (HK_AVG[t]) {
+        let v = parseFloat(attr(a, 'value')); if (!(v > 0)) return;
+        if (t === 'OxygenSaturation' && v <= 1) v *= 100;
+        const key = day + '|' + HK_AVG[t]; const o = avgs.get(key); if (o) { o[0] += v; o[1]++; } else avgs.set(key, [v, 1]);
+      } else if (HK_LAST[t]) {
+        let v = parseFloat(attr(a, 'value')); if (!(v > 0)) return;
+        const u = attr(a, 'unit');
+        if (t === 'BodyMass') v = u === 'lb' ? v * 0.45359237 : u === 'st' ? v * 6.35029 : u === 'g' ? v / 1000 : v;
+        if (t === 'BodyFatPercentage' && v <= 1) v *= 100;
+        const key = day + '|' + HK_LAST[t], o = lasts.get(key); if (!o || sd >= o[0]) lasts.set(key, [sd, v]);
+      }
+    } else if (name === 'ActivitySummary') {
+      const day = attr(a, 'dateComponents'); if (!day) return;
+      const kcal = parseFloat(attr(a, 'activeEnergyBurned')), ex = parseFloat(attr(a, 'appleExerciseTime')), st = parseFloat(attr(a, 'appleStandHours'));
+      if (!(kcal > 0 || ex > 0 || st > 0)) return;
+      const m = {}; if (kcal > 0) m.activeKcal = toKcal(kcal, attr(a, 'activeEnergyBurnedUnit')); if (ex >= 0) m.exerciseMin = ex; if (st >= 0) m.standH = st;
+      const g = parseFloat(attr(a, 'activeEnergyBurnedGoal')); if (g > 0) m.moveGoal = toKcal(g, attr(a, 'activeEnergyBurnedUnit'));
+      rings.set(day, m);
+    } else if (name === 'Workout') {
+      closeW();
+      const sd = attr(a, 'startDate'); if (!sd) return;
+      const type = (attr(a, 'workoutActivityType') || 'Workout').replace('HKWorkoutActivityType', '').replace(/([a-z])([A-Z])/g, '$1 $2');
+      let dur = parseFloat(attr(a, 'duration')); const du = attr(a, 'durationUnit'); if (du === 's') dur /= 60; else if (du === 'hr') dur *= 60;
+      const dist = parseFloat(attr(a, 'totalDistance')), en = parseFloat(attr(a, 'totalEnergyBurned'));
+      w = {id: 'apple|' + sd + '|' + type, source: 'apple', date: sd.slice(0, 10), start: new Date(hkMs(sd)).toISOString(), type, title: type,
+        durMin: dur > 0 ? dur : null, distKm: dist > 0 ? toKm(dist, attr(a, 'totalDistanceUnit')) : null, kcal: en > 0 ? toKcal(en, attr(a, 'totalEnergyBurnedUnit')) : null,
+        notes: unxml(attr(a, 'sourceName')) || ''};
+      if (a.endsWith('/')) closeW();
+    } else if (name === 'WorkoutStatistics' && w) {
+      const t = (attr(a, 'type') || '').slice(24), u = attr(a, 'unit');
+      if (t === 'ActiveEnergyBurned') { const v = parseFloat(attr(a, 'sum')); if (v > 0) w.kcal = toKcal(v, u); }
+      else if (t.startsWith('Distance')) { const v = parseFloat(attr(a, 'sum')); if (v > 0) w.distKm = toKm(v, u); }
+      else if (t === 'HeartRate') { const v = parseFloat(attr(a, 'average')), x = parseFloat(attr(a, 'maximum')); if (v > 0) w.avgHr = v; if (x > 0) w.maxHr = x; }
+    } else if (name === '/Workout') closeW();
+  }
+  const re = /<(Record|WorkoutStatistics|Workout|ActivitySummary)\s([^>]*)>|<(\/Workout)>/g;
+  return {
+    feed(text) { re.lastIndex = 0; let m; while ((m = re.exec(text))) tag(m[1] || m[3], m[2] || ''); },
+    finish() {
+      closeW();
+      const days = new Map(), day = d => { if (!days.has(d)) days.set(d, {}); return days.get(d); };
+      // The phone and the watch both count steps and energy; like Health itself, take one device per day (the highest) rather than adding them.
+      for (const [key, v] of sums) { const [d, k] = key.split('|'), m = day(d); if (!(m[k] >= v)) m[k] = v; }
+      for (const [key, [s, n]] of avgs) { const [d, k] = key.split('|'); day(d)[k] = s / n; }
+      for (const [key, [, v]] of lasts) { const [d, k] = key.split('|'); day(d)[k] = v; }
+      for (const [key, s] of sleep) { if (!(s.asleep > 0)) continue; const d = key.split('|')[0], m = day(d); if (!(m.sleepH >= s.asleep)) { m.sleepH = s.asleep; m.deepH = s.deep; m.remH = s.rem; } }
+      for (const [d, r] of rings) Object.assign(day(d), r);
+      return {days, workouts, records};
+    }
+  };
+}
+async function importApple(file, onProg) {
+  let stream, total;
+  const head = new Uint8Array(await file.slice(0, 4).arrayBuffer());
+  if (head[0] === 0x50 && head[1] === 0x4b) ({stream, total} = await zipFind(file)); else { stream = file.stream(); total = file.size; }
+  const p = appleParser(), dec = new TextDecoder(), reader = stream.getReader();
+  let buf = '', done = 0, lastUi = 0;
+  for (;;) {
+    const {value, done: end} = await reader.read(); if (end) break;
+    done += value.byteLength; buf += dec.decode(value, {stream: true});
+    const cut = buf.lastIndexOf('>'); if (cut < 0) continue;
+    p.feed(buf.slice(0, cut + 1)); buf = buf.slice(cut + 1);
+    if (Date.now() - lastUi > 150) { lastUi = Date.now(); onProg(total ? done / total : 0); await new Promise(r => setTimeout(r)); }
+  }
+  const out = p.finish();
+  if (!out.records) throw new Error('No health records found in that file.');
+  return out;
+}
+
+/* ============================== import router ============================== */
+async function importFiles(files) {
+  if (S.busy) return; S.busy = true;
+  const said = {}, say = (c, t) => { said[c] = (said[c] ? said[c] + ' ' : '') + t; S.msg[c] = {t: said[c]}; };
+  for (const f of files) {
+    let card = 'data';
+    try {
+      const name = f.name.toLowerCase();
+      if (/\.(zip|xml)$/.test(name)) {
+        card = 'apple'; setStatus(card, 'Reading ' + f.name + '… keep the app open.'); setProg(card, 0);
+        const out = await importApple(f, v => setProg(card, v));
+        await clearDemo();
+        await saveDaily('apple', out.days, true); await saveWorkouts('apple', out.workouts);
+        noteImport('apple'); say('apple', 'Imported ' + out.records.toLocaleString() + ' records: ' + out.days.size.toLocaleString() + ' days and ' + out.workouts.length.toLocaleString() + ' workouts.');
+      } else if (/\.csv$/.test(name)) {
+        const {head, rows} = parseCSV(await f.text()), h = head.map(x => x.toLowerCase());
+        if (h.includes('workoutday')) {
+          card = 'tp'; const out = importTPWorkouts(rows);
+          await clearDemo(); await saveWorkouts('tp', out.list, out.from, out.to); noteImport('tp');
+          say('tp', 'Imported ' + out.list.length + ' workouts (' + (out.from || '–') + ' to ' + (out.to || '–') + ').');
+        } else if (h.includes('timestamp') && h.includes('type') && h.includes('value')) {
+          card = 'tp'; const days = importTPMetrics(rows);
+          await clearDemo(); await saveDaily('tp', days, false); noteImport('tp');
+          say('tp', 'Imported metrics for ' + pl(days.size, 'day') + '.');
+        } else if ((h.includes('date') || h.includes('day')) && h.some(x => /sleep score|readiness score|activity score|average hrv/.test(x))) {
+          card = 'oura'; const days = importOuraCSV(rows);
+          await clearDemo(); await saveDaily('oura', days, false); noteImport('oura');
+          say('oura', 'Imported ' + pl(days.size, 'day') + ' from the Oura file.');
+        } else throw new Error(f.name + ': not a file this app recognises (columns: ' + head.slice(0, 5).join(', ') + '…).');
+      } else if (/\.json$/.test(name)) {
+        const j = JSON.parse(await f.text());
+        if (j.app === 'health-hub') {
+          await clearDemo();
+          const by = {}; for (const r of j.daily || []) (by[r.source] || (by[r.source] = new Map())).set(r.date, r.m);
+          for (const s in by) if (SRC[s]) await saveDaily(s, by[s], false);
+          const ws = (j.workouts || []).filter(w => SRC[w.source]); ws.forEach(w => S.workouts.set(w.id, w)); await idb.write('workouts', ws);
+          say('data', 'Backup restored: ' + (j.daily || []).length + ' day records, ' + ws.length + ' workouts.');
+        } else {
+          card = 'oura'; const days = new Map(), ws = []; let n = 0;
+          for (const k of ['daily_sleep', 'daily_readiness', 'daily_activity', 'daily_spo2', 'sleep', 'workout']) {
+            const items = Array.isArray(j[k]) ? j[k] : j[k] && j[k].data; if (items) { ouraIngest(k, items, days, ws); n += items.length; }
+          }
+          if (!n) throw new Error(f.name + ': no Oura data found in this JSON file.');
+          ouraFinish(days); await clearDemo(); await saveDaily('oura', days, false);
+          ws.forEach(w => S.workouts.set(w.id, w)); await idb.write('workouts', ws); noteImport('oura');
+          say('oura', 'Imported ' + days.size + ' days and ' + ws.length + ' workouts from the Oura file.');
+        }
+      } else throw new Error(f.name + ': unsupported file type.');
+    } catch (e) { console.error(e); S.msg[card] = {t: e.message || String(e), err: true}; }
+    derive();
+  }
+  S.busy = false; S.date = S.dates[S.dates.length - 1] || today(); render();
+}
+function noteImport(s) { const o = kv.get('imports', {}); o[s] = Date.now(); kv.set('imports', o); }
+
+/* ============================== demo data ============================== */
+async function loadDemo() {
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, g = (m, s) => m + s * (rnd() + rnd() + rnd() - 1.5) * 1.15;
+  const o = new Map(), a = new Map(), t = new Map(), ws = [], end = today();
+  for (let i = 120; i >= 0; i--) {
+    const d = addDays(end, -i), dow = toDate(d).getDay(), hard = dow === 2 || dow === 4 || dow === 6, rest = dow === 1;
+    const sl = Math.max(4.5, g(7.3, .8)), hrv = g(62, 9) - (hard ? 5 : 0);
+    o.set(d, {sleepScore: Math.round(Math.min(98, 40 + sl * 6 + g(0, 4))), readiness: Math.round(Math.min(97, g(78, 7) - (hard ? 4 : 0))), activityScore: Math.round(g(80, 8)),
+      sleepH: sl, deepH: sl * .18, remH: sl * .22, hrv, rhr: g(48, 2.5), respRate: g(14.2, .4), spo2: g(97, .6), tempDev: g(0, .15), steps: Math.round(g(9500, 2500)), activeKcal: g(560, 150)});
+    a.set(d, {steps: Math.round(g(10200, 2600)), activeKcal: g(640, 170), exerciseMin: Math.round(Math.max(5, g(rest ? 20 : 55, 15))), standH: Math.round(g(11, 1.5)),
+      distanceKm: g(7.5, 2), sleepH: sl - .2, hrv: hrv * .8, rhr: g(52, 2.5), vo2max: 51 + (120 - i) / 60, ...(dow === 0 ? {weightKg: g(74.5, .4)} : {})});
+    if (!rest) {
+      const ride = dow === 6 || dow === 3, dur = ride ? g(dow === 6 ? 150 : 75, 12) : g(50, 8), tss = dur * (hard ? .95 : .7) + g(0, 6);
+      ws.push({id: 'tp|demo' + i, source: 'tp', date: d, start: d, type: ride ? 'Bike' : dow === 5 ? 'Swim' : 'Run', title: hard ? 'Threshold intervals' : ride ? 'Endurance ride' : 'Easy aerobic', durMin: dur,
+        distKm: ride ? dur * .5 : dur * .19, tss: Math.round(tss), if: hard ? .88 : .72, avgHr: Math.round(g(hard ? 152 : 134, 5)), notes: ''});
+      ws.push({id: 'apple|demo' + i, source: 'apple', date: d, start: d + 'T06:30:00', type: ride ? 'Cycling' : dow === 5 ? 'Swimming' : 'Running', title: ride ? 'Cycling' : dow === 5 ? 'Swimming' : 'Running', durMin: dur + 3,
+        distKm: ride ? dur * .5 : dur * .19, kcal: dur * 10.5, avgHr: Math.round(g(hard ? 152 : 134, 5)), notes: 'Apple Watch'});
+    }
+    if (dow === 0) t.set(d, {weightKg: g(74.6, .4)});
+  }
+  for (let i = 1; i <= 3; i++) { const d = addDays(end, i); ws.push({id: 'tp|demoP' + i, source: 'tp', date: d, start: d, type: 'Run', title: 'Planned: tempo run', planned: true, durMin: 55, notes: ''}); }
+  await eraseAll(true);
+  await saveDaily('oura', o); await saveDaily('apple', a); await saveDaily('tp', t); await saveWorkouts('tp', ws.filter(w => w.source === 'tp')); await saveWorkouts('apple', ws.filter(w => w.source === 'apple'));
+  kv.set('demo', true); derive(); S.date = today(); S.tab = 'today'; render();
+}
+
+/* ============================== charts ============================== */
+function niceTicks(lo, hi, n = 3) {
+  if (lo === hi) { lo -= 1; hi += 1; }
+  const raw = (hi - lo) / n, mag = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].find(s => s * mag >= raw) * mag;
+  const a = Math.floor(lo / step) * step, out = []; for (let v = a; v < hi + step * .999; v += step) out.push(+v.toFixed(6));
+  return out;
+}
+const compact = v => Math.abs(v) >= 10000 ? round(v / 1000, 1) + 'K' : (+v.toFixed(2)).toLocaleString();
+/* sers: [{name, color, pts:[{d,v}]}]; type 'line' | 'bar'. X is time (days from `from` to `to`). */
+function chartHTML(id, sers, type, from, to, fmt) {
+  const W = Math.max(280, Math.min(728, (document.querySelector('main').clientWidth || 360) - 30)), H = 150, L = 6, R = 34, T = 10, B = 20;
+  const all = sers.flatMap(s => s.pts); if (!all.length) return '';
+  let lo = Math.min(...all.map(p => p.v)), hi = Math.max(...all.map(p => p.v));
+  if (type === 'bar') lo = Math.min(0, lo); else { const padv = (hi - lo) * .12 || Math.abs(hi) * .05 || 1; lo -= padv; hi += padv; }
+  const ticks = niceTicks(lo, hi); lo = Math.min(lo, ticks[0]); hi = Math.max(hi, ticks[ticks.length - 1]);
+  const span = Math.max(1, dayDiff(from, to)), pw = W - L - R, slot = pw / (span + 1);
+  const x = d => L + (dayDiff(from, d) + .5) * slot, y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
+  let g = ticks.map(t => `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)" stroke-width="1"/><text x="${W - R + 5}" y="${y(t) + 4}">${compact(t)}</text>`).join('');
+  const mid = addDays(from, Math.round(span / 2));
+  g += `<text x="${L}" y="${H - 4}">${esc(niceDate(from))}</text><text x="${x(mid)}" y="${H - 4}" text-anchor="middle">${esc(niceDate(mid))}</text><text x="${W - R}" y="${H - 4}" text-anchor="end">${esc(niceDate(to))}</text>`;
+  sers.forEach(s => {
+    if (type === 'bar') {
+      const bw = Math.max(1.5, Math.min(24, slot * (s.w || 1) - 2)), r = Math.min(4, bw / 2);
+      g += s.pts.map(p => { const x0 = x(p.d) - bw / 2, y0 = y(Math.max(p.v, 0)), h = Math.abs(y(p.v) - y(0)); if (h < .5) return '';
+        const rr = Math.min(r, h); return `<path d="M${x0} ${y0 + h}V${y0 + rr}q0 ${-rr} ${rr} ${-rr}h${bw - 2 * rr}q${rr} 0 ${rr} ${rr}V${y0 + h}z" fill="${s.color}"/>`; }).join('');
+    } else {
+      g += `<path d="${s.pts.map((p, i) => (i ? 'L' : 'M') + x(p.d).toFixed(1) + ' ' + y(p.v).toFixed(1)).join('')}" fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+      if (s.pts.length <= 40) g += s.pts.map(p => `<circle cx="${x(p.d)}" cy="${y(p.v)}" r="3" fill="${s.color}" stroke="var(--surface)" stroke-width="1.5"/>`).join('');
+    }
+  });
+  CHARTS[id] = {sers, x, y, fmt, W, T, H, B, type};
+  return `<div class="chart" data-chart="${id}"><div class="tip"></div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Chart">${g}<g class="hover"></g></svg></div>`;
+}
+const CHARTS = {};
+function chartHover(el, clientX) {
+  const c = CHARTS[el.dataset.chart]; if (!c) return;
+  const rect = el.getBoundingClientRect(), px = (clientX - rect.left) / rect.width * c.W;
+  const ds = [...new Set(c.sers.flatMap(s => s.pts.map(p => p.d)))]; if (!ds.length) return;
+  const d = ds.reduce((a, b) => Math.abs(c.x(b) - px) < Math.abs(c.x(a) - px) ? b : a), cx = c.x(d);
+  let marks = `<line x1="${cx}" x2="${cx}" y1="${c.T}" y2="${c.H - c.B}" stroke="var(--muted)" stroke-width="1"/>`, rows = [];
+  c.sers.forEach(s => { const p = s.pts.find(p => p.d === d); if (!p) return;
+    if (c.type === 'line') marks += `<circle cx="${cx}" cy="${c.y(p.v)}" r="5" fill="${s.color}" stroke="var(--surface)" stroke-width="2"/>`;
+    rows.push((c.sers.length > 1 ? esc(s.name) + ' ' : '') + '<b>' + esc(c.fmt(p.v)) + '</b>'); });
+  el.querySelector('.hover').innerHTML = marks;
+  const tip = el.querySelector('.tip'); tip.innerHTML = esc(s_label(c, d)) + ' · ' + rows.join(' · '); tip.style.display = 'block';
+  tip.style.left = Math.max(70, Math.min(rect.width - 70, cx / c.W * rect.width)) + 'px';
+}
+const s_label = (c, d) => (c.sers[0].w > 1 ? 'Week of ' : '') + niceDate(d);
+function chartLeave(el) { el.querySelector('.hover').innerHTML = ''; el.querySelector('.tip').style.display = 'none'; }
+/* Long ranges of bars are shown as weekly daily-averages so each bar stays readable. */
+function weekly(pts) {
+  const b = new Map();
+  for (const p of pts) { const dt = toDate(p.d); dt.setDate(dt.getDate() - ((dt.getDay() + 6) % 7)); const k = ymd(dt); const o = b.get(k) || [0, 0]; o[0] += p.v; o[1]++; b.set(k, o); }
+  return [...b].map(([d, [s, n]]) => ({d, v: s / n}));
+}
+
+/* ============================== views ============================== */
+S.msg = {};
+function setStatus(card, t, err) { S.msg[card] = {t, err}; const el = $('#st-' + card); if (el) { el.textContent = t; el.className = 'status' + (err ? ' err' : ''); } }
+function setProg(card, v) { const el = $('#pg-' + card); if (el) { el.hidden = false; el.value = v; } }
+const statusHTML = c => `<progress id="pg-${c}" max="1" value="0" hidden></progress><div id="st-${c}" class="status${S.msg[c] && S.msg[c].err ? ' err' : ''}">${esc(S.msg[c] ? S.msg[c].t : '')}</div>`;
+const demoBanner = () => kv.get('demo') ? `<div class="banner">Showing <b>demo data</b>, not yours. It is removed when you add a real source. <button class="linkbtn" data-act="erase-demo">Remove now</button></div>` : '';
+const emptyHTML = () => `<div class="card empty"><div class="big">🫀</div><h2>No data yet</h2><p class="muted">Connect Oura and import your Apple Health and TrainingPeaks files to see everything in one place.</p>
+  <p class="row" style="justify-content:center;margin-top:12px"><button class="btn primary" data-go="sources">Add sources</button><button class="btn" data-act="demo">Try with demo data</button></p></div>`;
+
+function wkHTML(w) {
+  const bits = [];
+  if (w.durMin) bits.push(hm(w.durMin / 60)); if (w.distKm) bits.push(round(w.distKm, 1) + ' km');
+  if (w.tss != null) bits.push(round(w.tss) + ' TSS'); if (w.if) bits.push('IF ' + round(w.if, 2));
+  if (w.avgHr) bits.push(round(w.avgHr) + ' bpm avg'); if (w.avgPower) bits.push(round(w.avgPower) + ' W'); if (w.kcal) bits.push(round(w.kcal) + ' kcal');
+  return `<div class="wk"><div class="body"><div class="t">${esc(w.title)}${w.planned ? ' <span class="src">Planned</span>' : ''}</div>
+    <div class="m">${esc(w.type !== w.title ? w.type + ' · ' : '')}${esc(bits.join(' · ') || '–')}</div>${w.notes ? `<div class="m">${esc(w.notes)}</div>` : ''}</div><span class="src">${SRC[w.source]}</span></div>`;
+}
+function viewToday() {
+  if (!S.dates.length && !S.workouts.size) return emptyHTML();
+  const d = S.date, keys = ['readiness', 'sleepScore', 'sleepH', 'hrv', 'rhr', 'steps', 'activeKcal', 'exerciseMin', 'trainH', 'tss', 'tsb', 'weightKg', 'vo2max', 'spo2', 'respRate', 'tempDev'];
+  let tiles = '';
+  for (const k of keys) {
+    const m = MET[k], r = dayVal(k, d); if (!primary(k)) continue;
+    let sub = '', val = '<span class="muted">–</span>';
+    if (r) {
+      val = esc(fmtVal(m, r.v)) + (m.u && !m.fmt ? `<small>${esc(m.u)}</small>` : '');
+      const prev = series(k, r.s, addDays(d, -30), addDays(d, -1));
+      if (prev.length >= 5 && k !== 'tsb') { const avg = prev.reduce((a, p) => a + p.v, 0) / prev.length, diff = r.v - avg;
+        const txt = m.fmt ? Math.round(Math.abs(diff) * 60) + ' min' : round(Math.abs(diff), m.d).toLocaleString();
+        sub = (Math.abs(diff) < 10 ** -m.d / 2 ? 'Same as' : (diff > 0 ? '▲ ' : '▼ ') + txt + (diff > 0 ? ' above' : ' below')) + ' 30-day avg'; }
+      if (k === 'tsb') sub = 'Fitness ' + round(S.D.tp[d].ctl) + ' · fatigue ' + round(S.D.tp[d].atl);
+      sub = `<span class="src">${SRC[r.s]}</span> ${esc(sub)}`;
+    } else sub = 'No reading this day';
+    tiles += `<div class="tile"><div class="l">${esc(m.n)}</div><div class="v">${val}</div><div class="s">${sub}</div></div>`;
+  }
+  const ws = [...S.workouts.values()].filter(w => w.date === d).sort((a, b) => String(a.start).localeCompare(String(b.start)));
+  return demoBanner() + `<p class="muted small" style="margin:0 2px 10px">${esc(niceDate(d, true))}${d === today() ? ' · today' : ''}</p>
+    <div class="tiles">${tiles}</div>
+    <div class="card"><h2>Workouts</h2>${ws.length ? ws.map(wkHTML).join('') : '<p class="muted small">Nothing recorded this day.</p>'}</div>`;
+}
+function viewTrends() {
+  if (!S.dates.length) return emptyHTML();
+  const to = today(), first = S.dates[0], from = S.range ? addDays(to, -S.range + 1) : first, n = dayDiff(from, to) + 1;
+  let h = demoBanner() + `<div class="chips">${[[14, '2 weeks'], [30, '30 days'], [90, '90 days'], [365, '1 year'], [0, 'All']].map(([v, l]) => `<button class="chip" data-range="${v}" aria-pressed="${S.range === v}">${l}</button>`).join('')}</div>`;
+  let any = false;
+  const card = (id, title, right, sub, chart, extra = '') => chart ? (any = true, `<div class="card"><div class="chart-h"><b>${esc(title)}</b><span class="big">${right}</span></div><div class="muted small">${sub}</div>${chart}${extra}</div>`) : '';
+  for (const m of METRICS) {
+    if (m.tileOnly) continue;
+    const srcs = sourcesFor(m.k), p = primary(m.k); if (!p) continue;
+    let pts = series(m.k, p, from, to); if (!pts.length) { h += card(m.k, m.n, '', 'No data in this period.', '<div></div>'); continue; }
+    const avg = pts.reduce((a, q) => a + q.v, 0) / pts.length, wk = m.t === 'bar' && n > 92;
+    if (wk) pts = weekly(pts);
+    const fmt = v => fmtVal(m, v) + (m.u && !m.fmt ? ' ' + m.u : '');
+    const chips = srcs.length > 1 ? `<div class="row" style="margin-top:8px">${srcs.map(s => `<button class="chip sm" data-msrc="${m.k}|${s}" aria-pressed="${s === p}">${SRC[s]}</button>`).join('')}</div>` : '';
+    const sub = (wk ? 'Daily average per week' : 'Daily') + ' · ' + SRC[p] + (m.note && m.note[p] ? ' (' + m.note[p] + ')' : '');
+    h += card(m.k, m.n, esc(fmtVal(m, avg)) + `<small>${m.fmt ? '' : esc(m.u) + ' '}avg</small>`, esc(sub),
+      chartHTML(m.k, [{name: m.n, color: 'var(--s1)', pts, w: wk ? 7 : 1}], m.t, wk ? pts[0].d < from ? pts[0].d : from : from, to, fmt), chips);
+    if (m.k === 'tss') {
+      const ctl = series('ctl', 'tp', from, to), atl = series('atl', 'tp', from, to), last = ctl[ctl.length - 1];
+      h += card('load', 'Fitness and fatigue', last ? round(last.v) + '<small>fitness</small>' : '', 'From TrainingPeaks TSS: 42-day and 7-day weighted averages',
+        chartHTML('load', [{name: 'Fitness', color: 'var(--s1)', pts: ctl}, {name: 'Fatigue', color: 'var(--s2)', pts: atl}], 'line', from, to, v => String(round(v))),
+        '<div class="legend"><span><i style="background:var(--s1)"></i>Fitness (CTL)</span><span><i style="background:var(--s2)"></i>Fatigue (ATL)</span></div>');
+    }
+  }
+  return h + (any ? '<p class="muted small">Touch a chart to read a value. Every day\'s numbers are also on the Today tab.</p>' : '');
+}
+function viewWorkouts() {
+  if (!S.workouts.size) return S.dates.length ? demoBanner() + '<div class="card"><p class="muted">No workouts yet. Import your Apple Health export or TrainingPeaks workout summary on the Sources tab.</p></div>' : emptyHTML();
+  const have = Object.keys(SRC).filter(s => [...S.workouts.values()].some(w => w.source === s));
+  let h = demoBanner() + `<div class="chips"><button class="chip" data-wsrc="all" aria-pressed="${S.wsrc === 'all'}">All</button>${have.map(s => `<button class="chip" data-wsrc="${s}" aria-pressed="${S.wsrc === s}">${SRC[s]}</button>`).join('')}</div>`;
+  const list = [...S.workouts.values()].filter(w => S.wsrc === 'all' || w.source === S.wsrc).sort((a, b) => b.date.localeCompare(a.date) || String(b.start).localeCompare(String(a.start)));
+  const lim = S.wlim || 60; let cur = null, open = false;
+  list.slice(0, lim).forEach(w => { if (w.date !== cur) { if (open) h += '</div>'; cur = w.date; h += `<div class="dayh">${esc(niceDate(w.date, true))}</div><div class="card">`; open = true; } h += wkHTML(w); });
+  if (open) h += '</div>';
+  if (list.length > lim) h += `<p style="text-align:center"><button class="btn" data-act="more">Show more (${list.length - lim} older)</button></p>`;
+  if (S.wsrc === 'all' && have.length > 1) h += '<p class="muted small">The same session can appear once per source. Use the filter above to see one source at a time.</p>';
+  return h;
+}
+function countFor(s) { let d = 0, w = 0, last = null; for (const r of S.daily.values()) if (r.source === s) { d++; if (!last || r.date > last) last = r.date; } for (const x of S.workouts.values()) if (x.source === s) w++; return {d, w, last}; }
+const countLine = s => { const c = countFor(s); return c.d || c.w ? `<p class="small muted">${pl(c.d, 'day')}${c.w ? ' · ' + pl(c.w, 'workout') : ''}${c.last ? ' · latest ' + esc(niceDate(c.last)) : ''}</p>` : ''; };
+function viewSources() {
+  const tok = kv.get('ouraToken'), okTok = tok && tok.exp > Date.now(), err = kv.get('ouraErr'), at = kv.get('ouraLastAt');
+  if (err && !S.msg.oura) S.msg.oura = {t: err, err: true};
+  return demoBanner() + `
+  <div class="card"><h2>Oura</h2>${countLine('oura')}
+    ${okTok ? `<p class="small">Connected${at ? ' · last synced ' + esc(new Date(at).toLocaleString(undefined, {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'})) : ''}. Syncs by itself each time you open the app.</p>
+      <div class="row"><button class="btn primary" data-act="oura-sync">Sync now</button>
+      <select id="ouraBack" aria-label="History to fetch"><option value="0">Recent days</option><option value="365">Last year</option><option value="1095">Last 3 years</option></select>
+      <button class="btn danger" data-act="oura-off">Disconnect</button></div>`
+    : `<p class="small muted">Oura only lets apps you have registered read your data. One-time setup, about two minutes:</p>
+      <ol><li>Sign in at <a href="https://cloud.ouraring.com/oauth/applications" target="_blank" rel="noopener">cloud.ouraring.com/oauth/applications</a> and create a new application (any name).</li>
+      <li>Set its <b>Redirect URI</b> to exactly:<br><code id="redir">${esc(redirectUri())}</code> <button class="linkbtn" data-act="copy-redir">Copy</button></li>
+      <li>Allow the client-side (browser) flow if asked, then copy the <b>Client ID</b> here:</li></ol>
+      <div class="row"><input type="text" id="ouraId" placeholder="Oura client ID" value="${esc(kv.get('ouraClient', ''))}" autocapitalize="off" autocomplete="off" spellcheck="false">
+      <button class="btn primary" data-act="oura-connect">Connect Oura</button></div>
+      <details><summary>Connected in Safari but the app still says not connected?</summary>
+        <p class="small muted">A Home Screen app and Safari keep separate storage. After approving in Safari, copy the whole address from the address bar and paste it here.</p>
+        <div class="row"><input type="text" id="ouraPaste" placeholder="Paste the address or access token" autocapitalize="off" autocomplete="off" spellcheck="false"><button class="btn" data-act="oura-paste">Use</button></div></details>`}
+    <details><summary>Or import an Oura export file</summary><p class="small muted">In Oura on the Web, export your data (Trends CSV, or JSON), then pick the file here.</p><button class="btn" data-act="pick">Choose Oura file</button></details>
+    ${statusHTML('oura')}</div>
+
+  <div class="card"><h2>Apple Health and Fitness</h2>${countLine('apple')}
+    <p class="small muted">Apple only lets installed App Store apps read Health directly, so a web app takes the official export instead. It contains everything in Health, including Fitness workouts and activity rings.</p>
+    <ol><li>Open the <b>Health</b> app and tap your picture (top right).</li><li>Tap <b>Export All Health Data</b> and save <code>export.zip</code> to Files.</li><li>Choose that file here. It is read on your phone and never uploaded.</li></ol>
+    <button class="btn primary" data-act="pick">Choose export.zip</button>
+    <p class="small muted">Large exports can take a minute or two. Importing again replaces the previous Apple data, so repeat whenever you want it up to date.</p>
+    ${statusHTML('apple')}</div>
+
+  <div class="card"><h2>TrainingPeaks</h2>${countLine('tp')}
+    <p class="small muted">TrainingPeaks does not give personal apps access to its API, so this uses its own export.</p>
+    <ol><li>On trainingpeaks.com open <b>Settings → Export Data</b>.</li><li>Export <b>Workout Summary</b> (up to a year at a time) and, if you log them, <b>Metrics</b>.</li><li>Choose the CSV files here. You can pick several at once.</li></ol>
+    <button class="btn primary" data-act="pick">Choose CSV files</button>
+    ${statusHTML('tp')}</div>
+
+  <div class="card"><h2>Your data</h2>
+    <p class="small muted">Everything is stored on this device only. iOS can clear the storage of web apps you have not opened for a while, so keep a backup.</p>
+    <div class="row"><button class="btn" data-act="backup">Save backup</button><button class="btn" data-act="csv">Export daily CSV</button><button class="btn" data-act="pick">Restore backup</button>
+    ${S.dates.length ? '' : '<button class="btn" data-act="demo">Load demo data</button>'}<button class="btn danger" data-act="erase">Erase everything</button></div>
+    ${statusHTML('data')}</div>`;
+}
+
+function render() {
+  const titles = {today: 'Today', trends: 'Trends', workouts: 'Workouts', sources: 'Sources'};
+  $('#title').textContent = S.tab === 'today' && S.date && S.date !== today() ? niceDate(S.date) : titles[S.tab];
+  $('#datenav').hidden = S.tab !== 'today' || !S.dates.length;
+  $('#next').disabled = S.date >= today();
+  document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.tab === S.tab));
+  $('#main').innerHTML = ({today: viewToday, trends: viewTrends, workouts: viewWorkouts, sources: viewSources})[S.tab]();
+}
+
+/* ============================== export ============================== */
+function download(name, text, type) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+function exportCSV() {
+  const keys = [...METRICS.map(m => m.k), 'ctl', 'atl', 'deepH', 'remH'], rows = [['date', 'source', ...keys].join(',')];
+  for (const s of Object.keys(SRC)) for (const d of Object.keys(S.D[s]).sort()) rows.push([d, s, ...keys.map(k => S.D[s][d][k] == null ? '' : round(S.D[s][d][k], 3))].join(','));
+  download('health-hub-daily-' + today() + '.csv', rows.join('\n'), 'text/csv');
+}
+
+/* ============================== events ============================== */
+document.addEventListener('click', async e => {
+  const t = e.target.closest('button,[data-go]'); if (!t) return;
+  if (t.dataset.tab) { S.tab = t.dataset.tab; S.wlim = 60; render(); scrollTo(0, 0); return; }
+  if (t.dataset.go) { S.tab = t.dataset.go; render(); scrollTo(0, 0); return; }
+  if (t.id === 'prev') { S.date = addDays(S.date, -1); return render(); }
+  if (t.id === 'next') { if (S.date < today()) S.date = addDays(S.date, 1); return render(); }
+  if (t.dataset.range != null) { S.range = +t.dataset.range; kv.set('range', S.range); return render(); }
+  if (t.dataset.wsrc) { S.wsrc = t.dataset.wsrc; return render(); }
+  if (t.dataset.msrc) { const [k, s] = t.dataset.msrc.split('|'); kv.set('src:' + k, s); return render(); }
+  const act = t.dataset.act; if (!act) return;
+  if (act === 'pick') $('#file').click();
+  else if (act === 'demo') await loadDemo();
+  else if (act === 'erase-demo') { await eraseAll(true); render(); }
+  else if (act === 'erase') { if (confirm('Erase all health data stored in this app on this device? This cannot be undone.')) { await eraseAll(false); S.msg = {data: {t: 'Everything erased.'}}; render(); } }
+  else if (act === 'more') { S.wlim = (S.wlim || 60) + 120; render(); }
+  else if (act === 'backup') download('health-hub-backup-' + today() + '.json', JSON.stringify({app: 'health-hub', v: 1, saved: new Date().toISOString(), daily: [...S.daily.values()], workouts: [...S.workouts.values()]}), 'application/json');
+  else if (act === 'csv') exportCSV();
+  else if (act === 'oura-connect') ouraConnect();
+  else if (act === 'oura-paste') { if (ouraCatchRedirect(($('#ouraPaste').value || '').trim().replace(/^([\w.-]{20,})$/, 'access_token=$1'))) { render(); ouraSync(); } else setStatus('oura', 'No access token found in what you pasted.', true); }
+  else if (act === 'oura-sync') ouraSync(+$('#ouraBack').value || 0);
+  else if (act === 'oura-off') { kv.set('ouraToken', null); S.msg.oura = {t: 'Disconnected. Your synced Oura data is still here.'}; render(); }
+  else if (act === 'copy-redir') { try { await navigator.clipboard.writeText(redirectUri()); t.textContent = 'Copied'; } catch {} }
+});
+$('#file').addEventListener('change', e => { const fs = [...e.target.files]; e.target.value = ''; if (fs.length) importFiles(fs); });
+const mainEl = $('#main');
+mainEl.addEventListener('pointermove', e => { const c = e.target.closest('.chart'); if (c) chartHover(c, e.clientX); });
+mainEl.addEventListener('pointerdown', e => { const c = e.target.closest('.chart'); if (c) chartHover(c, e.clientX); });
+mainEl.addEventListener('pointerleave', () => document.querySelectorAll('.chart').forEach(chartLeave), true);
+mainEl.addEventListener('pointerout', e => { const c = e.target.closest('.chart'); if (c && !c.contains(e.relatedTarget)) chartLeave(c); });
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => S.tab === 'trends' && render(), 200); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) autoSync(); });
+function autoSync() { const tok = kv.get('ouraToken'); if (tok && tok.exp > Date.now() && Date.now() - (kv.get('ouraLastAt') || 0) > 3 * 36e5) ouraSync(); }
+
+(async function init() {
+  let gotToken = false;
+  if (/access_token=|error=/.test(location.hash + location.search)) {
+    const st = new URLSearchParams(location.hash.slice(1)).get('state'), want = kv.get('ouraState');
+    if (!want || !st || st === want) gotToken = ouraCatchRedirect(location.href); else kv.set('ouraErr', 'Sign-in response did not match this device. Try connecting again.');
+    kv.set('ouraState', null); history.replaceState(null, '', location.pathname);
+  }
+  try { await load(); } catch (e) { $('#main').innerHTML = '<div class="banner">This browser is blocking on-device storage (private browsing?), so data cannot be saved.</div>'; return; }
+  if (gotToken || kv.get('ouraErr')) S.tab = 'sources';
+  render();
+  if (gotToken) ouraSync(); else autoSync();
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
+</script>
+</body>
+</html>

@@ -49,3 +49,7 @@ Planning aid only — not medical advice. Medication doses and timing belong to 
 ## Also in this repo: Longevity Radar
 
 [`longevity-radar/`](longevity-radar/) is an installable app with a live feed of new peer-reviewed longevity and peptide research (via Europe PMC), A–D evidence grades for longevity interventions and peptides, and the publicly stated protocols of well-known wealthy longevity enthusiasts, each item linked to its source. See [`longevity-radar/README.md`](longevity-radar/README.md).
+
+## Also in this repo: Health Hub
+
+[`health-hub/`](health-hub/) is an installable phone app that collects Oura, Apple Health, Apple Fitness and TrainingPeaks data into one place, stored on the device. See [`health-hub/README.md`](health-hub/README.md).
