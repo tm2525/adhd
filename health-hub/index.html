@@ -94,6 +94,7 @@ td:first-child,th:first-child{text-align:left}
 progress{width:100%;height:8px;margin-top:8px}
 ol{padding-left:20px;margin:6px 0;font-size:14.5px}
 ol li{margin:3px 0}
+textarea{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 11px;font:inherit;color:inherit;margin:8px 0}
 code{background:var(--surface-2);border-radius:5px;padding:1px 5px;font-size:13px;word-break:break-all}
 details summary{cursor:pointer;color:var(--accent);font-size:14px;margin-top:8px}
 .empty{text-align:center;padding:28px 12px}
@@ -563,6 +564,57 @@ async function importApple(file, onProg) {
   return out;
 }
 
+/* ============================== Apple Health via a Shortcut (pasted text) ==============================
+   Each section:  "#steps" (optionally "#weight lb"), then one date per line, a line with "=", then one value per line. */
+const SC_KEYS = {steps:'steps', energy:'activeKcal', active:'activeKcal', activeenergy:'activeKcal', calories:'activeKcal', exercise:'exerciseMin', distance:'distanceKm',
+  rhr:'rhr', resting:'rhr', restinghr:'rhr', hrv:'hrv', weight:'weightKg', vo2:'vo2max', vo2max:'vo2max', spo2:'spo2', oxygen:'spo2', resp:'respRate', breathing:'respRate', bodyfat:'bodyFat'};
+function anyDay(s) {
+  s = s.trim(); const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(s); if (m) return m[0];
+  const d = new Date(s.replace(/\bat\b/i, ' ').replace(/(\d)(st|nd|rd|th)\b/g, '$1').replace(/\s+/g, ' ')); return isNaN(d) ? null : ymd(d);
+}
+function anyNum(s) {
+  let t = (/-?[\d.,\u00a0\u202f ]*\d/.exec(s) || [''])[0].replace(/[\u00a0\u202f ]/g, '');
+  if (/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(t)) t = t.replace(/,/g, ''); else if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) t = t.replace(/\./g, '').replace(',', '.'); else t = t.replace(',', '.');
+  return num(t);
+}
+function parseShortcut(text) {
+  const days = new Map(), problems = [], secs = []; let cur = null;
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.trim(); if (!line) continue;
+    const h = /^#\s*([a-z0-9 ]+?)(?:\s+(kj|kcal|mi|km|lb|kg))?$/i.exec(line);
+    if (h) { secs.push(cur = {name: h[1], key: SC_KEYS[h[1].toLowerCase().replace(/\s/g, '')], unit: (h[2] || '').toLowerCase(), dates: [], vals: [], split: false}); continue; }
+    if (!cur) continue;
+    if (line === '=') cur.split = true; else (cur.split ? cur.vals : cur.dates).push(line);
+  }
+  if (!secs.length) throw new Error('That does not look like the Shortcut\'s output. It should start with a line like #steps.');
+  let n = 0;
+  for (const s of secs) {
+    if (!s.key) { problems.push('#' + s.name + ' is not a name this app knows'); continue; }
+    if (!s.dates.length && !s.vals.length) continue;                      // nothing recorded in the period
+    if (s.dates.length !== s.vals.length) { problems.push('#' + s.name + ' has ' + s.dates.length + ' dates but ' + s.vals.length + ' values'); continue; }
+    let bad = 0;
+    s.dates.forEach((ds, i) => {
+      const d = anyDay(ds); let v = anyNum(s.vals[i]); if (!d) { bad++; return; } if (v == null) return;
+      const u = s.unit || (/\b(kj|mi|lb)\b/i.exec(s.vals[i]) || [''])[0].toLowerCase(), k = s.key;
+      if (u === 'kj' && k === 'activeKcal') v /= 4.184; if (u === 'mi' && k === 'distanceKm') v *= 1.609344; if (u === 'lb' && k === 'weightKg') v *= 0.45359237;
+      if ((k === 'spo2' || k === 'bodyFat') && v <= 1) v *= 100;
+      if (!(v > 0) && !['steps', 'activeKcal', 'exerciseMin', 'distanceKm'].includes(k)) return;
+      if (!days.has(d)) days.set(d, {}); days.get(d)[k] = v; n++;
+    });
+    if (bad) problems.push('#' + s.name + ': ' + bad + ' dates could not be read (set Date Format to ISO 8601 in the Shortcut)');
+  }
+  return {days, n, problems};
+}
+async function importShortcutText(text) {
+  try {
+    const out = parseShortcut(text);
+    if (!out.n) throw new Error(out.problems.join('; ') || 'No values found in the pasted text.');
+    await clearDemo(); await saveDaily('apple', out.days, false); noteImport('apple'); derive(); S.date = S.dates[S.dates.length - 1] || today();
+    S.msg.apple = {t: 'Updated ' + pl(out.days.size, 'day') + ' from the Shortcut (' + pl(out.n, 'value') + ').' + (out.problems.length ? ' Skipped: ' + out.problems.join('; ') + '.' : ''), err: false};
+  } catch (e) { S.msg.apple = {t: e.message, err: true}; }
+  render();
+}
+
 /* ============================== import router ============================== */
 async function importFiles(files) {
   if (S.busy) return; S.busy = true;
@@ -806,6 +858,25 @@ function viewSources() {
     <ol><li>Open the <b>Health</b> app and tap your picture (top right).</li><li>Tap <b>Export All Health Data</b> and save <code>export.zip</code> to Files.</li><li>Choose that file here. It is read on your phone and never uploaded.</li></ol>
     <button class="btn primary" data-act="pick">Choose export.zip</button>
     <p class="small muted">Large exports can take a minute or two. Importing again replaces the previous Apple data, so repeat whenever you want it up to date.</p>
+    <details${kv.get('scOpen') ? ' open' : ''} id="scBox"><summary>Quick daily update with an Apple Shortcut</summary>
+      <p class="small muted">A Shortcut reads the last week from Health and copies it; you paste it here. Two taps a day, no export needed. Sleep and workouts are not included (Oura and TrainingPeaks cover those here).</p>
+      <div class="row"><a class="btn primary" href="shortcuts://run-shortcut?name=Health%20Hub">1. Run Shortcut</a><button class="btn primary" data-act="sc-paste">2. Paste result</button></div>
+      <textarea id="scText" rows="3" placeholder="If the Paste button is blocked, paste here by hand, then tap Import pasted text" aria-label="Shortcut output"></textarea>
+      <button class="btn" data-act="sc-import">Import pasted text</button>
+      <p class="small"><b>One-time setup in the Shortcuts app</b></p>
+      <ol><li>Tap <b>+</b> and name the new shortcut exactly <code>Health Hub</code>.</li>
+      <li>Add the action <b>Find Health Samples</b>. Set <b>Type</b> is <b>Steps</b>. Tap <b>Add Filter</b> and set <b>Start Date</b> is in the last <b>7 days</b>. Set <b>Group By</b> to <b>Day</b>.</li>
+      <li>Add the action <b>Text</b> and fill it with four lines:<br><code>#steps</code><br>the variable <b>Health Samples</b>, then tap it and choose <b>Start Date</b> with Date Format <b>ISO 8601</b><br><code>=</code><br>the variable <b>Health Samples</b> again, then tap it and choose <b>Value</b></li>
+      <li>Add the action <b>Add to Variable</b> and name the variable <code>Out</code>.</li>
+      <li>Repeat steps 2 to 4 for each other type you want, changing the Type and the first line of the Text:</li></ol>
+      <div class="tablewrap"><table><tr><th>Health type</th><th>First line</th></tr>
+      <tr><td>Active Calories</td><td><code>#energy</code></td></tr><tr><td>Exercise Minutes</td><td><code>#exercise</code></td></tr>
+      <tr><td>Walking + Running Distance</td><td><code>#distance</code></td></tr><tr><td>Resting Heart Rate</td><td><code>#rhr</code></td></tr>
+      <tr><td>Heart Rate Variability</td><td><code>#hrv</code></td></tr><tr><td>Weight</td><td><code>#weight</code></td></tr>
+      <tr><td>VO2 Max</td><td><code>#vo2max</code></td></tr><tr><td>Blood Oxygen</td><td><code>#spo2</code></td></tr><tr><td>Respiratory Rate</td><td><code>#resp</code></td></tr></table></div>
+      <ol start="6"><li>Last, add <b>Copy to Clipboard</b> and set it to the variable <b>Out</b>.</li>
+      <li>Run it once and allow it to read Health when asked.</li></ol>
+      <p class="small muted">If your phone uses miles, pounds or kilojoules, write the unit after the name: <code>#distance mi</code>, <code>#weight lb</code>, <code>#energy kJ</code>.</p></details>
     ${statusHTML('apple')}</div>
 
   <div class="card"><h2>TrainingPeaks</h2>${countLine('tp')}
@@ -859,6 +930,9 @@ document.addEventListener('click', async e => {
   else if (act === 'more') { S.wlim = (S.wlim || 60) + 120; render(); }
   else if (act === 'backup') download('health-hub-backup-' + today() + '.json', JSON.stringify({app: 'health-hub', v: 1, saved: new Date().toISOString(), daily: [...S.daily.values()], workouts: [...S.workouts.values()]}), 'application/json');
   else if (act === 'csv') exportCSV();
+  else if (act === 'sc-paste') { kv.set('scOpen', 1); let txt = ''; try { txt = await navigator.clipboard.readText(); } catch {}
+    if (txt.trim()) await importShortcutText(txt); else setStatus('apple', 'Could not read the clipboard. Paste into the box by hand, then tap Import pasted text.', true); }
+  else if (act === 'sc-import') { kv.set('scOpen', 1); const txt = $('#scText').value; if (txt.trim()) await importShortcutText(txt); else setStatus('apple', 'The box is empty. Run the Shortcut, then paste here.', true); }
   else if (act === 'oura-connect') ouraConnect();
   else if (act === 'oura-paste') { if (ouraCatchRedirect(($('#ouraPaste').value || '').trim().replace(/^([\w.-]{20,})$/, 'access_token=$1'))) { render(); ouraSync(); } else setStatus('oura', 'No access token found in what you pasted.', true); }
   else if (act === 'oura-sync') ouraSync(+$('#ouraBack').value || 0);
