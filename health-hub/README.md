@@ -1,0 +1,41 @@
+# Health Hub
+
+A phone app (installable web app) that puts your Oura, Apple Health, Apple Fitness and TrainingPeaks data in one place.
+
+- **Today:** one screen per day with readiness, sleep, HRV, resting HR, steps, active energy, exercise, training time, TSS, form, weight and more, each labelled with its source and compared with your 30-day average, plus that day's workouts.
+- **Trends:** a chart per metric over 2 weeks to all time. Where two sources measure the same thing you can switch between them.
+- **Workouts:** every session from all sources, filterable by source, including planned TrainingPeaks workouts.
+- **Sources:** connect, import, back up, export CSV, erase.
+
+No build step, no dependencies, no server. Everything is stored on the phone (IndexedDB); nothing is uploaded.
+
+## How each source gets in
+
+| Source | How | Why |
+|---|---|---|
+| Oura | Signs in to Oura and syncs from the Oura API each time the app opens. Can also import an Oura export file. | Oura has a public API. You register your own (free) API application once and paste its client ID. |
+| Apple Health + Fitness | Import `export.zip` from the Health app (profile picture → Export All Health Data). Fitness workouts and activity rings are in that file. | Only native App Store apps can read HealthKit; a web app cannot. Re-import whenever you want it refreshed. |
+| TrainingPeaks | Import the Workout Summary and Metrics CSVs from Settings → Export Data. | TrainingPeaks' API is for approved commercial partners only, not personal use. |
+
+Details worth knowing:
+
+- **Steps and energy** are counted by both iPhone and Watch. The app takes the highest single device per day instead of adding them, and uses the Activity-ring totals for active energy, exercise and stand when present.
+- **Sleep** from Apple Health is assigned to the day you wake up, from the source that recorded the most sleep that night.
+- **HRV** differs by source: Oura reports overnight rMSSD, Apple reports SDNN. They are shown separately and never mixed.
+- **Fitness / fatigue / form** are computed from TrainingPeaks TSS (42-day and 7-day exponentially weighted averages), so they can differ slightly from TrainingPeaks' own numbers if your export does not go back far enough.
+- The same session can appear once per source in Workouts; it is not merged.
+
+## Status
+
+Tested in a phone-sized browser with synthetic Apple Health exports, TrainingPeaks CSVs and a mocked Oura API. **Not yet tested against a real Oura account or real export files**, because that needs your data. Things that may need adjusting after first real use: Oura's browser sign-in flow, the exact column names in TrainingPeaks and Oura CSV exports.
+
+## Install on a phone
+
+With GitHub Pages on (Settings → Pages → deploy from `main` / root), the app is at
+`https://<owner>.github.io/<repo>/health-hub/`. In Safari, use Share → **Add to Home Screen**.
+
+For Oura, set the redirect URI of your Oura API application to that exact address (the app shows it with a Copy button).
+
+## Disclaimer
+
+A personal data viewer, not a medical device and not medical advice.
