@@ -17,7 +17,7 @@ No build step, no dependencies, no server. Everything is stored on the phone (In
 | Apple Health + Fitness | Import `export.zip` from the Health app (profile picture → Export All Health Data). Fitness workouts and activity rings are in that file. | Only native App Store apps can read HealthKit; a web app cannot. Re-import whenever you want it refreshed. |
 | TrainingPeaks | Import the Workout Summary and Metrics CSVs from Settings → Export Data. | TrainingPeaks' API is for approved commercial partners only, not personal use. |
 
-**Quick daily update without exporting:** the Apple card also has an Apple Shortcut route. You build a small Shortcut once (steps are in the app); it copies the last week of daily Health totals, and you paste them into Health Hub. It covers steps, energy, exercise, distance, resting HR, HRV, weight, VO2 max, blood oxygen and respiratory rate, not sleep or workouts.
+**Quick daily update without exporting:** the Apple card also has an Apple Shortcut route. You build a small Shortcut once (steps are in the app); it copies the last week of daily Health totals, and you paste them into Health Hub. It covers steps, energy, exercise, distance, resting HR, HRV, weight, VO2 max, blood oxygen and respiratory rate, plus Fitness workouts (date, type, duration and, where offered, distance and energy). Sleep is not included.
 
 Details worth knowing:
 
