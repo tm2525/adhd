@@ -325,8 +325,12 @@ function importTPMetrics(rows) {
 
 /* ============================== Oura ============================== */
 const OURA_API = 'https://api.ouraring.com/v2/usercollection/';
-const OURA_SCOPE = 'daily heartrate workout personal spo2Daily';
+const OURA_SCOPE = 'daily personal spo2';                                // names the current Oura portal accepts; an unknown name fails the whole sign-in
+const OURA_AUTH = 'https://cloud.ouraring.com/oauth/authorize';
+const OURA_DEFAULT_CLIENT = '05c7cf81-881a-4ece-b524-9a6f3fe7fea2';
+const ouraTokenUrl = id => /^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(id) ? 'https://moi.ouraring.com/oauth/v2/ext/oauth-token' : 'https://api.ouraring.com/oauth/token';
 const redirectUri = () => location.origin + location.pathname.replace(/index\.html$/, '');
+const b64url = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 /* Turn Oura API v2 documents into day→metrics and workouts. Also used for JSON exports in the same shape. */
 function ouraIngest(kind, items, days, workouts) {
   const day = d => { if (!days.has(d)) days.set(d, {}); return days.get(d); };
@@ -358,40 +362,85 @@ function ouraFinish(days) {
     delete m._sl; delete m._deep; delete m._rem; delete m._main;
   }
 }
-function ouraConnect() {
-  const id = ($('#ouraId').value || '').trim(); if (!id) return setStatus('oura', 'Paste your Oura client ID first.', true);
+/* Sign-in. mode 'code' = authorization code with PKCE (current Oura portal); 'token' = older browser-only flow. */
+async function ouraConnect(mode) {
+  const idEl = $('#ouraId'), id = ((idEl && idEl.value) || kv.get('ouraClient') || OURA_DEFAULT_CLIENT).trim();
+  if (!id) return setStatus('oura', 'Paste your Oura client ID first.', true);
   kv.set('ouraClient', id);
-  const state = Math.random().toString(36).slice(2); kv.set('ouraState', state);
-  location.href = 'https://cloud.ouraring.com/oauth/authorize?response_type=token&client_id=' + encodeURIComponent(id) +
-    '&redirect_uri=' + encodeURIComponent(redirectUri()) + '&scope=' + encodeURIComponent(OURA_SCOPE) + '&state=' + state;
+  const secEl = $('#ouraSecret'); if (secEl) kv.set('ouraSecret', secEl.value.trim() || null);
+  mode = mode || 'code';
+  const state = b64url(crypto.getRandomValues(new Uint8Array(12))), flow = {state, mode, tried: (kv.get('ouraFlow') || {}).tried || []};
+  flow.tried = [...new Set([...flow.tried, mode])];
+  let url = OURA_AUTH + '?response_type=' + mode + '&client_id=' + encodeURIComponent(id) + '&redirect_uri=' + encodeURIComponent(redirectUri()) +
+    '&scope=' + encodeURIComponent(OURA_SCOPE) + '&state=' + state;
+  if (mode === 'code' && crypto.subtle) {
+    flow.verifier = b64url(crypto.getRandomValues(new Uint8Array(48)));
+    url += '&code_challenge=' + b64url(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(flow.verifier))) + '&code_challenge_method=S256';
+  }
+  kv.set('ouraFlow', flow);
+  location.href = url;
 }
-/* After Oura sends the browser back: the token arrives in the URL fragment. */
-function ouraCatchRedirect(str) {
-  const frag = (str.split('#')[1] || str.split('?')[1] || str);
-  const p = new URLSearchParams(frag), tok = p.get('access_token');
-  if (!tok) { const e = p.get('error') || new URLSearchParams(location.search).get('error'); if (e) kv.set('ouraErr', 'Oura said: ' + e); return false; }
-  kv.set('ouraToken', {t: tok, exp: Date.now() + (num(p.get('expires_in')) || 2592000) * 1000});
-  kv.set('ouraErr', null);
-  return true;
+function ouraSaveToken(j) {
+  kv.set('ouraToken', {t: j.access_token, exp: Date.now() + (num(j.expires_in) || 2592000) * 1000, r: j.refresh_token || (kv.get('ouraToken') || {}).r || null});
+  kv.set('ouraErr', null); kv.set('ouraFlow', null);
+}
+async function ouraTokenRequest(fields) {
+  const id = kv.get('ouraClient') || OURA_DEFAULT_CLIENT, sec = kv.get('ouraSecret');
+  const body = new URLSearchParams({...fields, client_id: id}); if (sec) body.set('client_secret', sec);
+  let res;
+  try { res = await fetch(ouraTokenUrl(id), {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json'}, body}); }
+  catch (e) { throw new Error('Oura approved the sign-in but does not let a web page finish it (the request was blocked). This app cannot connect to Oura directly; use the Oura export file instead.'); }
+  let j = {}; try { j = await res.json(); } catch {}
+  if (!res.ok || !j.access_token) throw new Error('Oura refused to finish the sign-in (' + (j.error_description || j.error || res.status) + ').' + (sec ? '' : ' If it mentions the client, add your client secret under Advanced and connect again.'));
+  return j;
+}
+/* Handle the address Oura sends the browser back to. Returns true once connected. */
+async function ouraCatchRedirect(str) {
+  const u = str.includes('#') || str.includes('?') ? str : '#' + str;
+  const p = new URLSearchParams((u.split('#')[1] || '') + '&' + ((u.split('?')[1] || '').split('#')[0]));
+  const flow = kv.get('ouraFlow') || {}, tok = p.get('access_token'), code = p.get('code'), err = p.get('error');
+  if (flow.state && p.get('state') && p.get('state') !== flow.state) { kv.set('ouraErr', 'That sign-in response belongs to a different attempt. Tap Connect Oura again.'); return false; }
+  if (tok) { ouraSaveToken({access_token: tok, expires_in: p.get('expires_in')}); return true; }
+  if (code) {
+    try { ouraSaveToken(await ouraTokenRequest({grant_type: 'authorization_code', code, redirect_uri: redirectUri(), ...(flow.verifier ? {code_verifier: flow.verifier} : {})})); return true; }
+    catch (e) { kv.set('ouraErr', e.message); kv.set('ouraFlow', null); return false; }
+  }
+  if (err) {
+    // The portal rejected this kind of sign-in: try the other kind once, automatically.
+    const other = flow.mode === 'code' ? 'token' : 'code';
+    if (/unsupported_response_type|unauthorized_client/.test(err) && flow.tried && !flow.tried.includes(other)) { await ouraConnect(other); return false; }
+    kv.set('ouraErr', 'Oura said: ' + err + (p.get('error_description') ? ' (' + p.get('error_description') + ')' : '') + '. Check the redirect URI matches exactly.'); kv.set('ouraFlow', null);
+  }
+  return false;
+}
+async function ouraRefresh() {
+  const tok = kv.get('ouraToken'); if (!tok || !tok.r) return false;
+  try { ouraSaveToken(await ouraTokenRequest({grant_type: 'refresh_token', refresh_token: tok.r})); return true; } catch { return false; }
 }
 async function ouraSync(backDays) {
-  const tok = kv.get('ouraToken'); if (!tok) return;
+  let tok = kv.get('ouraToken'); if (!tok) return;
   if (S.busy) return; S.busy = true;
+  if (tok.exp < Date.now() + 6e4 && await ouraRefresh()) tok = kv.get('ouraToken');
   const last = kv.get('ouraLast');
   const start = backDays ? addDays(today(), -backDays) : last ? addDays(last, -7) : addDays(today(), -365);
   const end = addDays(today(), 1), days = new Map(), workouts = [], skipped = [];
+  let retried = false;
   try {
     const kinds = ['daily_sleep', 'daily_readiness', 'daily_activity', 'sleep', 'daily_spo2', 'workout'];
     for (let i = 0; i < kinds.length; i++) {
       setStatus('oura', 'Syncing ' + kinds[i].replace(/_/g, ' ') + '…'); setProg('oura', i / kinds.length);
       let next = null;
       do {
+        if (next === '__retry') next = null;
         const url = OURA_API + kinds[i] + '?start_date=' + start + '&end_date=' + end + (next ? '&next_token=' + encodeURIComponent(next) : '');
         let res;
         try { res = await fetch(url, {headers: {Authorization: 'Bearer ' + tok.t}}); }
         catch (e) { throw new Error('Could not reach Oura from this app (offline, or Oura blocked the browser request).'); }
-        if (res.status === 401) { kv.set('ouraToken', null); throw new Error('Oura sign-in has expired. Connect again.'); }
-        if (res.status === 403 || res.status === 404) { skipped.push(kinds[i].replace(/_/g, ' ')); break; }
+        if (res.status === 401 && i === 0 && !next) {                       // first request refused: the sign-in itself is no longer valid
+          if (!retried && await ouraRefresh()) { retried = true; tok = kv.get('ouraToken'); next = '__retry'; continue; }
+          kv.set('ouraToken', null); throw new Error('Oura sign-in has expired. Connect again.');
+        }
+        if (res.status === 401 || res.status === 403 || res.status === 404) { skipped.push(kinds[i].replace(/_/g, ' ')); break; }   // not granted for this app
         if (!res.ok) throw new Error('Oura returned an error (' + res.status + ').');
         const j = await res.json(); ouraIngest(kinds[i], j.data, days, workouts); next = j.next_token;
       } while (next);
@@ -833,7 +882,7 @@ function viewWorkouts() {
 function countFor(s) { let d = 0, w = 0, last = null; for (const r of S.daily.values()) if (r.source === s) { d++; if (!last || r.date > last) last = r.date; } for (const x of S.workouts.values()) if (x.source === s) w++; return {d, w, last}; }
 const countLine = s => { const c = countFor(s); return c.d || c.w ? `<p class="small muted">${pl(c.d, 'day')}${c.w ? ' · ' + pl(c.w, 'workout') : ''}${c.last ? ' · latest ' + esc(niceDate(c.last)) : ''}</p>` : ''; };
 function viewSources() {
-  const tok = kv.get('ouraToken'), okTok = tok && tok.exp > Date.now(), err = kv.get('ouraErr'), at = kv.get('ouraLastAt');
+  const tok = kv.get('ouraToken'), okTok = tok && (tok.exp > Date.now() || tok.r), err = kv.get('ouraErr'), at = kv.get('ouraLastAt');
   if (err && !S.msg.oura) S.msg.oura = {t: err, err: true};
   return demoBanner() + `
   <div class="card"><h2>Oura</h2>${countLine('oura')}
@@ -841,15 +890,15 @@ function viewSources() {
       <div class="row"><button class="btn primary" data-act="oura-sync">Sync now</button>
       <select id="ouraBack" aria-label="History to fetch"><option value="0">Recent days</option><option value="365">Last year</option><option value="1095">Last 3 years</option></select>
       <button class="btn danger" data-act="oura-off">Disconnect</button></div>`
-    : `<p class="small muted">Oura only lets apps you have registered read your data. One-time setup, about two minutes:</p>
-      <ol><li>Sign in at <a href="https://cloud.ouraring.com/oauth/applications" target="_blank" rel="noopener">cloud.ouraring.com/oauth/applications</a> and create a new application (any name).</li>
-      <li>Set its <b>Redirect URI</b> to exactly:<br><code id="redir">${esc(redirectUri())}</code> <button class="linkbtn" data-act="copy-redir">Copy</button></li>
-      <li>Allow the client-side (browser) flow if asked, then copy the <b>Client ID</b> here:</li></ol>
-      <div class="row"><input type="text" id="ouraId" placeholder="Oura client ID" value="${esc(kv.get('ouraClient', ''))}" autocapitalize="off" autocomplete="off" spellcheck="false">
+    : `<p class="small muted">Your Oura application's client ID is filled in. Its <b>Redirect URI</b> in Oura's developer portal must be exactly:<br><code id="redir">${esc(redirectUri())}</code> <button class="linkbtn" data-act="copy-redir">Copy</button></p>
+      <div class="row"><input type="text" id="ouraId" placeholder="Oura client ID" value="${esc(kv.get('ouraClient', OURA_DEFAULT_CLIENT))}" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="Oura client ID">
       <button class="btn primary" data-act="oura-connect">Connect Oura</button></div>
-      <details><summary>Connected in Safari but the app still says not connected?</summary>
-        <p class="small muted">A Home Screen app and Safari keep separate storage. After approving in Safari, copy the whole address from the address bar and paste it here.</p>
-        <div class="row"><input type="text" id="ouraPaste" placeholder="Paste the address or access token" autocapitalize="off" autocomplete="off" spellcheck="false"><button class="btn" data-act="oura-paste">Use</button></div></details>`}
+      <details${kv.get('ouraSecret') ? ' open' : ''}><summary>Advanced: client secret</summary>
+        <p class="small muted">Only if Oura refuses to finish the sign-in without it. It is kept on this phone only and sent only to Oura.</p>
+        <input type="text" id="ouraSecret" placeholder="Oura client secret (optional)" value="${esc(kv.get('ouraSecret', ''))}" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="Oura client secret" style="width:100%"></details>
+      <details><summary>Approved in Safari but the app still says not connected?</summary>
+        <p class="small muted">A Home Screen app and Safari keep separate storage. After approving, copy the whole address from Safari's address bar and paste it here.</p>
+        <div class="row"><input type="text" id="ouraPaste" placeholder="Paste the address" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="Address from Safari"><button class="btn" data-act="oura-paste">Use</button></div></details>`}
     <details><summary>Or import an Oura export file</summary><p class="small muted">In Oura on the Web, export your data (Trends CSV, or JSON), then pick the file here.</p><button class="btn" data-act="pick">Choose Oura file</button></details>
     ${statusHTML('oura')}</div>
 
@@ -933,8 +982,9 @@ document.addEventListener('click', async e => {
   else if (act === 'sc-paste') { kv.set('scOpen', 1); let txt = ''; try { txt = await navigator.clipboard.readText(); } catch {}
     if (txt.trim()) await importShortcutText(txt); else setStatus('apple', 'Could not read the clipboard. Paste into the box by hand, then tap Import pasted text.', true); }
   else if (act === 'sc-import') { kv.set('scOpen', 1); const txt = $('#scText').value; if (txt.trim()) await importShortcutText(txt); else setStatus('apple', 'The box is empty. Run the Shortcut, then paste here.', true); }
-  else if (act === 'oura-connect') ouraConnect();
-  else if (act === 'oura-paste') { if (ouraCatchRedirect(($('#ouraPaste').value || '').trim().replace(/^([\w.-]{20,})$/, 'access_token=$1'))) { render(); ouraSync(); } else setStatus('oura', 'No access token found in what you pasted.', true); }
+  else if (act === 'oura-connect') { kv.set('ouraFlow', null); ouraConnect(); }
+  else if (act === 'oura-paste') { const v = ($('#ouraPaste').value || '').trim(); setStatus('oura', 'Finishing sign-in…');
+    if (v && await ouraCatchRedirect(v)) { S.msg.oura = null; render(); ouraSync(); } else { S.msg.oura = {t: kv.get('ouraErr') || 'No sign-in details found in what you pasted.', err: true}; render(); } }
   else if (act === 'oura-sync') ouraSync(+$('#ouraBack').value || 0);
   else if (act === 'oura-off') { kv.set('ouraToken', null); S.msg.oura = {t: 'Disconnected. Your synced Oura data is still here.'}; render(); }
   else if (act === 'copy-redir') { try { await navigator.clipboard.writeText(redirectUri()); t.textContent = 'Copied'; } catch {} }
@@ -947,14 +997,14 @@ mainEl.addEventListener('pointerleave', () => document.querySelectorAll('.chart'
 mainEl.addEventListener('pointerout', e => { const c = e.target.closest('.chart'); if (c && !c.contains(e.relatedTarget)) chartLeave(c); });
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => S.tab === 'trends' && render(), 200); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) autoSync(); });
-function autoSync() { const tok = kv.get('ouraToken'); if (tok && tok.exp > Date.now() && Date.now() - (kv.get('ouraLastAt') || 0) > 3 * 36e5) ouraSync(); }
+function autoSync() { const tok = kv.get('ouraToken'); if (tok && (tok.exp > Date.now() || tok.r) && Date.now() - (kv.get('ouraLastAt') || 0) > 3 * 36e5) ouraSync(); }
 
 (async function init() {
   let gotToken = false;
-  if (/access_token=|error=/.test(location.hash + location.search)) {
-    const st = new URLSearchParams(location.hash.slice(1)).get('state'), want = kv.get('ouraState');
-    if (!want || !st || st === want) gotToken = ouraCatchRedirect(location.href); else kv.set('ouraErr', 'Sign-in response did not match this device. Try connecting again.');
-    kv.set('ouraState', null); history.replaceState(null, '', location.pathname);
+  if (/access_token=|error=|code=/.test(location.hash + location.search)) {
+    const href = location.href; history.replaceState(null, '', location.pathname);
+    $('#main').innerHTML = '<div class="card">Finishing Oura sign-in…</div>';
+    gotToken = await ouraCatchRedirect(href);
   }
   try { await load(); } catch (e) { $('#main').innerHTML = '<div class="banner">This browser is blocking on-device storage (private browsing?), so data cannot be saved.</div>'; return; }
   if (gotToken || kv.get('ouraErr')) S.tab = 'sources';
