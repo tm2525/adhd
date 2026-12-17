@@ -324,8 +324,8 @@ function importTPMetrics(rows) {
 }
 
 /* ============================== Oura ============================== */
-const OURA_API = 'https://api.ouraring.com/v2/usercollection/';
-const OURA_SCOPE = 'daily personal spo2';                                // names the current Oura portal accepts; an unknown name fails the whole sign-in
+const ouraApi = () => (kv.get('ouraRelay') || 'https://api.ouraring.com') + '/v2/usercollection/';
+const OURA_SCOPE = 'daily heartrate workout personal spo2Daily';
 const OURA_AUTH = 'https://cloud.ouraring.com/oauth/authorize';
 const OURA_DEFAULT_CLIENT = '05c7cf81-881a-4ece-b524-9a6f3fe7fea2';
 const ouraTokenUrl = id => /^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(id) ? 'https://moi.ouraring.com/oauth/v2/ext/oauth-token' : 'https://api.ouraring.com/oauth/token';
@@ -362,13 +362,13 @@ function ouraFinish(days) {
     delete m._sl; delete m._deep; delete m._rem; delete m._main;
   }
 }
-/* Sign-in. mode 'code' = authorization code with PKCE (current Oura portal); 'token' = older browser-only flow. */
+/* Sign-in. mode 'token' = browser-only flow (works with Oura today); 'code' = authorization code with PKCE, tried only if Oura rejects the first. */
 async function ouraConnect(mode) {
   const idEl = $('#ouraId'), id = ((idEl && idEl.value) || kv.get('ouraClient') || OURA_DEFAULT_CLIENT).trim();
   if (!id) return setStatus('oura', 'Paste your Oura client ID first.', true);
   kv.set('ouraClient', id);
   const secEl = $('#ouraSecret'); if (secEl) kv.set('ouraSecret', secEl.value.trim() || null);
-  mode = mode || 'code';
+  mode = mode || 'token';
   const state = b64url(crypto.getRandomValues(new Uint8Array(12))), flow = {state, mode, tried: (kv.get('ouraFlow') || {}).tried || []};
   flow.tried = [...new Set([...flow.tried, mode])];
   let url = OURA_AUTH + '?response_type=' + mode + '&client_id=' + encodeURIComponent(id) + '&redirect_uri=' + encodeURIComponent(redirectUri()) +
@@ -432,10 +432,10 @@ async function ouraSync(backDays) {
       let next = null;
       do {
         if (next === '__retry') next = null;
-        const url = OURA_API + kinds[i] + '?start_date=' + start + '&end_date=' + end + (next ? '&next_token=' + encodeURIComponent(next) : '');
+        const url = ouraApi() + kinds[i] + '?start_date=' + start + '&end_date=' + end + (next ? '&next_token=' + encodeURIComponent(next) : '');
         let res;
         try { res = await fetch(url, {headers: {Authorization: 'Bearer ' + tok.t}}); }
-        catch (e) { throw new Error('Could not reach Oura from this app (offline, or Oura blocked the browser request).'); }
+        catch (e) { throw new Error(!navigator.onLine ? 'You are offline.' : kv.get('ouraRelay') ? 'Could not reach your relay. Check the relay address below, and that the relay code was deployed.' : 'Oura does not accept requests straight from a web page. Set up the relay below (one time), then tap Sync now.'); }
         if (res.status === 401 && i === 0 && !next) {                       // first request refused: the sign-in itself is no longer valid
           if (!retried && await ouraRefresh()) { retried = true; tok = kv.get('ouraToken'); next = '__retry'; continue; }
           kv.set('ouraToken', null); throw new Error('Oura sign-in has expired. Connect again.');
@@ -899,6 +899,16 @@ function viewSources() {
       <details><summary>Approved in Safari but the app still says not connected?</summary>
         <p class="small muted">A Home Screen app and Safari keep separate storage. After approving, copy the whole address from Safari's address bar and paste it here.</p>
         <div class="row"><input type="text" id="ouraPaste" placeholder="Paste the address" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="Address from Safari"><button class="btn" data-act="oura-paste">Use</button></div></details>`}
+    <details${kv.get('ouraRelay') ? '' : ' open'} id="relayBox"><summary>Relay for Oura ${kv.get('ouraRelay') ? '(set)' : '(needed once)'}</summary>
+      <p class="small muted">Oura refuses requests sent straight from a web page, so they go through a small free relay that you own. It only passes your requests on to Oura and keeps nothing.</p>
+      <ol><li>Create a free account at <a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener">dash.cloudflare.com</a>.</li>
+      <li>Open <b>Workers &amp; Pages</b>, tap <b>Create</b>, choose the <b>Hello World</b> Worker, name it <code>oura-relay</code> and tap <b>Deploy</b>.</li>
+      <li>Tap <b>Edit code</b>, delete everything in the editor, paste the relay code (button below) and tap <b>Deploy</b>.</li>
+      <li>Copy the Worker's address (it ends in <code>.workers.dev</code>) and paste it here.</li></ol>
+      <button class="btn" data-act="relay-copy">Copy relay code</button>
+      <textarea id="relayCode" rows="3" readonly aria-label="Relay code">${esc(S.relayCode || 'Loading…')}</textarea>
+      <div class="row"><input type="text" id="relayUrl" placeholder="https://oura-relay.yourname.workers.dev" value="${esc(kv.get('ouraRelay', ''))}" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="Relay address" inputmode="url">
+      <button class="btn primary" data-act="relay-save">Save</button></div></details>
     <details><summary>Or import an Oura export file</summary><p class="small muted">In Oura on the Web, export your data (Trends CSV, or JSON), then pick the file here.</p><button class="btn" data-act="pick">Choose Oura file</button></details>
     ${statusHTML('oura')}</div>
 
@@ -985,6 +995,12 @@ document.addEventListener('click', async e => {
   else if (act === 'oura-connect') { kv.set('ouraFlow', null); ouraConnect(); }
   else if (act === 'oura-paste') { const v = ($('#ouraPaste').value || '').trim(); setStatus('oura', 'Finishing sign-in…');
     if (v && await ouraCatchRedirect(v)) { S.msg.oura = null; render(); ouraSync(); } else { S.msg.oura = {t: kv.get('ouraErr') || 'No sign-in details found in what you pasted.', err: true}; render(); } }
+  else if (act === 'relay-copy') { const ta = $('#relayCode'); try { await navigator.clipboard.writeText(ta.value); t.textContent = 'Copied'; } catch { ta.focus(); ta.select(); setStatus('oura', 'Select all the text in the box and copy it by hand.', true); } }
+  else if (act === 'relay-save') {
+    let v = ($('#relayUrl').value || '').trim().replace(/\/+$/, ''); if (v && !/^https?:\/\//i.test(v)) v = 'https://' + v;
+    if (v && !/^https:\/\/[\w.-]+\.[a-z]{2,}$/i.test(v)) return setStatus('oura', 'That does not look like a relay address. It should look like https://oura-relay.yourname.workers.dev', true);
+    kv.set('ouraRelay', v || null); S.msg.oura = {t: v ? 'Relay saved.' : 'Relay removed.'}; render(); if (v && kv.get('ouraToken')) ouraSync();
+  }
   else if (act === 'oura-sync') ouraSync(+$('#ouraBack').value || 0);
   else if (act === 'oura-off') { kv.set('ouraToken', null); S.msg.oura = {t: 'Disconnected. Your synced Oura data is still here.'}; render(); }
   else if (act === 'copy-redir') { try { await navigator.clipboard.writeText(redirectUri()); t.textContent = 'Copied'; } catch {} }
@@ -1009,6 +1025,7 @@ function autoSync() { const tok = kv.get('ouraToken'); if (tok && (tok.exp > Dat
   try { await load(); } catch (e) { $('#main').innerHTML = '<div class="banner">This browser is blocking on-device storage (private browsing?), so data cannot be saved.</div>'; return; }
   if (gotToken || kv.get('ouraErr')) S.tab = 'sources';
   render();
+  fetch('oura-relay-worker.js').then(r => r.ok ? r.text() : '').then(t => { S.relayCode = t; const el = $('#relayCode'); if (el && t) el.value = t; }).catch(() => {});
   if (gotToken) ouraSync(); else autoSync();
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});

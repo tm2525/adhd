@@ -13,7 +13,7 @@ No build step, no dependencies, no server. Everything is stored on the phone (In
 
 | Source | How | Why |
 |---|---|---|
-| Oura | Signs in to Oura and syncs from the Oura API each time the app opens. Can also import an Oura export file. | Oura has a public API. You register your own (free) API application once and paste its client ID. |
+| Oura | Signs in to Oura and syncs from the Oura API each time the app opens, through a small relay you own. Can also import an Oura export file. | Oura has a public API, but it refuses requests sent straight from a web page (checked 17 Dec 2026: no cross-origin permission for other sites). [`oura-relay-worker.js`](oura-relay-worker.js) is a free Cloudflare Worker that passes the requests on; setup steps are in the app. |
 | Apple Health + Fitness | Import `export.zip` from the Health app (profile picture → Export All Health Data). Fitness workouts and activity rings are in that file. | Only native App Store apps can read HealthKit; a web app cannot. Re-import whenever you want it refreshed. |
 | TrainingPeaks | Import the Workout Summary and Metrics CSVs from Settings → Export Data. | TrainingPeaks' API is for approved commercial partners only, not personal use. |
 
