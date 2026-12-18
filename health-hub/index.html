@@ -60,6 +60,18 @@ input[type=text]{flex:1 1 200px}
 .chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 13px;font-size:14px;white-space:nowrap}
 .chip[aria-pressed=true]{background:var(--text);color:var(--bg);border-color:var(--text)}
 .chip.sm{padding:3px 10px;font-size:12.5px}
+.ins{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line)}
+.ins:first-of-type{border-top:0}
+.ins .n{flex:1;min-width:0}
+.ins .v{font-weight:700;white-space:nowrap}
+.ins .d{font-size:13px;color:var(--muted);white-space:nowrap;min-width:74px;text-align:right}
+.finding{padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.finding:first-of-type{border-top:0}
+.finding small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.wd{display:grid;grid-template-columns:34px 1fr 64px;gap:8px;align-items:center;font-size:13px;padding:2px 0}
+.wd i{display:block;height:12px;border-radius:0 4px 4px 0;background:var(--s1)}
+.wd span:last-child{text-align:right;color:var(--muted)}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;background:var(--surface-2);margin-left:6px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:12px}
 .tile{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:var(--shadow);min-width:0}
 .tile .l{font-size:13px;color:var(--muted);font-weight:600}
@@ -114,6 +126,7 @@ details summary{cursor:pointer;color:var(--accent);font-size:14px;margin-top:8px
 <nav><div role="tablist">
   <button class="tab" role="tab" data-tab="today"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg>Today</button>
   <button class="tab" role="tab" data-tab="trends"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Trends</button>
+  <button class="tab" role="tab" data-tab="insights"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.500 1 2.500h6c0-1 .3-1.800 1-2.500A6 6 0 0 0 12 3z"/></svg>Insights</button>
   <button class="tab" role="tab" data-tab="workouts"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Workouts</button>
   <button class="tab" role="tab" data-tab="sources"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Sources</button>
 </div></nav>
@@ -865,6 +878,108 @@ const demoBanner = () => kv.get('demo') ? `<div class="banner">Showing <b>demo d
 const emptyHTML = () => `<div class="card empty"><div class="big">🫀</div><h2>No data yet</h2><p class="muted">Connect Oura and import your Apple Health and TrainingPeaks files to see everything in one place.</p>
   <p class="row" style="justify-content:center;margin-top:12px"><button class="btn primary" data-go="sources">Add sources</button><button class="btn" data-act="demo">Try with demo data</button></p></div>`;
 
+/* ============================== insights ============================== */
+const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
+const sdev = a => { const m = mean(a); return Math.sqrt(a.reduce((x, y) => x + (y - m) ** 2, 0) / Math.max(1, a.length - 1)); };
+function pearson(xs, ys) { const mx = mean(xs), my = mean(ys); let a = 0, b = 0, c = 0; for (let i = 0; i < xs.length; i++) { a += (xs[i] - mx) * (ys[i] - my); b += (xs[i] - mx) ** 2; c += (ys[i] - my) ** 2; } return b && c ? a / Math.sqrt(b * c) : 0; }
+/* date → value for a metric from its chosen source */
+function metricMap(k, from, to) { const p = primary(k), m = new Map(); if (p) for (const q of series(k, p, from, to)) m.set(q.d, q.v); return m; }
+const unitTxt = (m, v) => fmtVal(m, v) + (m.u && !m.fmt ? ' ' + m.u : '');
+const diffTxt = (m, d) => (d > 0 ? '+' : '−') + (m.fmt ? Math.round(Math.abs(d) * 60) + ' min' : round(Math.abs(d), Math.max(m.d, Math.abs(d) < 10 ? 1 : 0)).toLocaleString() + (m.u ? ' ' + m.u : ''));
+
+function viewInsights() {
+  if (!S.dates.length) return emptyHTML();
+  const to = S.dates[S.dates.length - 1] > addDays(today(), -3) ? today() : S.dates[S.dates.length - 1];
+  const d7 = addDays(to, -6), d35 = addDays(to, -34), d90 = addDays(to, -89);
+  let h = demoBanner() + `<p class="muted small" style="margin:0 2px 10px">Worked out on your phone from the data in this app, up to ${esc(niceDate(to))}. These are patterns in your own numbers, not medical advice.</p>`;
+
+  // 1. Last 7 days against the 4 weeks before
+  const keys = ['readiness', 'sleepScore', 'sleepH', 'hrv', 'rhr', 'steps', 'activeKcal', 'exerciseMin', 'trainH', 'tss', 'weightKg'];
+  let rows = '';
+  for (const k of keys) {
+    const m = MET[k], all = metricMap(k, d35, to), now = [], base = [];
+    for (const [d, v] of all) (d >= d7 ? now : base).push(v);
+    if (now.length < 3 || base.length < 7) continue;
+    const a = mean(now), b = mean(base), diff = a - b, pct = b ? diff / b * 100 : 0, flat = Math.abs(pct) < 2;
+    rows += `<div class="ins"><span class="n">${esc(m.n)}</span><span class="v">${esc(unitTxt(m, a))}</span><span class="d">${flat ? 'about the same' : (diff > 0 ? '▲ ' : '▼ ') + esc(diffTxt(m, diff).slice(1))}</span></div>`;
+  }
+  if (rows) h += `<div class="card"><h2>This week against your normal</h2><p class="muted small">Average of the last 7 days, compared with the 4 weeks before.</p>${rows}</div>`;
+
+  // 2. Recovery: last 3 days against the personal range (mean ± 1 SD over 30 days)
+  let rec = '';
+  for (const [k, lowBad] of [['hrv', true], ['rhr', false], ['readiness', true], ['sleepH', true]]) {
+    const m = MET[k], all = [...metricMap(k, addDays(to, -32), to)]; if (all.length < 14) continue;
+    const last = all.slice(-3).map(x => x[1]), base = all.slice(0, -3).map(x => x[1]); if (base.length < 10) continue;
+    const mu = mean(base), sd = sdev(base), cur = mean(last), z = sd ? (cur - mu) / sd : 0;
+    const state = Math.abs(z) < 1 ? 'within your normal range' : (z < 0 ? 'below' : 'above') + ' your normal range';
+    const note = Math.abs(z) < 1 ? '' : ((z < 0) === lowBad ? ' Often a sign of fatigue, poor sleep, illness or stress.' : ' Usually a good sign.');
+    rec += `<div class="finding"><b>${esc(m.n)}</b> is ${state}: ${esc(unitTxt(m, cur))} over the last 3 readings.${k === 'sleepH' && Math.abs(z) >= 1 ? '' : note}<small>Your normal range: ${esc(unitTxt(m, mu - sd))} to ${esc(unitTxt(m, mu + sd))} (past 30 days, ${SRC[primary(k)]})</small></div>`;
+  }
+  if (rec) h += `<div class="card"><h2>Recovery check</h2>${rec}</div>`;
+
+  // 3. Training load
+  const tp = S.D.tp && S.D.tp[to];
+  if (tp && tp.ctl != null && primary('tss')) {
+    const wk = S.D.tp[addDays(to, -7)], ramp = wk && wk.ctl != null ? tp.ctl - wk.ctl : null, tsb = tp.tsb;
+    const form = tsb > 5 ? 'fresh' : tsb > -10 ? 'neutral' : tsb > -30 ? 'carrying training load' : 'very fatigued';
+    h += `<div class="card"><h2>Training load</h2>
+      <div class="ins"><span class="n">Fitness (42-day load)</span><span class="v">${round(tp.ctl)}</span><span class="d">${ramp == null ? '' : (ramp >= 0 ? '▲ ' : '▼ ') + round(Math.abs(ramp), 1) + ' in 7 days'}</span></div>
+      <div class="ins"><span class="n">Fatigue (7-day load)</span><span class="v">${round(tp.atl)}</span><span class="d"></span></div>
+      <div class="ins"><span class="n">Form</span><span class="v">${round(tsb)}</span><span class="d">${form}</span></div>
+      <p class="muted small">From TrainingPeaks TSS. Common rule of thumb: form above +5 is fresh, below −30 is a lot of accumulated fatigue${ramp != null && ramp > 7 ? '; fitness rising by more than about 7 a week is a fast build' : ''}.</p></div>`;
+  }
+
+  // 4. Relationships over the last 90 days: does X go with Y the same day or the next day?
+  const pairs = [
+    ['sleepH', 'readiness', 0, 'nights with more sleep', 'the same morning'], ['sleepH', 'hrv', 0, 'nights with more sleep', 'that night'],
+    ['trainH', 'hrv', 1, 'days with more training', 'the following night'], ['tss', 'hrv', 1, 'days with more training stress', 'the following night'],
+    ['trainH', 'readiness', 1, 'days with more training', 'the next morning'], ['tss', 'readiness', 1, 'days with more training stress', 'the next morning'],
+    ['trainH', 'sleepH', 1, 'days with more training', 'the following night'], ['steps', 'sleepScore', 1, 'days with more steps', 'the following night'],
+    ['activeKcal', 'rhr', 1, 'more active days', 'the following night'], ['steps', 'readiness', 1, 'days with more steps', 'the next morning'],
+    ['exerciseMin', 'sleepH', 1, 'days with more exercise', 'the following night']];
+  const found = [], seen = new Set();
+  for (const [x, y, lag, xTxt, when] of pairs) {
+    if (seen.has(y + lag + (x === 'tss' ? 'trainH' : x))) continue;
+    const mx = metricMap(x, d90, to), my = metricMap(y, d90, to), xs = [], ys = [];
+    for (const [d, v] of mx) { const w = my.get(lag ? addDays(d, lag) : d); if (w != null) { xs.push(v); ys.push(w); } }
+    if (xs.length < 21) continue;
+    const r = pearson(xs, ys); if (Math.abs(r) < 0.25) continue;
+    // Make it concrete: compare the outcome after the highest third of days with the lowest third.
+    const order = xs.map((v, i) => [v, ys[i]]).sort((a, b) => a[0] - b[0]), third = Math.floor(order.length / 3);
+    const lo = mean(order.slice(0, third).map(o => o[1])), hi = mean(order.slice(-third).map(o => o[1])), M = MET[y];
+    found.push({a: Math.abs(r), html: `<div class="finding">After ${xTxt}, your <b>${esc(M.n.toLowerCase().replace('hrv', 'HRV').replace('hr', 'HR'))}</b> ${when} tends to be <b>${hi > lo ? 'higher' : 'lower'}</b>: ${esc(unitTxt(M, hi))} against ${esc(unitTxt(M, lo))}.<span class="tag">${Math.abs(r) >= 0.5 ? 'strong' : Math.abs(r) >= 0.35 ? 'moderate' : 'weak'}</span><small>Top third against bottom third of ${xs.length} days · correlation ${r.toFixed(2)}</small></div>`});
+    seen.add(y + lag + (x === 'tss' ? 'trainH' : x));
+  }
+  found.sort((a, b) => b.a - a.a);
+  h += `<div class="card"><h2>Patterns in your data</h2>${found.length ? found.slice(0, 6).map(f => f.html).join('') + '<p class="muted small">Looked at the last 90 days. A pattern shows two things moving together, not that one causes the other.</p>' : '<p class="muted small">No clear patterns yet. This needs at least three weeks of days where two measures overlap, for example sleep and readiness, or training and HRV.</p>'}</div>`;
+
+  // 5. Day of the week
+  let wd = '';
+  for (const k of ['sleepH', 'steps', 'trainH']) {
+    const m = MET[k], all = metricMap(k, d90, to); if (all.size < 21) continue;
+    const b = Array.from({length: 7}, () => []); for (const [d, v] of all) b[(toDate(d).getDay() + 6) % 7].push(v);
+    if (b.some(x => !x.length)) continue;
+    const av = b.map(mean), mx = Math.max(...av), hiI = av.indexOf(mx), loI = av.indexOf(Math.min(...av));
+    const names = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    wd += `<p style="margin:12px 0 4px"><b>${esc(m.n)}</b> <span class="muted small">most on ${names[hiI]}, least on ${names[loI]}</span></p>` +
+      av.map((v, i) => `<div class="wd"><span>${names[i]}</span><span><i style="width:${Math.max(2, v / mx * 100).toFixed(1)}%"></i></span><span>${esc(fmtVal(m, v))}</span></div>`).join('');
+  }
+  if (wd) h += `<div class="card"><h2>Your week</h2><p class="muted small">Average by day of the week over the last 90 days.</p>${wd}</div>`;
+
+  // 6. Consistency and bests
+  let misc = '';
+  const sl = [...metricMap('sleepH', addDays(to, -29), to).values()];
+  if (sl.length >= 10) { const sd = sdev(sl) * 60; misc += `<div class="finding"><b>Sleep consistency:</b> your nightly sleep varies by about ${Math.round(sd)} minutes around ${esc(hm(mean(sl)))}.<small>${sd < 40 ? 'Very regular.' : sd < 70 ? 'Fairly regular.' : 'Quite variable from night to night.'} Past 30 days, ${sl.length} nights.</small></div>`; }
+  for (const [k, hiGood, label] of [['hrv', true, 'Highest HRV'], ['rhr', false, 'Lowest resting HR'], ['steps', true, 'Most steps'], ['sleepScore', true, 'Best sleep score'], ['tss', true, 'Biggest training day']]) {
+    const all = [...metricMap(k, d90, to)]; if (all.length < 10) continue;
+    const best = all.reduce((a, b) => (hiGood ? b[1] > a[1] : b[1] < a[1]) ? b : a);
+    misc += `<div class="ins"><span class="n">${label}</span><span class="v">${esc(unitTxt(MET[k], best[1]))}</span><span class="d">${esc(niceDate(best[0]))}</span></div>`;
+  }
+  if (misc) h += `<div class="card"><h2>Consistency and bests</h2><p class="muted small">Last 90 days.</p>${misc}</div>`;
+  if (!rows && !rec && !misc) h += '<div class="card"><p class="muted">Not enough history yet. Insights appear once there are about two weeks of data.</p></div>';
+  return h;
+}
+
 function wkHTML(w) {
   const bits = [];
   if (w.durMin) bits.push(hm(w.durMin / 60)); if (w.distKm) bits.push(round(w.distKm, 1) + ' km');
@@ -1021,12 +1136,12 @@ function viewSources() {
 }
 
 function render() {
-  const titles = {today: 'Today', trends: 'Trends', workouts: 'Workouts', sources: 'Sources'};
+  const titles = {today: 'Today', trends: 'Trends', insights: 'Insights', workouts: 'Workouts', sources: 'Sources'};
   $('#title').textContent = S.tab === 'today' && S.date && S.date !== today() ? niceDate(S.date) : titles[S.tab];
   $('#datenav').hidden = S.tab !== 'today' || !S.dates.length;
   $('#next').disabled = S.date >= today();
   document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.tab === S.tab));
-  $('#main').innerHTML = ({today: viewToday, trends: viewTrends, workouts: viewWorkouts, sources: viewSources})[S.tab]();
+  $('#main').innerHTML = ({today: viewToday, trends: viewTrends, insights: viewInsights, workouts: viewWorkouts, sources: viewSources})[S.tab]();
 }
 
 /* ============================== export ============================== */

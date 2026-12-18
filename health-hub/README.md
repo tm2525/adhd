@@ -4,6 +4,7 @@ A phone app (installable web app) that puts your Oura, Apple Health, Apple Fitne
 
 - **Today:** one screen per day with readiness, sleep, HRV, resting HR, steps, active energy, exercise, training time, TSS, form, weight and more, each labelled with its source and compared with your 30-day average, plus that day's workouts.
 - **Trends:** a chart per metric over 2 weeks to all time. Where two sources measure the same thing you can switch between them.
+- **Insights:** analytics worked out on the phone: the last 7 days against your normal, a recovery check against your own 30-day range, training load, relationships between measures (for example training and next-night HRV), day-of-week averages, consistency and bests.
 - **Workouts:** every session from all sources, filterable by source, including planned TrainingPeaks workouts.
 - **Sources:** connect, import, back up, export CSV, erase.
 
