@@ -1099,7 +1099,12 @@ function autoSync() { checkInbox(false); const tok = kv.get('ouraToken'); if (to
   fetch('oura-relay-worker.js').then(r => r.ok ? r.text() : '').then(t => { S.relayCode = t; const el = $('#relayCode'); if (el && t) el.value = t; }).catch(() => {});
   if (gotToken) { ouraSync(); checkInbox(false); } else autoSync();
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    // When a newer version of the app takes over, show it straight away (once, and never in the middle of an import or sync).
+    const had = !!navigator.serviceWorker.controller; let swapped = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !swapped && !S.busy) { swapped = true; location.reload(); } });
+    navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).then(r => r.update()).catch(() => {});
+  }
 })();
 </script>
 </body>
