@@ -19,6 +19,8 @@ No build step, no dependencies, no server. Everything is stored on the phone (In
 
 **Quick daily update without exporting:** the Apple card also has an Apple Shortcut route. You build a small Shortcut once (steps are in the app); it copies the last week of daily Health totals, and you paste them into Health Hub. It covers steps, energy, exercise, distance, resting HR, HRV, weight, VO2 max, blood oxygen and respiratory rate, plus Fitness workouts (date, type, duration and, where offered, distance and energy). Sleep is not included.
 
+**Automatic delivery:** the relay also has a private drop box. The Shortcut can POST its text to `<relay>/inbox/<key>` (the app shows the exact address, with a key made on the phone), and the app collects the latest delivery each time it opens. With a daily automation in the Shortcuts app this needs no taps. The delivery is kept in the relay owner's Cloudflare account for up to 30 days. The relay with the drop box is the `oura-relay` Worker project in the owner's Cloudflare account; [`oura-relay-worker.js`](oura-relay-worker.js) here is the simpler Oura-only version.
+
 Details worth knowing:
 
 - **Steps and energy** are counted by both iPhone and Watch. The app takes the highest single device per day instead of adding them, and uses the Activity-ring totals for active energy, exercise and stand when present.

@@ -1,6 +1,6 @@
 // App shell only: cache-first, refreshed in the background. Health data lives in IndexedDB and
 // requests to Oura are cross-origin, so neither is ever handled or stored here.
-const CACHE = 'health-hub-v5';
+const CACHE = 'health-hub-v6';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-180.png', './icon-192.png',
                './icon-512.png', './icon-maskable-512.png', './oura-relay-worker.js'];
 self.addEventListener('install', e => e.waitUntil(

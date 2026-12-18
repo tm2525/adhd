@@ -324,7 +324,26 @@ function importTPMetrics(rows) {
 }
 
 /* ============================== Oura ============================== */
-const ouraApi = () => (kv.get('ouraRelay') || 'https://api.ouraring.com') + '/v2/usercollection/';
+const DEFAULT_RELAY = 'https://oura-relay.tpmangel.workers.dev';
+const relay = () => { const v = kv.get('ouraRelay'); return v == null ? DEFAULT_RELAY : v; };   // '' = relay switched off
+const ouraApi = () => (relay() || 'https://api.ouraring.com') + '/v2/usercollection/';
+/* Drop box: the Shortcut sends its text to the relay under a long random key made on this device; the app collects it here. */
+function inboxUrl() {
+  let k = kv.get('inboxKey');
+  if (!k) { k = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(24)))).replace(/\+/g, '-').replace(/\//g, '_'); kv.set('inboxKey', k); }
+  return relay() ? relay() + '/inbox/' + k : '';
+}
+async function checkInbox(manual) {
+  if (!kv.get('inboxKey') || !relay() || S.inboxBusy) return;
+  S.inboxBusy = true;
+  try {
+    const res = await fetch(inboxUrl(), {cache: 'no-store'}); if (!res.ok) throw new Error('The drop box answered with an error (' + res.status + ').');
+    const j = await res.json();
+    if (j.t && j.t > (kv.get('inboxT') || 0) && j.text) { await importShortcutText(j.text); kv.set('inboxT', j.t); kv.set('inboxOk', j.t); }
+    else if (manual) { S.msg.apple = j.t ? {t: 'Nothing new. The last delivery from the Shortcut (' + new Date(j.t).toLocaleString(undefined, {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}) + ') is already in.'} : {t: 'The drop box is empty: the Shortcut has not delivered anything yet. Run it once, then check again.', err: true}; render(); }
+  } catch (e) { if (manual) { S.msg.apple = {t: navigator.onLine ? (e.message.startsWith('The drop') ? e.message : 'Could not reach the drop box.') : 'You are offline.', err: true}; render(); } }
+  S.inboxBusy = false;
+}
 const OURA_SCOPE = 'daily heartrate workout personal spo2Daily';
 const OURA_AUTH = 'https://cloud.ouraring.com/oauth/authorize';
 const OURA_DEFAULT_CLIENT = '05c7cf81-881a-4ece-b524-9a6f3fe7fea2';
@@ -435,7 +454,7 @@ async function ouraSync(backDays) {
         const url = ouraApi() + kinds[i] + '?start_date=' + start + '&end_date=' + end + (next ? '&next_token=' + encodeURIComponent(next) : '');
         let res;
         try { res = await fetch(url, {headers: {Authorization: 'Bearer ' + tok.t}}); }
-        catch (e) { throw new Error(!navigator.onLine ? 'You are offline.' : kv.get('ouraRelay') ? 'Could not reach your relay. Check the relay address below, and that the relay code was deployed.' : 'Oura does not accept requests straight from a web page. Set up the relay below (one time), then tap Sync now.'); }
+        catch (e) { throw new Error(!navigator.onLine ? 'You are offline.' : relay() ? 'Could not reach your relay. Check the relay address below, and that the relay code was deployed.' : 'Oura does not accept requests straight from a web page. Set up the relay below (one time), then tap Sync now.'); }
         if (res.status === 401 && i === 0 && !next) {                       // first request refused: the sign-in itself is no longer valid
           if (!retried && await ouraRefresh()) { retried = true; tok = kv.get('ouraToken'); next = '__retry'; continue; }
           kv.set('ouraToken', null); throw new Error('Oura sign-in has expired. Connect again.');
@@ -935,7 +954,7 @@ function viewSources() {
       <details><summary>Approved in Safari but the app still says not connected?</summary>
         <p class="small muted">A Home Screen app and Safari keep separate storage. After approving, copy the whole address from Safari's address bar and paste it here.</p>
         <div class="row"><input type="text" id="ouraPaste" placeholder="Paste the address" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="Address from Safari"><button class="btn" data-act="oura-paste">Use</button></div></details>`}
-    <details${kv.get('ouraRelay') ? '' : ' open'} id="relayBox"><summary>Relay for Oura ${kv.get('ouraRelay') ? '(set)' : '(needed once)'}</summary>
+    <details${relay() ? '' : ' open'} id="relayBox"><summary>Relay for Oura ${relay() ? '(set)' : '(needed once)'}</summary>
       <p class="small muted">Oura refuses requests sent straight from a web page, so they go through a small free relay that you own. It only passes your requests on to Oura and keeps nothing.</p>
       <ol><li>Create a free account at <a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener">dash.cloudflare.com</a>.</li>
       <li>Open <b>Workers &amp; Pages</b>, tap <b>Create</b>, choose the <b>Hello World</b> Worker, name it <code>oura-relay</code> and tap <b>Deploy</b>.</li>
@@ -943,7 +962,7 @@ function viewSources() {
       <li>Copy the Worker's address (it ends in <code>.workers.dev</code>) and paste it here.</li></ol>
       <button class="btn" data-act="relay-copy">Copy relay code</button>
       <textarea id="relayCode" rows="3" readonly aria-label="Relay code">${esc(S.relayCode || 'Loading…')}</textarea>
-      <div class="row"><input type="text" id="relayUrl" placeholder="https://oura-relay.yourname.workers.dev" value="${esc(kv.get('ouraRelay', ''))}" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="Relay address" inputmode="url">
+      <div class="row"><input type="text" id="relayUrl" placeholder="https://oura-relay.yourname.workers.dev" value="${esc(relay())}" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="Relay address" inputmode="url">
       <button class="btn primary" data-act="relay-save">Save</button></div></details>
     <details><summary>Or import an Oura export file</summary><p class="small muted">In Oura on the Web, export your data (Trends CSV, or JSON), then pick the file here.</p><button class="btn" data-act="pick">Choose Oura file</button></details>
     ${statusHTML('oura')}</div>
@@ -955,6 +974,15 @@ function viewSources() {
     <p class="small muted">Large exports can take a minute or two. Importing again replaces the previous Apple data, so repeat whenever you want it up to date.</p>
     <details${kv.get('scOpen') ? ' open' : ''} id="scBox"><summary>Quick daily update with an Apple Shortcut</summary>
       <p class="small muted">A Shortcut reads the last week from Health and copies it; you paste it here. Two taps a day, no export needed. Sleep is not included (Oura covers it here); workouts are optional.</p>
+      ${relay() ? `<p class="small"><b>Automatic: no taps</b>${kv.get('inboxOk') ? ' · last delivery ' + esc(new Date(kv.get('inboxOk')).toLocaleString(undefined, {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'})) : ''}</p>
+      <p class="small muted">The Shortcut sends its text to your private drop box and this app collects it each time it opens. Your drop box address (keep it to yourself):</p>
+      <p class="small"><code id="inboxUrl">${esc(inboxUrl())}</code></p>
+      <div class="row"><button class="btn primary" data-act="inbox-copy">Copy address</button><button class="btn" data-act="inbox-check">Check drop box now</button></div>
+      <ol><li>Open your <code>Health Hub</code> shortcut and add <b>Get Contents of URL</b> as the last action. Paste the address as the URL.</li>
+      <li>Tap the arrow on that action: set <b>Method</b> to <b>POST</b>, <b>Request Body</b> to <b>File</b>, and choose the Shortcut's text as the file (the variable <code>Out</code>, or the Text action if you only have one).</li>
+      <li>Run the Shortcut once, come back here and tap <b>Check drop box now</b>.</li>
+      <li>To make it daily: Shortcuts app → <b>Automation</b> → <b>+</b> → <b>Time of Day</b> → Daily, <b>Run Immediately</b> → choose the <code>Health Hub</code> shortcut. Pick a time when your phone is normally unlocked, because Health data cannot be read while the phone is locked.</li></ol>
+      <p class="small"><b>Or by hand: two taps</b></p>` : ''}
       <div class="row"><a class="btn primary" href="shortcuts://run-shortcut?name=Health%20Hub">1. Run Shortcut</a><button class="btn primary" data-act="sc-paste">2. Paste result</button></div>
       <textarea id="scText" rows="3" placeholder="If the Paste button is blocked, paste here by hand, then tap Import pasted text" aria-label="Shortcut output"></textarea>
       <button class="btn" data-act="sc-import">Import pasted text</button>
@@ -1030,6 +1058,8 @@ document.addEventListener('click', async e => {
   else if (act === 'more') { S.wlim = (S.wlim || 60) + 120; render(); }
   else if (act === 'backup') download('health-hub-backup-' + today() + '.json', JSON.stringify({app: 'health-hub', v: 1, saved: new Date().toISOString(), daily: [...S.daily.values()], workouts: [...S.workouts.values()]}), 'application/json');
   else if (act === 'csv') exportCSV();
+  else if (act === 'inbox-copy') { kv.set('scOpen', 1); try { await navigator.clipboard.writeText(inboxUrl()); t.textContent = 'Copied'; } catch { setStatus('apple', 'Press and hold the address above to copy it.', true); } }
+  else if (act === 'inbox-check') { kv.set('scOpen', 1); setStatus('apple', 'Checking…'); await checkInbox(true); }
   else if (act === 'sc-paste') { kv.set('scOpen', 1); let txt = ''; try { txt = await navigator.clipboard.readText(); } catch {}
     if (txt.trim()) await importShortcutText(txt); else setStatus('apple', 'Could not read the clipboard. Paste into the box by hand, then tap Import pasted text.', true); }
   else if (act === 'sc-import') { kv.set('scOpen', 1); const txt = $('#scText').value; if (txt.trim()) await importShortcutText(txt); else setStatus('apple', 'The box is empty. Run the Shortcut, then paste here.', true); }
@@ -1040,7 +1070,7 @@ document.addEventListener('click', async e => {
   else if (act === 'relay-save') {
     let v = ($('#relayUrl').value || '').trim().replace(/\/+$/, ''); if (v && !/^https?:\/\//i.test(v)) v = 'https://' + v;
     if (v && !/^https:\/\/[\w.-]+\.[a-z]{2,}$/i.test(v)) return setStatus('oura', 'That does not look like a relay address. It should look like https://oura-relay.yourname.workers.dev', true);
-    kv.set('ouraRelay', v || null); S.msg.oura = {t: v ? 'Relay saved.' : 'Relay removed.'}; render(); if (v && kv.get('ouraToken')) ouraSync();
+    kv.set('ouraRelay', v); S.msg.oura = {t: v ? 'Relay saved.' : 'Relay removed.'}; render(); if (v && kv.get('ouraToken')) ouraSync();
   }
   else if (act === 'oura-sync') ouraSync(+$('#ouraBack').value || 0);
   else if (act === 'oura-off') { kv.set('ouraToken', null); S.msg.oura = {t: 'Disconnected. Your synced Oura data is still here.'}; render(); }
@@ -1054,7 +1084,7 @@ mainEl.addEventListener('pointerleave', () => document.querySelectorAll('.chart'
 mainEl.addEventListener('pointerout', e => { const c = e.target.closest('.chart'); if (c && !c.contains(e.relatedTarget)) chartLeave(c); });
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => S.tab === 'trends' && render(), 200); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) autoSync(); });
-function autoSync() { const tok = kv.get('ouraToken'); if (tok && (tok.exp > Date.now() || tok.r) && Date.now() - (kv.get('ouraLastAt') || 0) > 3 * 36e5) ouraSync(); }
+function autoSync() { checkInbox(false); const tok = kv.get('ouraToken'); if (tok && (tok.exp > Date.now() || tok.r) && Date.now() - (kv.get('ouraLastAt') || 0) > 3 * 36e5) ouraSync(); }
 
 (async function init() {
   let gotToken = false;
@@ -1067,7 +1097,7 @@ function autoSync() { const tok = kv.get('ouraToken'); if (tok && (tok.exp > Dat
   if (gotToken || kv.get('ouraErr')) S.tab = 'sources';
   render();
   fetch('oura-relay-worker.js').then(r => r.ok ? r.text() : '').then(t => { S.relayCode = t; const el = $('#relayCode'); if (el && t) el.value = t; }).catch(() => {});
-  if (gotToken) ouraSync(); else autoSync();
+  if (gotToken) { ouraSync(); checkInbox(false); } else autoSync();
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
