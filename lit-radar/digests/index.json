@@ -1,6 +1,15 @@
 {
  "digests": [
   {
+   "date": "2026-12-21",
+   "file": "2026-12-21.json",
+   "counts": {
+    "phd": 33,
+    "cardiothoracic": 25
+   },
+   "flagged": 0
+  },
+  {
    "date": "2026-12-14",
    "file": "2026-12-14.json",
    "counts": {
